@@ -242,6 +242,7 @@ textarea {
 .on-orange {
   background: var(--orange);
   color: var(--ink);
+  caret-color: var(--ink);
   --rule: rgb(10 10 10 / 0.28);
 }
 .on-pale {

@@ -14,6 +14,11 @@ const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
 const travels = (s: (typeof spines)[number]) =>
   caseBySlug(s.caseSlug)?.images[0].file === s.image ? `plate-${s.caseSlug}` : 'none';
 
+/* A leaning book tips this far, and its top corner travels this share of its height:
+   the room it needs to its left, less the gap already there. */
+const LEAN = 6;
+const run = (s: (typeof spines)[number]) => `${(s.h * Math.sin((LEAN * Math.PI) / 180) - 1.2).toFixed(2)}cqh`;
+
 /* A spine is as wide as what is printed on it: the title's lines, the client's line, and a margin either side. */
 const width = (s: (typeof spines)[number]) =>
   `calc(${unit((s.lines ? 2 : 1) * s.fs * 1.02)} + var(--client-line) + var(--spine-margin) * 2)`;
@@ -24,10 +29,10 @@ const width = (s: (typeof spines)[number]) =>
     {
       spines.map((s, i) => (
         <li
-          class:list={['book', `tone-${s.tone}`, `tier-${s.tier}`]}
+          class:list={['book', `tone-${s.tone}`, `tier-${s.tier}`, { lean: s.lean }]}
           data-open={s.open ? '' : undefined}
           data-default={s.open ? '' : undefined}
-          style={`--w:${width(s)}; --h:${s.h}%; --fs:${unit(s.fs)}; --i:${i}; --travels:${travels(s)}`}
+          style={`--w:${width(s)}; --h:${s.h}%; --fs:${unit(s.fs)}; --i:${i}; --travels:${travels(s)}${s.lean ? `; --lean:-${LEAN}deg; --run:${run(s)}` : ''}`}
         >
           <h2 class="spine-h">
             <button
@@ -75,7 +80,7 @@ const width = (s: (typeof spines)[number]) =>
     }
   </ul>
   <noscript>
-    <p class="wrap shelf-nojs"><a href="/work/">See every publication on the shelf</a></p>
+    <p class="wrap shelf-nojs"><a href="/work/">See everything on the shelf</a></p>
   </noscript>
 </div>
 
@@ -91,10 +96,10 @@ const width = (s: (typeof spines)[number]) =>
      of width the closed spines take at each tier. */
   .shelf-zone {
     --spines: 2.5;
-    --shelf-w: calc(min(100vw, 120rem) - 2 * var(--pad));
+    --shelf-w: min(100vw, 120rem);
     position: relative;
     container-type: size;
-    height: max(260px, min(clamp(280px, var(--shelf-share, 43svh), 500px), (var(--shelf-w) - 27rem) / var(--spines)));
+    height: max(260px, min(clamp(280px, var(--shelf-share, 43svh), 500px), (var(--shelf-w) - 30rem) / var(--spines)));
   }
 
   .shelf {
@@ -109,7 +114,8 @@ const width = (s: (typeof spines)[number]) =>
     height: 100%;
     max-width: 120rem;
     margin: 0 auto;
-    padding: 0 var(--pad);
+    /* Wall to wall: the row of spines runs off both edges of the page. */
+    padding: 0;
   }
 
   .book {
@@ -130,6 +136,8 @@ const width = (s: (typeof spines)[number]) =>
     transition:
       flex-grow 0.75s var(--ease),
       --out 0.75s var(--ease),
+      rotate 0.75s var(--ease),
+      margin-left 0.75s var(--ease),
       translate 0.4s var(--ease);
     animation: settle 0.8s var(--ease) backwards;
     animation-delay: calc(var(--i) * 30ms + 60ms);
@@ -158,6 +166,13 @@ const width = (s: (typeof spines)[number]) =>
 
   .book:not([data-open]):hover {
     translate: 0 -1.6cqh;
+  }
+
+  /* A shelf in use: one book rests on its neighbour, and stands up when it is pulled out. */
+  .book.lean:not([data-open]) {
+    transform-origin: 0 100%;
+    rotate: var(--lean);
+    margin-left: var(--run);
   }
 
   /* Once the books have landed the entrance is over; a resized window must not replay it. */
@@ -299,21 +314,34 @@ const width = (s: (typeof spines)[number]) =>
     column-gap: 1.5rem;
     row-gap: 0.3rem;
     align-items: end;
-    padding: 1rem 1.1rem 1.05rem 0.4rem;
+    padding: 0.9rem 1.1rem 1.05rem 0.4rem;
+    background: var(--bg);
+    color: var(--fg);
   }
 
+  /* An ink cover would vanish into the board it stands on, so ink books open onto a paper plate. */
+  .tone-ink .cover-plate {
+    --bg: var(--paper);
+    --fg: var(--ink);
+    --fg-soft: var(--teal-deep);
+    padding-left: 0.9rem;
+  }
+
+  /* The cover carries the largest lettering on the shelf. */
   .cover-title {
     grid-column: 1 / -1;
-    font-size: clamp(1.35rem, 5.6cqh, 2rem);
-    line-height: 1.02;
+    font-size: clamp(1.75rem, 10.5cqh, 3.25rem);
+    line-height: 1;
+    text-wrap: balance;
   }
 
   .cover-meta {
-    grid-column: 1 / -1;
+    grid-column: 1;
     color: var(--fg-soft);
   }
 
   .cover-note {
+    grid-column: 1;
     font-size: 0.95rem;
     line-height: 1.4;
     max-width: 36ch;
@@ -321,6 +349,8 @@ const width = (s: (typeof spines)[number]) =>
   }
 
   .cover-plate .more {
+    grid-column: 2;
+    grid-row: 2 / span 2;
     white-space: nowrap;
     --focus: var(--fg);
   }
@@ -334,18 +364,14 @@ const width = (s: (typeof spines)[number]) =>
     .cover-note {
       display: none;
     }
-    .cover-plate .more {
-      grid-column: 1 / -1;
-      justify-self: start;
-    }
   }
 
   @media (max-width: 1559px) {
     .shelf-zone {
-      --spines: 1.85;
+      --spines: 2.1;
     }
 
-    .tier-2 {
+    .tier-3 {
       display: none;
     }
   }
@@ -355,7 +381,7 @@ const width = (s: (typeof spines)[number]) =>
       --spines: 1.5;
     }
 
-    .tier-3 {
+    .tier-2 {
       display: none;
     }
   }
@@ -372,6 +398,7 @@ const width = (s: (typeof spines)[number]) =>
       align-items: flex-start;
       gap: 4px;
       height: auto;
+      padding: 0 var(--pad);
     }
 
     .book {
@@ -395,6 +422,11 @@ const width = (s: (typeof spines)[number]) =>
       translate: none;
     }
 
+    .book.lean:not([data-open]) {
+      rotate: none;
+      margin-left: 0;
+    }
+
     .spine {
       flex-direction: row;
       gap: 0.9rem;
@@ -403,9 +435,8 @@ const width = (s: (typeof spines)[number]) =>
 
     .spine-text {
       writing-mode: horizontal-tb;
-      display: flex;
-      align-items: baseline;
-      gap: 0.8rem;
+      display: grid;
+      gap: 0.2rem;
       min-width: 0;
     }
 
@@ -423,7 +454,9 @@ const width = (s: (typeof spines)[number]) =>
     }
 
     .spine-client {
-      display: none;
+      margin-right: 0;
+      font-size: 0.6875rem;
+      white-space: normal;
     }
 
     .spine :global(.imprint) {
@@ -455,11 +488,14 @@ const width = (s: (typeof spines)[number]) =>
       row-gap: 0.45rem;
     }
 
+    /* The bar above the photograph already carries the title. */
     .cover-title {
-      font-size: 1.6rem;
+      display: none;
     }
 
     .cover-plate .more {
+      grid-column: 1;
+      grid-row: auto;
       margin-top: 0.3rem;
       justify-self: start;
     }

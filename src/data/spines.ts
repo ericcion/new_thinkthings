@@ -17,9 +17,11 @@ export interface Spine {
   h: number;
   /** Title size in px on a 414px-high shelf (it scales with the shelf). The spine's width follows from it. */
   fs: number;
-  /** 1 always shown, 3 from 1240px wide, 2 from 1560px. */
+  /** 1 always shown, 2 from 1240px wide, 3 from 1560px. */
   tier: 1 | 2 | 3;
   open?: boolean;
+  /** Leans on the book to its left until it is pulled out. Give it to one short book only. */
+  lean?: boolean;
 }
 
 export const spines: Spine[] = [
@@ -28,7 +30,7 @@ export const spines: Spine[] = [
     note: 'A photographic documentary of the birth of the hydrogen economy.',
     caseSlug: 'hydrogen-europe', image: 'he-heroes-2022',
     alt: 'Four copies of the photobook Heroes of Hydrogen with aerial photographs on the cover.',
-    tone: 'teal', h: 84, fs: 32, tier: 1,
+    tone: 'ink', h: 84, fs: 32, tier: 1,
   },
   {
     id: 'quarterly', title: 'The Hydrogen Europe Quarterly', client: 'Hydrogen Europe', kind: 'Magazine',
@@ -42,7 +44,7 @@ export const spines: Spine[] = [
     note: 'Editorial design of the book by Hydrogen Europe’s CEO, Jorgo Chatzimarkakis.',
     caseSlug: 'hydrogen-europe', image: 'he-philosophy-stack',
     alt: 'A stack of copies of The Hydrogen Philosophy, a teal hardback, on a yellow background.',
-    tone: 'ink', h: 93, fs: 28, tier: 1, open: true,
+    tone: 'teal', h: 93, fs: 28, tier: 1, open: true,
   },
   {
     id: 'ammonia', title: 'Clean Ammonia in the Future Energy System',
@@ -64,7 +66,7 @@ export const spines: Spine[] = [
     note: 'One wonder per spread, one figure you can read from across the table.',
     caseSlug: 'solarpower-europe', image: 'spe-solar-wonders-cover',
     alt: 'Three copies of 7 Solar Wonders, a landscape report with a diagonal grid of solar photographs on the cover.',
-    tone: 'paper', h: 66, fs: 28, tier: 1,
+    tone: 'paper', h: 66, fs: 28, tier: 1, lean: true,
   },
   {
     id: 'housing', title: 'The State of Housing in Europe',

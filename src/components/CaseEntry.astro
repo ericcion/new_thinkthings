@@ -29,7 +29,7 @@ const record = item.record.filter(([k]) => rows.includes(k));
       src={img(plate.file)}
       alt=""
       widths={[480, 800, 1200, 1600]}
-      sizes={`(min-width: 900px) ${Math.round((span / 12) * 100)}vw, 100vw`}
+      sizes={`(min-width: 1100px) ${Math.round((span / 12) * 100)}vw, 100vw`}
     />
   </a>
   <div class="entry__text">
@@ -73,10 +73,12 @@ const record = item.record.filter(([k]) => rows.includes(k));
     padding-bottom: 0;
   }
 
+  /* Text sits on the plate's foot. When it runs longer than the plate, the two share a top edge instead. */
   .entry__plate {
     grid-column: 1 / span var(--span);
     grid-row: 1;
     display: block;
+    align-self: start;
     aspect-ratio: 3 / 2;
   }
 
@@ -126,7 +128,7 @@ const record = item.record.filter(([k]) => rows.includes(k));
     width: 100%;
   }
 
-  @media (max-width: 899px) {
+  @media (max-width: 1099px) {
     .entry__plate,
     .entry--flip .entry__plate,
     .entry__text,

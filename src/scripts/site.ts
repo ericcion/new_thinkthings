@@ -87,7 +87,29 @@ function initSlip() {
   if (!form) return;
 
   const status = form.querySelector<HTMLElement>('[data-slip-status]');
+  const brief = form.querySelector<HTMLElement>('[data-slip-brief]');
+  const sheet = form.querySelector<HTMLElement>('[data-slip-sheet]');
+  const copied = form.querySelector<HTMLElement>('[data-slip-copied]');
   const params = new URLSearchParams(window.location.search);
+
+  /* The written brief stays on the page, so it survives a mail app that never opens. */
+  form.querySelector<HTMLButtonElement>('[data-slip-copy]')?.addEventListener('click', async () => {
+    if (!sheet || !copied) return;
+    const text = sheet.textContent ?? '';
+    let done = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      done = true;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(sheet);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      done = document.execCommand('copy');
+    }
+    copied.textContent = done ? 'Copied. Paste it into an email to us.' : 'Select the text above and copy it by hand.';
+  });
 
   const need = params.get('need');
   if (need) {
@@ -136,6 +158,7 @@ function initSlip() {
 
     if (firstBad) {
       (firstBad as HTMLElement).focus();
+      if (brief) brief.hidden = true;
       if (status) {
         status.dataset.state = 'error';
         status.textContent =
@@ -159,12 +182,18 @@ function initSlip() {
     const blocks = ['Hello Think Things,', facts.join('\n'), value('notes'), value('name')].filter(Boolean);
 
     const subject = `Brief: ${needLabel}, ${value('organisation')}`;
-    const href = `mailto:${mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(blocks.join('\n\n'))}`;
+    const body = blocks.join('\n\n');
+    const href = `mailto:${mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = href;
 
+    if (sheet && brief && copied) {
+      sheet.textContent = `To: ${mail}\nSubject: ${subject}\n\n${body}`;
+      copied.textContent = '';
+      brief.hidden = false;
+    }
     if (status) {
       status.dataset.state = 'sent';
-      status.textContent = `Your email app should now be open with the brief written out. If nothing opened, write to ${mail} and paste it in.`;
+      status.textContent = `Your email app should now be open with the brief written out. If nothing opened, copy it from below and send it to ${mail}.`;
     }
   });
 
