@@ -1,0 +1,405 @@
+---
+import { Image } from 'astro:assets';
+import { spines } from '../data/spines';
+import { img } from '../data/images';
+import Arrow from './Arrow.astro';
+import Imprint from './Imprint.astro';
+
+/* Spine sizes are authored against a 414px-high shelf and scale with it. */
+const REF = 4.14;
+const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
+---
+
+<div class="shelf-zone">
+  <ul class="shelf" role="list" data-shelf id="shelf">
+    {
+      spines.map((s, i) => (
+        <li
+          class:list={['book', `tone-${s.tone}`, `tier-${s.tier}`]}
+          data-open={s.open ? '' : undefined}
+          data-default={s.open ? '' : undefined}
+          style={`--w:${unit(s.w)}; --h:${s.h}%; --fs:${unit(s.fs)}; --i:${i}`}
+        >
+          <h2 class="spine-h">
+            <button
+              class="spine"
+              type="button"
+              id={`spine-${s.id}`}
+              aria-expanded={s.open ? 'true' : 'false'}
+              aria-controls={`cover-${s.id}`}
+            >
+              <span class="spine-text">
+                <span class="spine-title">{s.title}</span>
+                <span class="spine-client">{s.client}</span>
+              </span>
+              <Imprint />
+            </button>
+          </h2>
+          <div class="cover" id={`cover-${s.id}`} role="region" aria-labelledby={`spine-${s.id}`} inert={!s.open}>
+            <div class="cover-inner">
+              <div class="cover-photo">
+                <Image
+                  src={img(s.image)}
+                  alt={s.alt}
+                  widths={[480, 800, 1200]}
+                  sizes="(min-width: 960px) 46vw, 100vw"
+                  loading={s.open ? 'eager' : 'lazy'}
+                  fetchpriority={s.open ? 'high' : undefined}
+                />
+              </div>
+              <div class="cover-plate">
+                <p class="cover-title display">{s.title}</p>
+                <p class="cover-meta label">
+                  {s.kind} for {s.client === 'EU project' ? 'an EU project' : s.client}
+                </p>
+                <p class="cover-note">{s.note}</p>
+                <a class="more" href={`/work/${s.caseSlug}/`}>
+                  Read the case <Arrow />
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <noscript>
+    <p class="wrap shelf-nojs"><a href="/work/">See every publication on the shelf</a></p>
+  </noscript>
+</div>
+
+<style>
+  .shelf-zone {
+    position: relative;
+    container-type: size;
+    height: var(--shelf-h);
+  }
+
+  .shelf {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.2cqh;
+    height: 100%;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .book {
+    --bg: var(--ink);
+    --fg: var(--paper);
+    --fg-soft: var(--aqua);
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--w) minmax(0, 1fr);
+    flex: 0 0 var(--w);
+    min-width: 0;
+    height: var(--h);
+    background: var(--bg);
+    color: var(--fg);
+    transition:
+      flex-grow 0.75s var(--ease),
+      height 0.75s var(--ease),
+      translate 0.4s var(--ease);
+    animation: settle 0.9s var(--ease) backwards;
+    animation-delay: calc(var(--i) * 38ms + 80ms);
+  }
+
+  .tone-paper {
+    --bg: var(--paper);
+    --fg: var(--ink);
+    --fg-soft: var(--teal-deep);
+  }
+  .tone-orange {
+    --bg: var(--orange);
+    --fg: var(--ink);
+    --fg-soft: var(--ink);
+  }
+  .tone-teal {
+    --bg: var(--teal-deep);
+    --fg: var(--paper);
+    --fg-soft: var(--aqua);
+  }
+
+  .book[data-open] {
+    flex-grow: 1;
+    height: 100%;
+  }
+
+  .book:not([data-open]):hover {
+    translate: 0 -1.6cqh;
+  }
+
+  @keyframes settle {
+    from {
+      translate: 0 12cqh;
+    }
+  }
+
+  .spine-h {
+    grid-column: 1;
+    min-height: 0;
+    font: inherit;
+  }
+
+  .spine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2cqh;
+    width: 100%;
+    height: 100%;
+    padding: 3.4cqh 0 2.8cqh;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    --focus: var(--fg);
+  }
+
+  .spine:focus-visible {
+    outline-offset: -5px;
+  }
+
+  .book[data-open] .spine {
+    cursor: default;
+  }
+
+  .spine-text {
+    writing-mode: vertical-rl;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-width: 100%;
+    display: block;
+    text-align: start;
+    overflow: hidden;
+  }
+
+  .spine-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--fs);
+    line-height: 1.02;
+    letter-spacing: 0.012em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .spine-client {
+    display: block;
+    margin-inline-start: 0;
+    padding-block-start: 0.1em;
+    margin-top: 0;
+    margin-right: 1cqh;
+    font-size: max(0.66rem, 2.75cqh);
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: var(--fg-soft);
+  }
+
+  .spine :global(.imprint) {
+    flex: none;
+    width: min(62%, 8.4cqh);
+    height: auto;
+    color: var(--fg);
+  }
+
+  /* The cover: what you see when the book comes out face-out. */
+
+  .cover {
+    grid-column: 2;
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s 0.75s;
+  }
+
+  .book[data-open] .cover {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .cover-inner {
+    position: absolute;
+    inset: 0 0 0 0;
+    min-width: 19rem;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: 1.2cqh 1.2cqh 0 0;
+  }
+
+  .cover-photo {
+    min-height: 0;
+    background: var(--aqua-pale);
+    overflow: hidden;
+  }
+
+  .cover-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cover-plate {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    row-gap: 0.3rem;
+    align-items: end;
+    padding: 1rem 1.1rem 1.05rem 0.4rem;
+  }
+
+  .cover-title {
+    grid-column: 1 / -1;
+    font-size: clamp(1.35rem, 5.6cqh, 2rem);
+    line-height: 1.02;
+  }
+
+  .cover-meta {
+    grid-column: 1 / -1;
+    color: var(--fg-soft);
+  }
+
+  .cover-note {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    max-width: 36ch;
+    text-wrap: pretty;
+  }
+
+  .cover-plate .more {
+    white-space: nowrap;
+    --focus: var(--fg);
+  }
+
+  .shelf-nojs {
+    padding-top: 0.75rem;
+    font-weight: 650;
+  }
+
+  @container (max-height: 360px) {
+    .cover-note {
+      display: none;
+    }
+    .cover-plate .more {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+
+  @media (max-width: 1559px) {
+    .tier-2 {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1239px) {
+    .tier-3 {
+      display: none;
+    }
+  }
+
+  /* Narrow screens: the shelf becomes a stack of reports lying flat. */
+  @media (max-width: 959px) {
+    .shelf-zone {
+      container-type: normal;
+      height: auto;
+    }
+
+    .shelf {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      height: auto;
+    }
+
+    .book {
+      --inset: calc((100 - var(--h)) * 0.55%);
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(3.5rem, auto) 0fr;
+      flex: none;
+      width: calc(100% - (100% - var(--h)) * 0.6);
+      height: auto;
+      transition: grid-template-rows 0.6s var(--ease), width 0.6s var(--ease);
+      animation: none;
+    }
+
+    .book[data-open] {
+      grid-template-rows: minmax(3.5rem, auto) 1fr;
+      width: 100%;
+      height: auto;
+    }
+
+    .book:not([data-open]):hover {
+      translate: none;
+    }
+
+    .spine {
+      flex-direction: row;
+      gap: 0.9rem;
+      padding: 0.6rem 0.9rem 0.6rem 1rem;
+    }
+
+    .spine-text {
+      writing-mode: horizontal-tb;
+      display: flex;
+      align-items: baseline;
+      gap: 0.8rem;
+      min-width: 0;
+    }
+
+    .spine-title {
+      font-size: 1.3rem;
+      line-height: 1.05;
+      min-width: 0;
+      padding-top: 0.12em;
+    }
+
+    .spine-client {
+      display: none;
+    }
+
+    .spine :global(.imprint) {
+      width: 1.7rem;
+    }
+
+    .cover {
+      grid-column: 1;
+      grid-row: 2;
+      min-height: 0;
+    }
+
+    .cover-inner {
+      position: static;
+      min-width: 0;
+      padding: 0 4px;
+      grid-template-rows: auto auto;
+    }
+
+    .cover-photo {
+      aspect-ratio: 3 / 2;
+      max-height: 52svh;
+      width: 100%;
+    }
+
+    .cover-plate {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0.9rem 0.75rem 1.1rem;
+      row-gap: 0.45rem;
+    }
+
+    .cover-title {
+      font-size: 1.6rem;
+    }
+
+    .cover-plate .more {
+      margin-top: 0.3rem;
+      justify-self: start;
+    }
+  }
+</style>

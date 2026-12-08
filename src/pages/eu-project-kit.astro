@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import BriefStarter from '../components/BriefStarter.astro';
+import CaseEntry from '../components/CaseEntry.astro';
+import Arrow from '../components/Arrow.astro';
+import { packs, site } from '../data/site';
+
+const kit = packs.find((p) => p.id === 'eu-kit')!;
+
+const contents = [
+  ['Identity', 'Logo, palette, typography, icon set and a photographic style, with a short guide for the partners.'],
+  ['Deliverable templates', 'Word and PowerPoint templates for deliverables, reports and presentations, ready for every partner to use.'],
+  ['Poster and roll-up', 'For kick-off meetings, conferences and stands.'],
+  ['Brochure', 'The project in one fold, for print and PDF.'],
+  ['Basic website', 'The project, its partners, news and downloads.'],
+  ['Annual fee', 'Updates through the life of the project: new covers, event material, infographics of results.'],
+  ['Revisions', 'Two rounds on each piece. Further rounds are priced in the proposal.'],
+];
+
+const subject = encodeURIComponent('Design subcontractor for an EU proposal');
+---
+
+<Base
+  title="EU project communication kit"
+  description="Identity, deliverable templates, poster, roll-up, brochure and a basic website for Horizon Europe, LIFE and Interreg consortia. From 7,500 € plus an annual fee."
+>
+  <PageHead
+    title="EU project communication kit"
+    lead="What a Horizon Europe, LIFE or Interreg project needs to look like one project from its first deliverable: an identity, templates, print material and a basic website. One studio, and one price you can write into the budget."
+    image="ce-poster-held"
+    alt="A person holding the CELINE project poster in front of their face, beside a plant."
+  >
+    <div class="actions">
+      <a class="btn" href="/start/?need=eu-kit">Start a brief <Arrow /></a>
+      <p class="actions__price">
+        <span class="display d3 nums">{kit.price}</span>
+        {kit.unit}
+      </p>
+    </div>
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__head">
+        <h2 class="display d2">What is in the kit</h2>
+        <p>
+          The communication work package asks for the same things in almost every project. We make them as one
+          system, so the poster, the deliverable and the website belong together.
+        </p>
+      </div>
+      <dl class="record">
+        {contents.map(([k, v]) => (
+          <div>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section on-teal proposal">
+    <div class="wrap proposal__grid">
+      <h2 class="display d1">Still writing the proposal?</h2>
+      <div class="proposal__text">
+        <p class="lead">
+          Name us as your design subcontractor. Tell us the call and the deadline, and we send you a scope and
+          a price to put in the budget.
+        </p>
+        <p>
+          Communication and dissemination are scored in the evaluation. A kit with a name and a figure behind
+          it is easier to defend than a line that says “design, to be decided”.
+        </p>
+        <a class="btn" href={`mailto:${site.email}?subject=${subject}`}>Write to us <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section proof">
+    <div class="wrap">
+      <h2 class="display d2">Two projects on the shelf</h2>
+      <CaseEntry slug="celine" image="ce-posters-street" rows={['Through', 'Sector', 'Kit']} span={7} level="h3" />
+      <CaseEntry slug="v2market" image="v2-branding" rows={['Sector', 'Kit']} span={6} flip level="h3" />
+    </div>
+  </section>
+
+  <BriefStarter need="eu-kit" />
+</Base>
+
+<style>
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    flex-wrap: wrap;
+  }
+
+  .actions__price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-weight: 550;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2rem var(--gap);
+    align-items: start;
+  }
+
+  .split__head {
+    display: grid;
+    gap: 1.1rem;
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .split__head p {
+    max-width: 30em;
+    font-weight: 500;
+  }
+
+  .proposal__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: 2rem var(--gap);
+    align-items: end;
+  }
+
+  .proposal__text {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .proposal__text > p:not(.lead) {
+    max-width: 52ch;
+  }
+
+  .proof h2 {
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  @media (max-width: 899px) {
+    .split,
+    .proposal__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .split__head {
+      position: static;
+    }
+  }
+</style>

@@ -1,0 +1,181 @@
+/* Behaviour for the whole site. Runs on first load and after every view transition. */
+
+const mail = 'hola@thinkthings.es';
+
+/* Global listeners are torn down before each page's init, so view transitions never stack them. */
+let page = new AbortController();
+
+function initMenu() {
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (!toggle || !menu) return;
+
+  const set = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.toggleAttribute('data-open', open);
+  };
+
+  toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      set(false);
+      toggle.focus();
+    }
+  }, { signal: page.signal });
+}
+
+/* The shelf: one book is always out. Pull another and it takes its place. */
+function initShelf() {
+  const shelf = document.querySelector<HTMLElement>('[data-shelf]');
+  if (!shelf) return;
+
+  const books = Array.from(shelf.querySelectorAll<HTMLElement>('.book'));
+  const spineOf = (book: HTMLElement) => book.querySelector<HTMLButtonElement>('.spine')!;
+  const coverOf = (book: HTMLElement) => book.querySelector<HTMLElement>('.cover')!;
+  const visible = () => books.filter((book) => book.offsetParent !== null);
+
+  const open = (target: HTMLElement) => {
+    for (const book of books) {
+      const on = book === target;
+      book.toggleAttribute('data-open', on);
+      spineOf(book).setAttribute('aria-expanded', String(on));
+      coverOf(book).inert = !on;
+    }
+  };
+
+  for (const book of books) {
+    const spine = spineOf(book);
+    spine.addEventListener('click', () => open(book));
+    spine.addEventListener('keydown', (event) => {
+      const row = visible();
+      const at = row.indexOf(book);
+      const stacked = getComputedStyle(shelf).flexDirection === 'column';
+      const next = stacked ? 'ArrowDown' : 'ArrowRight';
+      const prev = stacked ? 'ArrowUp' : 'ArrowLeft';
+      let to = -1;
+      if (event.key === next) to = Math.min(at + 1, row.length - 1);
+      else if (event.key === prev) to = Math.max(at - 1, 0);
+      else if (event.key === 'Home') to = 0;
+      else if (event.key === 'End') to = row.length - 1;
+      if (to < 0) return;
+      event.preventDefault();
+      spineOf(row[to]).focus();
+    });
+  }
+
+  /* If the open book drops off a narrower shelf, bring the default one out. */
+  const fallback = books.find((book) => book.hasAttribute('data-default')) ?? books[0];
+  let frame = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const current = books.find((book) => book.hasAttribute('data-open'));
+      if (!current || current.offsetParent === null) open(fallback);
+    });
+  }, { signal: page.signal });
+}
+
+/* The order slip: composes an email with the brief. No data leaves the browser. */
+function initSlip() {
+  const form = document.querySelector<HTMLFormElement>('[data-slip]');
+  if (!form) return;
+
+  const status = form.querySelector<HTMLElement>('[data-slip-status]');
+  const params = new URLSearchParams(window.location.search);
+
+  const need = params.get('need');
+  if (need) {
+    const radio = form.querySelector<HTMLInputElement>(`input[name="need"][value="${CSS.escape(need)}"]`);
+    if (radio) radio.checked = true;
+  }
+  const when = params.get('when');
+  if (when) {
+    const select = form.querySelector<HTMLSelectElement>('select[name="when"]');
+    if (select && Array.from(select.options).some((o) => o.value === when)) select.value = when;
+  }
+
+  const fieldError = (name: string, message: string) => {
+    const el = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+    const input = form.querySelector<HTMLElement>(`[name="${name}"]`);
+    if (el) el.textContent = message;
+    if (input) {
+      if (message) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+    return input;
+  };
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const value = (key: string) => String(data.get(key) ?? '').trim();
+
+    let firstBad: HTMLElement | null = null;
+    const check = (name: string, message: string, ok: boolean) => {
+      const input = fieldError(name, ok ? '' : message);
+      if (!ok && !firstBad) firstBad = input;
+    };
+
+    /* Checked in the order the fields appear, so focus lands on the first one to fix. */
+    let missing = 0;
+    const required: [string, string][] = [
+      ['organisation', 'Add the organisation the publication is for.'],
+      ['name', 'Add your name so we know who to answer.'],
+    ];
+    for (const [name, message] of required) {
+      const ok = value(name).length > 1;
+      if (!ok) missing += 1;
+      check(name, message, ok);
+    }
+
+    if (firstBad) {
+      (firstBad as HTMLElement).focus();
+      if (status) {
+        status.dataset.state = 'error';
+        status.textContent =
+          missing > 1 ? 'Two things are missing. They are marked above.' : 'One thing is missing. It is marked above.';
+      }
+      return;
+    }
+
+    const needLabel =
+      form.querySelector<HTMLInputElement>('input[name="need"]:checked')?.dataset.label ?? 'Not sure yet';
+    const whenSelect = form.querySelector<HTMLSelectElement>('select[name="when"]');
+    const whenLabel = whenSelect?.selectedOptions[0]?.textContent?.trim() ?? '';
+
+    const facts = [
+      `We need: ${needLabel}`,
+      `Organisation: ${value('organisation')}`,
+      value('document') && `Document: ${value('document')}`,
+      value('pages') && `Pages, roughly: ${value('pages')}`,
+      whenLabel && `Published: ${whenLabel}`,
+    ].filter(Boolean);
+    const blocks = ['Hello Think Things,', facts.join('\n'), value('notes'), value('name')].filter(Boolean);
+
+    const subject = `Brief: ${needLabel}, ${value('organisation')}`;
+    const href = `mailto:${mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(blocks.join('\n\n'))}`;
+    window.location.href = href;
+
+    if (status) {
+      status.dataset.state = 'sent';
+      status.textContent = `Your email app should now be open with the brief written out. If nothing opened, write to ${mail} and paste it in.`;
+    }
+  });
+
+  form.addEventListener('input', (event) => {
+    const target = event.target as HTMLInputElement;
+    if (target.name && target.getAttribute('aria-invalid')) fieldError(target.name, '');
+  });
+}
+
+function init() {
+  page.abort();
+  page = new AbortController();
+  document.documentElement.classList.add('js');
+  initMenu();
+  initShelf();
+  initSlip();
+}
+
+document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('js'));
+document.addEventListener('astro:page-load', init);

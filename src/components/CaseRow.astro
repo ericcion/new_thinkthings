@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import Arrow from './Arrow.astro';
+import { img } from '../data/images';
+import type { Case } from '../data/cases';
+
+interface Props {
+  item: Case;
+  /** Heading level for the client name. */
+  level?: 'h2' | 'h3';
+  /** Pair the thumbnail with the case page's opening plate across a page transition. */
+  morph?: boolean;
+}
+
+const { item, level: Tag = 'h3', morph = false } = Astro.props;
+const plate = item.images[0];
+---
+
+<a class="row" href={`/work/${item.slug}/`}>
+  <span class="row__plate plate">
+    <Image
+      src={img(plate.file)}
+      alt=""
+      widths={[320, 480, 720]}
+      sizes="(min-width: 720px) 15rem, 34vw"
+      transition:name={morph ? `plate-${item.slug}` : undefined}
+    />
+  </span>
+  <span class="row__text">
+    <Tag class="display row__client">{item.client}</Tag>
+    <span class="row__kind">{item.kind}</span>
+  </span>
+  <Arrow />
+</a>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: clamp(6.5rem, 17vw, 15rem) minmax(0, 1fr) 2rem;
+    gap: clamp(0.9rem, 2.4vw, 2.5rem);
+    align-items: center;
+    padding: clamp(0.75rem, 1.2vw, 1.1rem) clamp(0.25rem, 1vw, 1rem) clamp(0.75rem, 1.2vw, 1.1rem) 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    transition: background-color 0.3s var(--ease), color 0.3s var(--ease), padding 0.45s var(--ease);
+  }
+
+  .row__plate {
+    display: block;
+    aspect-ratio: 3 / 2;
+  }
+
+  .row__plate img {
+    transition: scale 0.8s var(--ease);
+  }
+
+  .row__text {
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+
+  .row__client {
+    font-size: var(--d3);
+    line-height: 1.02;
+  }
+
+  .row__kind {
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+
+  .row :global(svg) {
+    width: 1.75rem;
+    height: 1.75rem;
+    justify-self: end;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .row:hover {
+    background: var(--ink);
+    color: var(--paper);
+    padding-left: clamp(0.5rem, 1vw, 1rem);
+  }
+
+  .row:hover .row__plate img {
+    scale: 1.05;
+  }
+
+  .row:hover :global(svg) {
+    transform: translateX(0.3rem);
+    color: var(--orange);
+  }
+</style>

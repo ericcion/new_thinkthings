@@ -1,0 +1,248 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import BriefStarter from '../../components/BriefStarter.astro';
+import CaseRow from '../../components/CaseRow.astro';
+import Arrow from '../../components/Arrow.astro';
+import { cases, shelves, type Case, type CaseImage } from '../../data/cases';
+import { img } from '../../data/images';
+
+export function getStaticPaths() {
+  return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+interface Props {
+  item: Case;
+}
+
+const { item } = Astro.props;
+const at = cases.findIndex((c) => c.slug === item.slug);
+const next = cases[(at + 1) % cases.length];
+const shelf = shelves.find((s) => s.id === item.shelf)!;
+
+const [opening, ...rest] = item.images;
+const per = Math.ceil(rest.length / item.sections.length);
+const chunks = item.sections.map((_, i) => rest.slice(i * per, (i + 1) * per));
+
+/* Plates are never cropped. An odd one out takes the full width; pairs alternate 7/5 and 5/7. */
+function spread(images: CaseImage[], offset: number) {
+  const rows: { image: CaseImage; span: number }[][] = [];
+  let i = 0;
+  let flip = offset % 2 === 1;
+  if (images.length % 2 === 1) {
+    rows.push([{ image: images[0], span: img(images[0].file).width >= 1000 ? 12 : 6 }]);
+    i = 1;
+  }
+  for (; i < images.length; i += 2) {
+    const spans = flip ? [5, 7] : [7, 5];
+    rows.push(images.slice(i, i + 2).map((image, k) => ({ image, span: spans[k] })));
+    flip = !flip;
+  }
+  return rows;
+}
+
+const openingMeta = img(opening.file);
+const openingWide = openingMeta.width >= 1000;
+---
+
+<Base title={`${item.client}: ${item.kind}`} description={item.lead} image={openingMeta}>
+  <article>
+    <header class="head on-aqua">
+      <div class="wrap head__grid">
+        <h1 class="display d1">{item.title}</h1>
+        <p class="lead head__lead">{item.lead}</p>
+        <dl class="record head__record">
+          {item.record.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+          <div>
+            <dt>Shelf</dt>
+            <dd><a href={`/work/#${shelf.id}`}>{shelf.name}</a></dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap body">
+      <figure class:list={['opening', { 'opening--small': !openingWide }]}>
+        <Image
+          src={openingMeta}
+          alt={opening.alt}
+          widths={[640, 960, 1500]}
+          sizes="(min-width: 1440px) 1328px, 92vw"
+          loading="eager"
+          fetchpriority="high"
+          transition:name={`plate-${item.slug}`}
+        />
+      </figure>
+
+      {
+        item.sections.map((section, i) => (
+          <>
+            <section class="text">
+              <h2 class="display d3">{section.heading}</h2>
+              <div class="prose">
+                {section.body.map((p) => <p>{p}</p>)}
+                {section.list && (
+                  <ul>
+                    {section.list.map((li) => <li>{li}</li>)}
+                  </ul>
+                )}
+              </div>
+            </section>
+            {spread(chunks[i], i).map((row) => (
+              <div class="plates">
+                {row.map(({ image, span }) => {
+                  const meta = img(image.file);
+                  return (
+                    <figure style={`--span:${span}; --natural:${meta.width >= 1000 ? 'none' : meta.width + 'px'}`}>
+                      <Image
+                        src={meta}
+                        alt={image.alt}
+                        widths={[480, 800, 1200, 1500].filter((w) => w <= meta.width)}
+                        sizes={`(min-width: 900px) ${Math.round((span / 12) * 92)}vw, 92vw`}
+                      />
+                    </figure>
+                  );
+                })}
+              </div>
+            ))}
+          </>
+        ))
+      }
+    </div>
+
+    <footer class="after">
+      <div class="wrap">
+        <div class="after__head">
+          <h2 class="display d3">Next on the shelf</h2>
+          <a class="more" href="/work/">The whole shelf <Arrow /></a>
+        </div>
+        <CaseRow item={next} level="h3" />
+      </div>
+    </footer>
+  </article>
+
+  <BriefStarter />
+</Base>
+
+<style>
+  .head {
+    padding-block: clamp(2rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4.5rem);
+    border-bottom: var(--board) solid var(--ink);
+  }
+
+  .head__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem) var(--gap);
+    align-items: start;
+  }
+
+  .head h1 {
+    grid-column: 1 / span 10;
+  }
+
+  .head__lead {
+    grid-column: 1 / span 6;
+  }
+
+  .head__record {
+    grid-column: 8 / -1;
+  }
+
+  .body {
+    display: grid;
+    gap: clamp(1rem, 2vw, 2rem);
+    padding-block: clamp(1rem, 2vw, 2rem) clamp(3rem, 7vw, 6rem);
+  }
+
+  .opening {
+    background: var(--aqua-pale);
+  }
+
+  .opening img {
+    width: 100%;
+  }
+
+  .opening--small {
+    width: min(100%, 44rem);
+  }
+
+  .text {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: 1rem;
+    padding-block: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .text h2 {
+    grid-column: 1 / span 4;
+  }
+
+  .text .prose {
+    grid-column: 5 / span 7;
+    font-size: 1.125rem;
+  }
+
+  .text ul {
+    padding-left: 1.1em;
+  }
+
+  .text li + li {
+    margin-top: 0.35em;
+  }
+
+  .text li::marker {
+    color: var(--teal-deep);
+  }
+
+  .plates {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 2rem);
+    align-items: start;
+  }
+
+  .plates figure {
+    grid-column: span var(--span);
+    max-width: var(--natural);
+    background: var(--aqua-pale);
+  }
+
+  .plates img {
+    width: 100%;
+  }
+
+  .after {
+    padding-bottom: clamp(3rem, 7vw, 6rem);
+  }
+
+  .after__head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  @media (max-width: 899px) {
+    .head h1,
+    .head__lead,
+    .head__record,
+    .text h2,
+    .text .prose {
+      grid-column: 1 / -1;
+    }
+
+    .plates figure {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,153 @@
+---
+import Base from '../../layouts/Base.astro';
+import BriefStarter from '../../components/BriefStarter.astro';
+import CaseRow from '../../components/CaseRow.astro';
+import { cases, shelves } from '../../data/cases';
+
+const groups = shelves.map((shelf) => ({ ...shelf, items: cases.filter((c) => c.shelf === shelf.id) }));
+---
+
+<Base
+  title="Work"
+  description="The whole Think Things shelf: reports, magazines and books for European energy and housing associations, kits for EU-funded projects, and brand work."
+>
+  <section class="top on-aqua">
+    <div class="wrap top__grid">
+      <h1 class="display d1">The whole shelf</h1>
+      <p class="lead">
+        {cases.length} clients and projects, grouped by the kind of organisation they were made for. Reports and
+        publications come first, because that is most of what we do.
+      </p>
+      <nav class="top__jump" aria-label="Shelves">
+        <ul role="list">
+          {groups.map((g) => (
+            <li>
+              <a href={`#${g.id}`}>
+                {g.name} <span class="nums">{g.items.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  {
+    groups.map((g) => (
+      <section class="group" id={g.id} aria-labelledby={`h-${g.id}`}>
+        <div class="wrap group__grid">
+          <div class="group__head">
+            <h2 class="display d2" id={`h-${g.id}`}>{g.name}</h2>
+            <p>{g.note}</p>
+          </div>
+          <ul role="list" class="group__list">
+            {g.items.map((item) => (
+              <li>
+                <CaseRow item={item} morph />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <BriefStarter />
+</Base>
+
+<style>
+  .top {
+    padding-block: clamp(2rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
+    border-bottom: var(--board) solid var(--ink);
+  }
+
+  .top__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 1.25rem var(--gap);
+    align-items: end;
+  }
+
+  .top__jump {
+    grid-column: 1 / -1;
+    padding-top: clamp(1rem, 2vw, 2rem);
+  }
+
+  .top__jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .top__jump a {
+    display: inline-flex;
+    gap: 0.6em;
+    align-items: baseline;
+    padding: 0.55rem 0.9rem 0.5rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .top__jump a:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .top__jump .nums {
+    color: var(--aqua);
+    font-weight: 500;
+  }
+
+  .top__jump a:hover .nums {
+    color: var(--teal-deep);
+  }
+
+  .group {
+    padding-block: clamp(3rem, 6vw, 6rem);
+    scroll-margin-top: 1rem;
+  }
+
+  .group + .group {
+    padding-top: 0;
+  }
+
+  .group__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 1.5rem var(--gap);
+    align-items: start;
+  }
+
+  .group__head {
+    position: sticky;
+    top: 1.5rem;
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .group__head p {
+    max-width: 26em;
+    font-weight: 500;
+  }
+
+  .group__list {
+    margin: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  @media (max-width: 899px) {
+    .top__grid,
+    .group__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .group__head {
+      position: static;
+    }
+  }
+</style>

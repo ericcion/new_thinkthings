@@ -1,0 +1,96 @@
+---
+import '@fontsource/anton/latin-400.css';
+import '@fontsource/anton/latin-ext-400.css';
+import '@fontsource-variable/epilogue/wght.css';
+import '../styles/global.css';
+
+import { ClientRouter } from 'astro:transitions';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { img } from '../data/images';
+import { packs, site } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: ImageMetadata;
+}
+
+const { title, description = site.description, image = img('he-philosophy-stack') } = Astro.props;
+const fullTitle = title === site.name ? `${site.name} | Report design studio, Barcelona` : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  alternateName: site.legalName,
+  url: site.url,
+  email: site.email,
+  description: site.description,
+  slogan: site.tagline,
+  areaServed: 'Europe',
+  address: site.cities.map((city) => ({
+    '@type': 'PostalAddress',
+    addressLocality: city,
+    addressCountry: 'ES',
+  })),
+  sameAs: [site.instagram, site.youtube],
+  knowsAbout: [
+    'Report design',
+    'Editorial design',
+    'Annual reports',
+    'Infographics',
+    'Accessible PDF (PDF/UA)',
+    'EU project communication and dissemination',
+    'Energy policy publications',
+  ],
+  makesOffer: packs.map((p) => ({
+    '@type': 'Offer',
+    name: p.name,
+    description: `${p.includes} ${p.price}${p.unit ? ' ' + p.unit : ''}.`,
+  })),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#8ecfd3" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>
