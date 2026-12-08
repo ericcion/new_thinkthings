@@ -31,10 +31,11 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
           ))
         }
       </ul>
-      <a class="btn btn--small" href="/start/" data-action="start">
-        Start a brief <Arrow />
-      </a>
     </nav>
+
+    <a class="btn btn--small cta" href="/start/" data-action="start">
+      Start a brief <Arrow />
+    </a>
   </div>
 </header>
 
@@ -69,9 +70,11 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   }
 
   .nav {
-    display: flex;
-    align-items: center;
-    gap: clamp(1.25rem, 2.4vw, 2.5rem);
+    margin-left: auto;
+  }
+
+  .cta {
+    flex: none;
   }
 
   .nav ul {
@@ -123,22 +126,28 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   @media (max-width: 859px) {
     :global(html.js) .menu-toggle {
       display: inline-flex;
+      margin-left: auto;
     }
 
     .bar {
       flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
     }
 
+    /* The links drop below the bar; the brief button stays in it, always in reach. */
     .nav {
+      order: 3;
       flex-basis: 100%;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      padding-bottom: 1rem;
+      margin-left: 0;
+      padding-bottom: 0.75rem;
     }
 
     :global(html.js) .nav:not([data-open]) {
       display: none;
+    }
+
+    :global(html:not(.js)) .cta {
+      margin-left: auto;
     }
 
     .nav ul {
@@ -162,10 +171,34 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     .nav ul a[aria-current='page'] {
       color: var(--teal-deep);
     }
+  }
 
-    .nav .btn {
-      margin-top: 1rem;
-      justify-content: space-between;
+  @media (max-width: 479px) {
+    .logo {
+      width: 5.9rem;
+    }
+
+    .menu-toggle {
+      min-width: 2.75rem;
+      justify-content: center;
+    }
+
+    .menu-toggle__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .cta {
+      padding-inline: 0.8rem;
+      font-size: 1rem;
+    }
+
+    .cta :global(svg) {
+      display: none;
     }
   }
 </style>

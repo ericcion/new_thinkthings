@@ -180,7 +180,7 @@ const checks = [
   /* Hero: headline, then the shelf standing on the black board below. */
 
   .hero {
-    --shelf-h: clamp(280px, 43svh, 500px);
+    --shelf-share: 43svh;
     padding-top: clamp(0.5rem, 2.2svh, 2rem);
     overflow: clip;
   }
@@ -219,6 +219,25 @@ const checks = [
       grid-column: 1 / -1;
       max-width: 30em;
       padding-top: 1rem;
+    }
+  }
+
+  @media (max-width: 559px) {
+    .hero {
+      padding-top: 0;
+    }
+
+    .hero__title {
+      font-size: clamp(2.05rem, 9.6vw, 2.5rem);
+    }
+
+    .hero__deck {
+      padding-top: 0.7rem;
+      font-size: 1rem;
+    }
+
+    .hero__head {
+      padding-bottom: 1.1rem;
     }
   }
 

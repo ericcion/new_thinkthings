@@ -128,12 +128,14 @@ a:hover {
   border-radius: 1px;
 }
 
+/* Form controls are squared everywhere, including where a browser rounds them by default. */
 button,
 input,
 select,
 textarea {
   font: inherit;
   color: inherit;
+  border-radius: 0;
 }
 
 /* Type */
@@ -376,6 +378,7 @@ textarea {
 .record dd {
   font-weight: 500;
   line-height: 1.4;
+  text-wrap: pretty;
 }
 
 /* Photographs sit in the page like plates: square corners, no chrome */

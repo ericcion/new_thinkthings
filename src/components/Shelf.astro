@@ -1,13 +1,22 @@
 ---
 import { Image } from 'astro:assets';
 import { spines } from '../data/spines';
+import { caseBySlug } from '../data/cases';
 import { img } from '../data/images';
 import Arrow from './Arrow.astro';
 import Imprint from './Imprint.astro';
 
-/* Spine sizes are authored against a 414px-high shelf and scale with it. */
+/* Type sizes are authored against a 414px-high shelf and scale with it. */
 const REF = 4.14;
 const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
+
+/* Where the cover shows the same plate that opens its case, the photograph travels across the page change. */
+const travels = (s: (typeof spines)[number]) =>
+  caseBySlug(s.caseSlug)?.images[0].file === s.image ? `plate-${s.caseSlug}` : 'none';
+
+/* A spine is as wide as what is printed on it: the title's lines, the client's line, and a margin either side. */
+const width = (s: (typeof spines)[number]) =>
+  `calc(${unit((s.lines ? 2 : 1) * s.fs * 1.02)} + var(--client-line) + var(--spine-margin) * 2)`;
 ---
 
 <div class="shelf-zone">
@@ -18,7 +27,7 @@ const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
           class:list={['book', `tone-${s.tone}`, `tier-${s.tier}`]}
           data-open={s.open ? '' : undefined}
           data-default={s.open ? '' : undefined}
-          style={`--w:${unit(s.w)}; --h:${s.h}%; --fs:${unit(s.fs)}; --i:${i}`}
+          style={`--w:${width(s)}; --h:${s.h}%; --fs:${unit(s.fs)}; --i:${i}; --travels:${travels(s)}`}
         >
           <h2 class="spine-h">
             <button
@@ -29,7 +38,9 @@ const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
               aria-controls={`cover-${s.id}`}
             >
               <span class="spine-text">
-                <span class="spine-title">{s.title}</span>
+                <span class="spine-title">
+                  {s.lines ? s.lines.map((line, k) => <span class="spine-line">{k > 0 && ' '}{line}</span>) : s.title}
+                </span>
                 <span class="spine-client">{s.client}</span>
               </span>
               <Imprint />
@@ -69,18 +80,34 @@ const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
 </div>
 
 <style>
+  @property --out {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  /* The shelf is as tall as the viewport allows, and never so tall that the spines,
+     which grow with it, squeeze the open book. --spines is how many shelf-heights
+     of width the closed spines take at each tier. */
   .shelf-zone {
+    --spines: 2.5;
+    --shelf-w: calc(min(100vw, 120rem) - 2 * var(--pad));
     position: relative;
     container-type: size;
-    height: var(--shelf-h);
+    height: max(260px, min(clamp(280px, var(--shelf-share, 43svh), 500px), (var(--shelf-w) - 27rem) / var(--spines)));
   }
 
   .shelf {
+    /* What a spine's width is built from, besides its title. */
+    --client-size: max(0.6875rem, 2.75cqh);
+    --client-gap: 1cqh;
+    --client-line: calc(var(--client-size) * 1.1 + var(--client-gap));
+    --spine-margin: max(9px, 2.3cqh);
     display: flex;
     align-items: flex-end;
     gap: 1.2cqh;
     height: 100%;
-    max-width: var(--wrap);
+    max-width: 120rem;
     margin: 0 auto;
     padding: 0 var(--pad);
   }
@@ -94,15 +121,18 @@ const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
     grid-template-columns: var(--w) minmax(0, 1fr);
     flex: 0 0 var(--w);
     min-width: 0;
-    height: var(--h);
+    /* --out runs from 0, standing in line, to 1, pulled out to full height. Animating it
+       rather than the height keeps the books still when the window is resized. */
+    --out: 0;
+    height: calc(var(--h) + (100% - var(--h)) * var(--out));
     background: var(--bg);
     color: var(--fg);
     transition:
       flex-grow 0.75s var(--ease),
-      height 0.75s var(--ease),
+      --out 0.75s var(--ease),
       translate 0.4s var(--ease);
-    animation: settle 0.9s var(--ease) backwards;
-    animation-delay: calc(var(--i) * 38ms + 80ms);
+    animation: settle 0.8s var(--ease) backwards;
+    animation-delay: calc(var(--i) * 30ms + 60ms);
   }
 
   .tone-paper {
@@ -122,17 +152,30 @@ const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
   }
 
   .book[data-open] {
+    --out: 1;
     flex-grow: 1;
-    height: 100%;
   }
 
   .book:not([data-open]):hover {
     translate: 0 -1.6cqh;
   }
 
+  /* Once the books have landed the entrance is over; a resized window must not replay it. */
+  .shelf[data-settled] .book {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book {
+      animation: none;
+    }
+  }
+
+  /* A share of the book's own height, not of the shelf: keyframes that depend on
+     the container restart whenever it changes size. */
   @keyframes settle {
     from {
-      translate: 0 12cqh;
+      translate: 0 14%;
     }
   }
 
@@ -183,16 +226,17 @@ const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
     line-height: 1.02;
     letter-spacing: 0.012em;
     text-transform: uppercase;
-    text-wrap: balance;
+    white-space: nowrap;
+  }
+
+  .spine-line {
+    display: block;
   }
 
   .spine-client {
     display: block;
-    margin-inline-start: 0;
-    padding-block-start: 0.1em;
-    margin-top: 0;
-    margin-right: 1cqh;
-    font-size: max(0.66rem, 2.75cqh);
+    margin-right: var(--client-gap);
+    font-size: var(--client-size);
     font-weight: 650;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -245,6 +289,10 @@ const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
     object-fit: cover;
   }
 
+  .book[data-open] .cover-photo img {
+    view-transition-name: var(--travels);
+  }
+
   .cover-plate {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -293,12 +341,20 @@ const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
   }
 
   @media (max-width: 1559px) {
+    .shelf-zone {
+      --spines: 1.85;
+    }
+
     .tier-2 {
       display: none;
     }
   }
 
   @media (max-width: 1239px) {
+    .shelf-zone {
+      --spines: 1.5;
+    }
+
     .tier-3 {
       display: none;
     }
@@ -321,7 +377,7 @@ const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
     .book {
       --inset: calc((100 - var(--h)) * 0.55%);
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(3.5rem, auto) 0fr;
+      grid-template-rows: minmax(3.25rem, auto) 0fr;
       flex: none;
       width: calc(100% - (100% - var(--h)) * 0.6);
       height: auto;
@@ -330,7 +386,7 @@ const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
     }
 
     .book[data-open] {
-      grid-template-rows: minmax(3.5rem, auto) 1fr;
+      grid-template-rows: minmax(3.25rem, auto) 1fr;
       width: 100%;
       height: auto;
     }
@@ -342,7 +398,7 @@ const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
     .spine {
       flex-direction: row;
       gap: 0.9rem;
-      padding: 0.6rem 0.9rem 0.6rem 1rem;
+      padding: 0.5rem 0.9rem 0.5rem 1rem;
     }
 
     .spine-text {
@@ -358,6 +414,12 @@ const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
       line-height: 1.05;
       min-width: 0;
       padding-top: 0.12em;
+      white-space: normal;
+      text-wrap: balance;
+    }
+
+    .spine-line {
+      display: inline;
     }
 
     .spine-client {
@@ -382,7 +444,7 @@ const unit = (px: number) => `${(px / REF).toFixed(2)}cqh`;
     }
 
     .cover-photo {
-      aspect-ratio: 3 / 2;
+      aspect-ratio: 16 / 9;
       max-height: 52svh;
       width: 100%;
     }

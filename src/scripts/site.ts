@@ -63,6 +63,12 @@ function initShelf() {
     });
   }
 
+  /* The entrance plays once. Left running, it would replay whenever the shelf changes size. */
+  const settled = () => shelf.setAttribute('data-settled', '');
+  books[books.length - 1].addEventListener('animationend', settled, { once: true });
+  const landed = window.setTimeout(settled, 1600);
+  page.signal.addEventListener('abort', () => window.clearTimeout(landed));
+
   /* If the open book drops off a narrower shelf, bring the default one out. */
   const fallback = books.find((book) => book.hasAttribute('data-default')) ?? books[0];
   let frame = 0;

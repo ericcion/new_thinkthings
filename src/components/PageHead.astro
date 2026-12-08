@@ -67,6 +67,12 @@ const { title, lead, image, alt = '' } = Astro.props;
     animation: stand 0.9s var(--ease) backwards 0.1s;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .pagehead__plate {
+      animation: none;
+    }
+  }
+
   @keyframes stand {
     from {
       translate: 0 3rem;
