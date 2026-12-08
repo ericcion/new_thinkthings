@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T19:23:30Z",
+  "title": "Design System: Think Things",
+  "extensions": {
+    "colorMeta": {
+      "aqua": {
+        "role": "primary",
+        "displayName": "Aqua Wall",
+        "canonical": "#8ecfd3",
+        "tonalRamp": [
+          "#000f10",
+          "#002d30",
+          "#114e52",
+          "#307175",
+          "#559599",
+          "#86b8bc",
+          "#b9d8da",
+          "#e2f2f3"
+        ]
+      },
+      "orange": {
+        "role": "secondary",
+        "displayName": "Slip Orange",
+        "canonical": "#f07b00",
+        "tonalRamp": [
+          "#190500",
+          "#3f1b00",
+          "#6b3401",
+          "#9c4e01",
+          "#cf6a07",
+          "#f29350",
+          "#fdc39d",
+          "#ffeadd"
+        ]
+      },
+      "teal": {
+        "role": "tertiary",
+        "displayName": "Brand Teal",
+        "canonical": "#3f8287",
+        "tonalRamp": [
+          "#000f10",
+          "#002d30",
+          "#0d4f53",
+          "#2d7277",
+          "#53969b",
+          "#85b9bd",
+          "#b8d8da",
+          "#e2f2f3"
+        ]
+      },
+      "teal-deep": {
+        "role": "tertiary",
+        "displayName": "Deep Teal",
+        "canonical": "#24575b",
+        "tonalRamp": [
+          "#000e10",
+          "#0a2c2e",
+          "#204d50",
+          "#3d7074",
+          "#619397",
+          "#8eb7ba",
+          "#bdd7d9",
+          "#e5f1f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Board Ink",
+        "canonical": "#0a0a0a",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "aqua-pale": {
+        "role": "neutral",
+        "displayName": "Pale Aqua",
+        "canonical": "#e4f3f4",
+        "tonalRamp": [
+          "#080c0c",
+          "#202829",
+          "#3c4748",
+          "#5c696a",
+          "#7f8c8d",
+          "#a5b0b1",
+          "#cbd3d3",
+          "#ecefef"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(10 10 10 / 0.16)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles and the few statements a page is built around. Anton capitals, lines balanced."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings, client names in told cases, the three routes."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Package names, prices, client names in rows, step names, headings inside a case."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The first paragraph under a title, at most 34em wide."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, at most 68ch wide. Record values and short statements step up to 500."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Units under prices, notes beside actions, the colophon."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, record terms and the kind line under a title. Uppercase."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Action lettering in Anton capitals. The small button is 1.05rem."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one curve for every transition and entrance: an exponential ease-out, weight coming to rest on a board."
+      },
+      {
+        "name": "pull",
+        "value": "0.75s",
+        "purpose": "A book comes out: it rises to full height and takes the free width while the others close up; a leaning book stands up."
+      },
+      {
+        "name": "settle",
+        "value": "0.8s, each book 30ms after the one before, from 14% of its own height below",
+        "purpose": "The shelf lands once on load and never replays."
+      },
+      {
+        "name": "lift",
+        "value": "0.4s, translate 0 -1.6cqh",
+        "purpose": "A closed book lifts under the pointer."
+      },
+      {
+        "name": "unfold",
+        "value": "0.6s",
+        "purpose": "On the narrow stack, the open report unfolds its photograph and plate."
+      },
+      {
+        "name": "stand",
+        "value": "0.9s after 0.1s, from 3rem below",
+        "purpose": "The plate in a page head rises onto the board."
+      },
+      {
+        "name": "swap",
+        "value": "0.25s to 0.3s",
+        "purpose": "Ground and lettering swap on buttons and inverting rows."
+      },
+      {
+        "name": "nudge",
+        "value": "0.35s to 0.45s, about a quarter em to the right",
+        "purpose": "The arrow moves on hover; a hovered row slides in by its padding."
+      },
+      {
+        "name": "plate-transition",
+        "value": "view-transition-name: plate-<case>",
+        "purpose": "A page change carries the plate from its thumbnail or cover to the opening of the case."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations 0.001ms, entrances off",
+        "purpose": "With reduced motion requested, nothing travels: states change at once."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "shelf-14",
+        "value": "1560px"
+      },
+      {
+        "name": "shelf-12",
+        "value": "1240px"
+      },
+      {
+        "name": "headline-full",
+        "value": "1100px"
+      },
+      {
+        "name": "shelf-stack",
+        "value": "960px"
+      },
+      {
+        "name": "one-column",
+        "value": "900px"
+      },
+      {
+        "name": "menu",
+        "value": "860px"
+      },
+      {
+        "name": "starter-stack",
+        "value": "720px"
+      },
+      {
+        "name": "single-file",
+        "value": "560px"
+      },
+      {
+        "name": "compact",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action colour: orange with ink Anton capitals and the site arrow. Swaps to ink and paper on hover.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Start a brief <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.7em; min-height: 3.25rem; padding: 0.55rem 1.3rem 0.5rem; border: 0; border-radius: 0; font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: 1.2rem; font-weight: 400; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); background: var(--orange, #f07b00); color: var(--ink, #0a0a0a); } .ds-btn svg { flex: none; width: 1.15em; height: 1.15em; transition: transform 0.35s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:hover { background: var(--ink, #0a0a0a); color: var(--paper, #ffffff); } .ds-btn:hover svg { transform: translateX(0.25em); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid var(--ink, #0a0a0a); outline-offset: 3px; border-radius: 1px; }"
+    },
+    {
+      "name": "Ink Button, on the slip",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "On the orange order slip the button turns ink with paper lettering, and paper with ink lettering on hover.",
+      "html": "<div class=\"ds-slip-ground\"><button class=\"ds-btn-ink\" type=\"button\">Write the email <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></button></div>",
+      "css": ".ds-slip-ground { padding: 1.5rem; background: var(--orange, #f07b00); } .ds-btn-ink { display: inline-flex; align-items: center; gap: 0.7em; min-height: 3.25rem; padding: 0.55rem 1.3rem 0.5rem; border: 0; border-radius: 0; font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: 1.2rem; font-weight: 400; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); background: var(--ink, #0a0a0a); color: var(--paper, #ffffff); } .ds-btn-ink svg { flex: none; width: 1.15em; height: 1.15em; transition: transform 0.35s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-ink:hover { background: var(--paper, #ffffff); color: var(--ink, #0a0a0a); } .ds-btn-ink:hover svg { transform: translateX(0.25em); } .ds-btn-ink:active { transform: translateY(1px); } .ds-btn-ink:focus-visible { outline: 3px solid var(--ink, #0a0a0a); outline-offset: 3px; border-radius: 1px; }"
+    },
+    {
+      "name": "Link with arrow",
+      "kind": "custom",
+      "description": "The \"read on\" move: Epilogue 650, underlined, with the site arrow sliding right on hover.",
+      "html": "<a class=\"ds-more\" href=\"#\">Read the case <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></a>",
+      "css": ".ds-more { display: inline-flex; align-items: center; gap: 0.55em; color: var(--ink, #0a0a0a); font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); font-size: 1.0625rem; font-weight: 650; text-decoration-line: underline; text-decoration-thickness: 0.1em; text-underline-offset: 0.2em; } .ds-more svg { flex: none; width: 1.1em; height: 1.1em; transition: transform 0.35s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-more:hover { text-decoration-thickness: 0.16em; } .ds-more:hover svg { transform: translateX(0.3em); } .ds-more:focus-visible { outline: 3px solid var(--ink, #0a0a0a); outline-offset: 3px; border-radius: 1px; }"
+    },
+    {
+      "name": "Shelf of spines",
+      "kind": "custom",
+      "refersTo": "spine-teal",
+      "description": "The signature: books in ink, paper, deep teal and orange stand on the 14px board against the aqua wall, one of them out and face-out. A fixed-size sketch of the fluid original, which scales every measure with the shelf height.",
+      "html": "<ul class=\"ds-shelf\"><li class=\"ds-book ds-book--ink\" style=\"--h:84%; --fs:24px\"><button class=\"ds-spine\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-spine-text\"><span class=\"ds-spine-title\">Heroes of Hydrogen</span><span class=\"ds-spine-client\">Hydrogen Europe</span></span><svg class=\"ds-imprint\" viewBox=\"0 0 34 26\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"0\" width=\"30\" height=\"18\" rx=\"9\" fill=\"currentColor\"/><circle cx=\"5.4\" cy=\"20.6\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"1.7\" cy=\"24.2\" r=\"1.4\" fill=\"currentColor\"/><path d=\"M10.6 5h7v2.2h-2.4V13h-2.2V7.2h-2.4zM19.6 5h7v2.2h-2.4V13H22V7.2h-2.4z\" fill=\"var(--bg)\"/></svg></button></li><li class=\"ds-book ds-book--paper\" style=\"--h:78%; --fs:13px\"><button class=\"ds-spine\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-spine-text\"><span class=\"ds-spine-title\">The Hydrogen Europe Quarterly</span><span class=\"ds-spine-client\">Hydrogen Europe</span></span><svg class=\"ds-imprint\" viewBox=\"0 0 34 26\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"0\" width=\"30\" height=\"18\" rx=\"9\" fill=\"currentColor\"/><circle cx=\"5.4\" cy=\"20.6\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"1.7\" cy=\"24.2\" r=\"1.4\" fill=\"currentColor\"/><path d=\"M10.6 5h7v2.2h-2.4V13h-2.2V7.2h-2.4zM19.6 5h7v2.2h-2.4V13H22V7.2h-2.4z\" fill=\"var(--bg)\"/></svg></button></li><li class=\"ds-book ds-book--teal ds-book--open\" style=\"--h:100%; --fs:21px\"><button class=\"ds-spine\" type=\"button\" aria-expanded=\"true\"><span class=\"ds-spine-text\"><span class=\"ds-spine-title\">The Hydrogen Philosophy</span><span class=\"ds-spine-client\">Hydrogen Europe</span></span><svg class=\"ds-imprint\" viewBox=\"0 0 34 26\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"0\" width=\"30\" height=\"18\" rx=\"9\" fill=\"currentColor\"/><circle cx=\"5.4\" cy=\"20.6\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"1.7\" cy=\"24.2\" r=\"1.4\" fill=\"currentColor\"/><path d=\"M10.6 5h7v2.2h-2.4V13h-2.2V7.2h-2.4zM19.6 5h7v2.2h-2.4V13H22V7.2h-2.4z\" fill=\"var(--bg)\"/></svg></button><div class=\"ds-cover\"><div class=\"ds-cover-photo\"></div><div class=\"ds-cover-plate\"><p class=\"ds-cover-title\">The Hydrogen Philosophy</p><p class=\"ds-cover-meta\">Book for Hydrogen Europe</p><a class=\"ds-cover-more\" href=\"#\">Read the case <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></a></div></div></li><li class=\"ds-book ds-book--orange\" style=\"--h:81%; --fs:22px\"><button class=\"ds-spine\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-spine-text\"><span class=\"ds-spine-title\">The smartEn Map</span><span class=\"ds-spine-client\">smartEn</span></span><svg class=\"ds-imprint\" viewBox=\"0 0 34 26\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"0\" width=\"30\" height=\"18\" rx=\"9\" fill=\"currentColor\"/><circle cx=\"5.4\" cy=\"20.6\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"1.7\" cy=\"24.2\" r=\"1.4\" fill=\"currentColor\"/><path d=\"M10.6 5h7v2.2h-2.4V13h-2.2V7.2h-2.4zM19.6 5h7v2.2h-2.4V13H22V7.2h-2.4z\" fill=\"var(--bg)\"/></svg></button></li><li class=\"ds-book ds-book--ink\" style=\"--h:91%; --fs:24px\"><button class=\"ds-spine\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-spine-text\"><span class=\"ds-spine-title\">Carolina Herrera</span><span class=\"ds-spine-client\">Puig</span></span><svg class=\"ds-imprint\" viewBox=\"0 0 34 26\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"0\" width=\"30\" height=\"18\" rx=\"9\" fill=\"currentColor\"/><circle cx=\"5.4\" cy=\"20.6\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"1.7\" cy=\"24.2\" r=\"1.4\" fill=\"currentColor\"/><path d=\"M10.6 5h7v2.2h-2.4V13h-2.2V7.2h-2.4zM19.6 5h7v2.2h-2.4V13H22V7.2h-2.4z\" fill=\"var(--bg)\"/></svg></button></li></ul>",
+      "css": ".ds-shelf { display: flex; align-items: flex-end; gap: 4px; height: 310px; margin: 0; padding: 14px 0 0; list-style: none; background: var(--aqua, #8ecfd3); border-bottom: 14px solid var(--ink, #0a0a0a); font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); overflow: hidden; } .ds-book { --bg: var(--ink, #0a0a0a); --fg: var(--paper, #ffffff); --soft: var(--aqua, #8ecfd3); display: flex; flex: none; height: var(--h); background: var(--bg); color: var(--fg); transition: translate 0.4s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-book--paper { --bg: var(--paper, #ffffff); --fg: var(--ink, #0a0a0a); --soft: var(--teal-deep, #24575b); } .ds-book--orange { --bg: var(--orange, #f07b00); --fg: var(--ink, #0a0a0a); --soft: var(--ink, #0a0a0a); } .ds-book--teal { --bg: var(--teal-deep, #24575b); --fg: var(--paper, #ffffff); --soft: var(--aqua, #8ecfd3); } .ds-book--open { flex: 1 1 0; min-width: 0; } .ds-book:not(.ds-book--open):hover { translate: 0 -5px; } .ds-spine { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; width: calc(var(--fs) * 1.02 + 34px); height: 100%; padding: 10px 0 9px; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; } .ds-book--open .ds-spine { cursor: default; } .ds-spine:focus-visible { outline: 3px solid var(--fg); outline-offset: -5px; } .ds-spine-text { writing-mode: vertical-rl; flex: 1 1 auto; min-height: 0; overflow: hidden; text-align: start; } .ds-spine-title { display: block; font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: var(--fs); line-height: 1.02; letter-spacing: 0.012em; text-transform: uppercase; white-space: nowrap; } .ds-spine-client { display: block; margin-right: 3px; font-size: 0.6875rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; white-space: nowrap; color: var(--soft); } .ds-imprint { flex: none; width: 24px; height: auto; color: var(--fg); } .ds-cover { flex: 1 1 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 4px 4px 0 0; overflow: hidden; } .ds-cover-photo { min-height: 0; background: var(--aqua-pale, #e4f3f4); } .ds-cover-plate { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 1.5rem; align-items: end; padding: 0.9rem 1.1rem 1.05rem 0.4rem; } .ds-cover-title { grid-column: 1 / -1; margin: 0; font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: 1.75rem; font-weight: 400; line-height: 1; letter-spacing: 0.006em; text-transform: uppercase; } .ds-cover-meta { margin: 0; font-size: 0.78rem; font-weight: 650; letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.3; color: var(--soft); } .ds-cover-more { display: inline-flex; align-items: center; gap: 0.55em; color: inherit; font-weight: 650; white-space: nowrap; text-decoration-line: underline; text-decoration-thickness: 0.1em; text-underline-offset: 0.2em; } .ds-cover-more svg { width: 1.1em; height: 1.1em; transition: transform 0.35s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-cover-more:hover svg { transform: translateX(0.3em); } .ds-cover-more:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }"
+    },
+    {
+      "name": "Brief starter",
+      "kind": "custom",
+      "refersTo": "brief-starter",
+      "description": "The ink band the shelf stands on and the close of most pages: a sentence with two selects in aqua, then the primary button.",
+      "html": "<form class=\"ds-starter\"><p class=\"ds-starter-sentence\"><label for=\"ds-st-need\">We need</label><span class=\"ds-pick\"><select id=\"ds-st-need\"><option>a flagship report</option><option>a template system</option><option>an EU project kit</option><option>an accessible PDF</option></select></span><span class=\"ds-pick\"><select aria-label=\"Published\"><option>in three to six months</option><option>as soon as possible</option><option>in one or two months</option><option>later, no date yet</option></select></span></p><button class=\"ds-starter-btn\" type=\"button\">Start a brief <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></button></form>",
+      "css": ".ds-starter { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding: 1.2rem 1.5rem 1.5rem; border-top: 14px solid var(--ink, #0a0a0a); background: var(--ink, #0a0a0a); color: var(--paper, #ffffff); font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); } .ds-starter-sentence { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem 0.8rem; margin: 0; font-size: clamp(1.1rem, 1vw + 0.85rem, 1.6rem); font-weight: 500; line-height: 1.3; } .ds-pick { position: relative; display: inline-flex; } .ds-pick::after { content: ''; position: absolute; right: 0.15rem; top: 50%; width: 0.5em; height: 0.5em; border-right: 3px solid var(--aqua, #8ecfd3); border-bottom: 3px solid var(--aqua, #8ecfd3); transform: translateY(-70%) rotate(45deg); pointer-events: none; } .ds-pick select { appearance: none; max-width: 100%; padding: 0.15rem 1.6rem 0.2rem 0; border: 0; border-bottom: 3px solid var(--aqua, #8ecfd3); border-radius: 0; background: none; color: var(--aqua, #8ecfd3); font: inherit; font-weight: 650; cursor: pointer; } .ds-pick select:hover { border-bottom-color: var(--paper, #ffffff); color: var(--paper, #ffffff); } .ds-pick option { color: var(--ink, #0a0a0a); background: var(--paper, #ffffff); font-weight: 500; } .ds-starter-btn { display: inline-flex; align-items: center; gap: 0.7em; min-height: 3.25rem; padding: 0.55rem 1.3rem 0.5rem; border: 0; border-radius: 0; font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: 1.2rem; font-weight: 400; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); background: var(--orange, #f07b00); color: var(--ink, #0a0a0a); } .ds-starter-btn svg { flex: none; width: 1.15em; height: 1.15em; transition: transform 0.35s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-starter-btn:hover { background: var(--paper, #ffffff); color: var(--ink, #0a0a0a); } .ds-starter-btn:hover svg { transform: translateX(0.25em); } .ds-pick select:focus-visible, .ds-starter-btn:focus-visible { outline: 3px solid var(--aqua, #8ecfd3); outline-offset: 3px; }"
+    },
+    {
+      "name": "Catalogue record",
+      "kind": "custom",
+      "refersTo": "record-row",
+      "description": "Dense facts as ruled rows of label and value: a 2px rule on top, a hairline under each row.",
+      "html": "<dl class=\"ds-record\"><div><dt>Tagging</dt><dd>Headings, lists, tables and figures marked up, so assistive technology knows what each thing is.</dd></div><div><dt>Reading order</dt><dd>The sequence a screen reader follows, checked page by page.</dd></div><div><dt>Alternative text</dt><dd>Written descriptions for charts, infographics and photographs.</dd></div><div><dt>PDF/UA check</dt><dd>A final check against the standard before the file leaves the studio.</dd></div></dl>",
+      "css": ".ds-record { margin: 0; border-top: 2px solid var(--ink, #0a0a0a); color: var(--ink, #0a0a0a); font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); } .ds-record > div { display: grid; grid-template-columns: minmax(7.5rem, 0.42fr) 1fr; gap: 1rem; padding-block: 0.7rem 0.65rem; border-bottom: 1px solid var(--rule, rgb(10 10 10 / 0.16)); } .ds-record dt { font-size: 0.78rem; font-weight: 650; letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.45; padding-top: 0.12em; } .ds-record dd { margin: 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.4; text-wrap: pretty; }"
+    },
+    {
+      "name": "Price list",
+      "kind": "custom",
+      "refersTo": "price-list",
+      "description": "A publisher's price list on ink: package name and who it is for, what it includes, the price in orange Anton, and an orange go square.",
+      "html": "<div class=\"ds-prices-ground\"><ul class=\"ds-prices\"><li><div><h3 class=\"ds-prices-name\">Flagship report</h3><p class=\"ds-prices-for\">Associations and companies</p></div><p class=\"ds-prices-includes\">Concept, editorial system, 40 to 80 pages, infographics and icons, accessible PDF and web version.</p><p class=\"ds-prices-price\">from 8,000 €</p><a class=\"ds-prices-go\" href=\"#\" aria-label=\"Start a brief for: Flagship report\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></a></li><li><div><h3 class=\"ds-prices-name\">EU project kit</h3><p class=\"ds-prices-for\">Horizon Europe, LIFE and Interreg consortia</p></div><p class=\"ds-prices-includes\">Identity, deliverable templates, poster, roll-up, brochure and a basic website.</p><p class=\"ds-prices-price\">from 7,500 € <span>plus annual fee</span></p><a class=\"ds-prices-go\" href=\"#\" aria-label=\"Start a brief for: EU project kit\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></a></li></ul></div>",
+      "css": ".ds-prices-ground { padding: 1.5rem; background: var(--ink, #0a0a0a); color: var(--paper, #ffffff); font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); } .ds-prices { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--paper, #ffffff); } .ds-prices li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4.5fr) minmax(0, 3fr) 3.25rem; gap: 0.5rem 1.5rem; align-items: center; padding-block: clamp(1.1rem, 2vw, 1.75rem); border-bottom: 1px solid rgb(255 255 255 / 0.22); } .ds-prices-name { margin: 0; font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: clamp(1.5rem, 1.5vw + 0.9rem, 2.25rem); font-weight: 400; line-height: 1.04; letter-spacing: 0.006em; text-transform: uppercase; } .ds-prices-for { margin: 0.3rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--aqua, #8ecfd3); } .ds-prices-includes { margin: 0; max-width: 44ch; font-size: 1.0625rem; line-height: 1.55; } .ds-prices-price { display: grid; justify-items: end; margin: 0; text-align: right; color: var(--orange, #f07b00); font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: clamp(1.5rem, 1.5vw + 0.9rem, 2.25rem); line-height: 1.04; letter-spacing: 0.006em; text-transform: uppercase; font-variant-numeric: tabular-nums lining-nums; } .ds-prices-price span { color: var(--paper, #ffffff); font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); font-size: 0.875rem; line-height: 1.5; letter-spacing: 0; text-transform: none; } .ds-prices-go { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; background: var(--orange, #f07b00); color: var(--ink, #0a0a0a); transition: background-color 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-prices-go svg { width: 1.5rem; height: 1.5rem; transition: transform 0.35s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-prices-go:hover { background: var(--paper, #ffffff); } .ds-prices-go:hover svg { transform: translateX(0.2rem); } .ds-prices-go:focus-visible { outline: 3px solid var(--aqua, #8ecfd3); outline-offset: 3px; }"
+    },
+    {
+      "name": "Order slip fields",
+      "kind": "input",
+      "refersTo": "slip-field",
+      "description": "The form as an order slip on orange: choice rows with square boxes that turn ink when chosen, and text fields that are a 2px ink line to write on.",
+      "html": "<form class=\"ds-slip\"><fieldset><legend class=\"ds-label\">What do you need?</legend><ul class=\"ds-needs\"><li><label><input type=\"radio\" name=\"ds-need\" checked><span class=\"ds-needs-name\">Flagship report</span><span class=\"ds-needs-price\">from 8,000 €</span></label></li><li><label><input type=\"radio\" name=\"ds-need\"><span class=\"ds-needs-name\">Template system</span><span class=\"ds-needs-price\">from 4,500 €</span></label></li><li><label><input type=\"radio\" name=\"ds-need\"><span class=\"ds-needs-name\">Something else</span><span class=\"ds-needs-price\">we will work it out</span></label></li></ul></fieldset><div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-org\">Organisation</label><input id=\"ds-org\" type=\"text\" autocomplete=\"organization\"></div></form>",
+      "css": ".ds-slip { display: grid; gap: 1.6rem; padding: 1.5rem; background: var(--orange, #f07b00); color: var(--ink, #0a0a0a); font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); } .ds-slip fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .ds-slip legend { padding: 0 0 0.6rem; } .ds-label { font-size: 0.78rem; font-weight: 650; letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.3; } .ds-needs { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink, #0a0a0a); } .ds-needs label { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; padding: 0.7rem 0.6rem 0.65rem; border-bottom: 1px solid rgb(10 10 10 / 0.28); cursor: pointer; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-needs label:hover { background: rgb(10 10 10 / 0.09); } .ds-needs label:has(input:checked) { background: var(--ink, #0a0a0a); color: var(--paper, #ffffff); } .ds-needs label:has(input:focus-visible) { outline: 3px solid var(--ink, #0a0a0a); outline-offset: 2px; } .ds-needs input { appearance: none; width: 1.25rem; height: 1.25rem; margin: 0; border: 2px solid currentColor; border-radius: 0; background: none; outline: none; cursor: pointer; } .ds-needs input:checked { background: var(--orange, #f07b00); border-color: var(--paper, #ffffff); } .ds-needs-name { font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: 1.35rem; text-transform: uppercase; letter-spacing: 0.015em; line-height: 1.1; padding-top: 0.1em; } .ds-needs-price { font-size: 0.875rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums lining-nums; } .ds-field { display: grid; gap: 0.35rem; } .ds-field input { width: 100%; padding: 0.5rem 0 0.45rem; border: 0; border-bottom: 2px solid var(--ink, #0a0a0a); border-radius: 0; background: none; color: inherit; font: inherit; font-size: 1.15rem; font-weight: 500; line-height: 1.35; caret-color: var(--ink, #0a0a0a); } .ds-field input:hover { background: rgb(10 10 10 / 0.07); } .ds-field input:focus-visible { outline: 3px solid var(--ink, #0a0a0a); outline-offset: 3px; background: rgb(255 255 255 / 0.3); }"
+    },
+    {
+      "name": "Case row",
+      "kind": "custom",
+      "refersTo": "case-row-hover",
+      "description": "How work is listed: a 3:2 plate, the client in Anton, the kind of work and the arrow, between rules. The whole row inverts to ink under the pointer.",
+      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-row-plate\"></span><span class=\"ds-row-text\"><span class=\"ds-row-client\">Hydrogen Europe</span><span class=\"ds-row-kind\">Reports, magazine, photobook, book</span></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></a>",
+      "css": ".ds-row { display: grid; grid-template-columns: clamp(6.5rem, 17vw, 15rem) minmax(0, 1fr) 2rem; gap: clamp(0.9rem, 2.4vw, 2.5rem); align-items: center; padding: clamp(0.75rem, 1.2vw, 1.1rem) clamp(0.25rem, 1vw, 1rem) clamp(0.75rem, 1.2vw, 1.1rem) 0; border-top: 2px solid var(--ink, #0a0a0a); border-bottom: 1px solid var(--rule, rgb(10 10 10 / 0.16)); color: var(--ink, #0a0a0a); font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); text-decoration: none; transition: background-color 0.3s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.3s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), padding 0.45s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-row-plate { display: block; aspect-ratio: 3 / 2; background: var(--aqua-pale, #e4f3f4); } .ds-row-text { display: grid; gap: 0.3rem; min-width: 0; } .ds-row-client { font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: clamp(1.5rem, 1.5vw + 0.9rem, 2.25rem); line-height: 1.02; letter-spacing: 0.006em; text-transform: uppercase; } .ds-row-kind { font-size: 1.0625rem; font-weight: 500; line-height: 1.55; } .ds-row svg { width: 1.75rem; height: 1.75rem; justify-self: end; transition: transform 0.45s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-row:hover { background: var(--ink, #0a0a0a); color: var(--paper, #ffffff); padding-left: clamp(0.5rem, 1vw, 1rem); } .ds-row:hover svg { transform: translateX(0.3rem); color: var(--orange, #f07b00); } .ds-row:focus-visible { outline: 3px solid var(--ink, #0a0a0a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Header navigation",
+      "kind": "nav",
+      "refersTo": "button-small",
+      "description": "The bar on the aqua wall: four links whose 3px underline grows from the left, and the small primary button. The logo is a raster asset and is left out of this sketch.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><ul><li><a href=\"#\" aria-current=\"page\">Work</a></li><li><a href=\"#\">Report design</a></li><li><a href=\"#\">EU project kit</a></li><li><a href=\"#\">Studio</a></li></ul><a class=\"ds-nav-cta\" href=\"#\">Start a brief <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; padding: 1rem 1.5rem; background: var(--aqua, #8ecfd3); color: var(--ink, #0a0a0a); font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); } .ds-nav ul { display: flex; flex-wrap: wrap; gap: clamp(1.1rem, 2.2vw, 2.25rem); list-style: none; margin: 0; padding: 0; } .ds-nav ul a { display: inline-block; padding-block: 0.5rem; color: inherit; font-size: 1rem; font-weight: 600; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat; transition: background-size 0.35s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav ul a:hover, .ds-nav ul a[aria-current='page'] { background-size: 100% 3px; } .ds-nav-cta { display: inline-flex; align-items: center; gap: 0.7em; min-height: 2.75rem; padding: 0.55rem 1rem 0.5rem; background: var(--orange, #f07b00); color: var(--ink, #0a0a0a); font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: 1.05rem; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; line-height: 1; white-space: nowrap; transition: background-color 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav-cta svg { flex: none; width: 1.15em; height: 1.15em; transition: transform 0.35s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav-cta:hover { background: var(--ink, #0a0a0a); color: var(--paper, #ffffff); } .ds-nav-cta:hover svg { transform: translateX(0.25em); } .ds-nav a:focus-visible { outline: 3px solid var(--ink, #0a0a0a); outline-offset: 3px; border-radius: 1px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Publisher's Backlist",
+    "overview": "The site is the studio's bookshelf. Every publication Think Things designed stands on it as a spine with its real title and its real client, on an aqua wall, on a thick black board. Pull a spine and the report comes out face-out, with its photograph, its title and a way into the case. The work is the first thing a visitor meets, and it is always named.\n\nThe rest of the site borrows from the same trade. Dense facts are a catalogue record: ruled rows of label and value. Prices are a publisher's price list on black. The form is an order slip on orange. The page closes on a colophon. Surfaces are flat and square, lettering is loud, text is quiet. The brand is the studio's existing one, taken from thinkthings.es and left as it is: Anton in capitals, Epilogue for text, aqua, teal, orange, black and white, and the speech bubble as the only curve.\n\nThings move like weight on a board. One ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)) drives everything. Books settle once when the page loads, a book lifts under the pointer, and a pulled book rises to full height while the others close up. A page change carries the plate across from its thumbnail or cover to the case. This world refuses the studio default of a tagline over a thumbnail grid and a row of client logos.",
+    "keyCharacteristics": [
+      "Work shown as named spines, named rows and told cases, never as anonymous thumbnails.",
+      "Whole grounds of flat colour: aqua wall, paper, pale aqua, board ink, deep teal, slip orange.",
+      "A 14px ink board under everything that stands on aqua.",
+      "Anton in capitals for anything that is a title, a price or an action. Epilogue for everything read as a sentence.",
+      "Square corners, no shadows. The bubble is the logo's shape and nobody else's.",
+      "Ruled lists: a 2px rule to open, hairlines between rows, rows that invert to ink under the pointer.",
+      "One arrow, one easing curve, one settle on load."
+    ],
+    "rules": [
+      {
+        "name": "The Whole Ground Rule",
+        "body": "Colour arrives as a whole ground, edge to edge. A section stands on exactly one of six: aqua wall, paper, pale aqua, board ink, deep teal or slip orange. The ground sets its own text, rule and focus colours, and components inherit them.",
+        "section": "colors"
+      },
+      {
+        "name": "The Orange Is The Brief Rule",
+        "body": "Off the shelf, orange marks the way to a brief: the button, the go square, the price on ink, the slip. Orange lettering sits on ink and nowhere else. Lettering on orange is ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brand Teal Rule",
+        "body": "Brand teal (#3f8287) is for display lettering only. Grounds, books and anything smaller than a title use deep teal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Spine Lettering Rule",
+        "body": "Anton is always capitals, weight 400, with a line-height at or near 1, and it never runs as a sentence of body text. The one exception is the email address in the colophon, which keeps its real case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Kind Line Rule",
+        "body": "A label names a field or a record row, or sits under a title to say what kind of thing it is. It is never stacked above a headline to announce it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Real Order Rule",
+        "body": "Big numerals appear only where the order is the content, as in the steps from manuscript to final files. Prices and counts use tabular lining figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Board Rule",
+        "body": "Whatever stands on the aqua wall stands on a board: a 14px ink edge closes every aqua opening (the home shelf, each page head, the case head) and opens the footer. Plates and books are aligned to it at the foot.",
+        "section": "layout"
+      },
+      {
+        "name": "The No Shadow Rule",
+        "body": "Nothing casts a shadow and nothing glows. If a surface needs to stand out, it changes ground or it moves on the board.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Bubble Rule",
+        "body": "The bubble shape stays with the logo and its imprint. Everything else is a rectangle.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Two Rules Rule",
+        "body": "A list is opened by 2px and divided by 1px. 3px is for controls and focus, 14px is the board. No other line weights.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do stand every section on one whole ground (aqua wall, paper, pale aqua, board ink, deep teal or slip orange) and let the ground set the text, rule and focus colours.",
+      "Do close an aqua opening with the 14px board and align whatever stands on it at the foot.",
+      "Do name every piece of work: its title or client, and what it is, beside every plate.",
+      "Do set dense facts as a catalogue record: a 2px rule, then hairline rows of label and value.",
+      "Do set a price in title-size Anton with tabular figures, its unit in small text beside or under it, next to the action it belongs to.",
+      "Do keep every corner square (0px) and every surface flat.",
+      "Do use the one arrow for every \"go\", and let it nudge right on hover.",
+      "Do move things with the one ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)), and drop entrances and transitions when reduced motion is asked for.",
+      "Do keep text pairs at 4.5:1 or better and every button at least 2.75rem tall (3.25rem for the primary)."
+    ],
+    "donts": [
+      "Don't round corners or borrow the bubble for buttons, fields, plates or tags. The bubble belongs to the logo and its imprint.",
+      "Don't add shadows, glows, blur or colour gradients.",
+      "Don't set Anton in lower case or as running text. The email address in the colophon is the one exception.",
+      "Don't set orange lettering on paper, pale aqua, aqua or deep teal. Orange lettering sits on ink; lettering on orange is ink.",
+      "Don't use brand teal (#3f8287) for a ground or for text below display size. Use deep teal (#24575b).",
+      "Don't stack a label above a headline to announce it. A label names a field or a record row, or sits under a title as its kind line.",
+      "Don't set text over a photograph. A title sits on a plate beside or under it.",
+      "Don't dress photographs: no rounded corners, no shadows, no overlays, no caption bars. On a case page, don't crop them.",
+      "Don't show work as an anonymous thumbnail grid or clients as a row of logos. Work is a named spine, a named row or a told case; clients are set as names.",
+      "Don't number things that have no order. Big numerals are for steps.",
+      "Don't add a hue. The palette is the five brand colours and the two tones derived from them.",
+      "Don't bounce, spring or loop. A book settles once."
+    ]
+  }
+}
