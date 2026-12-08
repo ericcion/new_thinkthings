@@ -1,0 +1,441 @@
+---
+import { Image } from 'astro:assets';
+import { to } from '../data/paths';
+import { thoughts } from '../data/thoughts';
+import { caseBySlug } from '../data/cases';
+import { img } from '../data/images';
+import { scatter } from '../scripts/scatter';
+import Arrow from './Arrow.astro';
+
+/* Below 760px the thoughts rest at this share of their size. The stylesheet's --k says the same,
+   and OPEN is its --Hn: the height of the open bubble on a wide field. */
+const SMALL = 0.64;
+const OPEN = 176;
+
+/* Where each thought sits before the script takes over, and for good without it. */
+const WIDE = { width: 1440, height: 387 };
+const NARROW = { width: 390, height: 304 };
+const wide = scatter(thoughts.map((t) => t.size / 2), WIDE.width, WIDE.height, OPEN);
+const first = thoughts.filter((t) => t.tier === 1);
+const narrow = scatter(first.map((t) => (t.size * SMALL) / 2), NARROW.width, NARROW.height);
+const share = (n: number) => (n * 100).toFixed(2) + '%';
+
+const spots = thoughts.map((t, i) => {
+  const small = narrow[first.indexOf(t)] ?? { x: 0, y: 0 };
+  return {
+    fx: share(wide[i].x / WIDE.width),
+    fy: share(wide[i].y / WIDE.height),
+    nx: share(small.x / NARROW.width),
+    ny: share(small.y / NARROW.height),
+    /* Near the right edge a thought opens to the left. The script decides again from where it has drifted. */
+    flip: wide[i].x > WIDE.width * 0.62,
+  };
+});
+
+/* Where a thought holds the same plate that opens its case, the photograph travels across the page change. */
+const travels = (t: (typeof thoughts)[number]) =>
+  caseBySlug(t.caseSlug)?.images[0].file === t.image ? `plate-${t.caseSlug}` : 'none';
+---
+
+<div class="thoughts" data-thoughts>
+  <ul class="thoughts__field" role="list" aria-label="Projects we designed" data-thoughts-field>
+    {
+      thoughts.map((t, i) => (
+        <li
+          class:list={['thought', `tone-${t.tone}`, `tier-${t.tier}`]}
+          style={`--d:${t.size}; --fx:${spots[i].fx}; --fy:${spots[i].fy}; --nx:${spots[i].nx}; --ny:${spots[i].ny}; --i:${i}; --travels:${travels(t)}`}
+          data-thought
+          data-flip={spots[i].flip ? '' : undefined}
+        >
+          <a class="thought__link" href={to(`/work/${t.caseSlug}/`)}>
+            <span class="thought__body">
+              <span class="thought__photo">
+                {/* The link is named by its title. The photograph is described on the case page. */}
+                <Image src={img(t.image)} alt="" width={176} height={176} fit="cover" densities={[1, 2]} loading="eager" />
+              </span>
+              <span class="thought__text">
+                <span class="thought__title display">{t.title}</span>
+                <span class="thought__meta label">
+                  {t.kind} for {t.client === 'EU project' ? 'an EU project' : t.client}
+                </span>
+                <span class="thought__more">
+                  Read the case <Arrow />
+                </span>
+              </span>
+            </span>
+            <span class="thought__tail" aria-hidden="true" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+</div>
+
+<style>
+  /* The field: small thoughts adrift above the board. At rest a thought is a round photograph trailing two dots.
+     Open, it is the logo's bubble with the photograph at one end and its name beside it. */
+
+  .thoughts {
+    --k: 1;
+    --Hn: 176;
+    --H: calc(var(--Hn) * 0.0625rem);
+    --W: 27rem;
+    --ring: 0.5rem;
+    --recede: 0.86;
+    position: relative;
+    height: clamp(20rem, var(--field-share, 43svh), 30rem);
+  }
+
+  .thoughts__field {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  /* A thought is a point: the centre of its round end. The script moves the point. */
+  .thought {
+    --s: calc(var(--d) * var(--k) / var(--Hn));
+    position: absolute;
+    left: var(--fx);
+    top: var(--fy);
+    width: 0;
+    height: 0;
+    z-index: 0;
+    transition: z-index 0s 0.5s;
+  }
+
+  .thoughts[data-live] .thought {
+    left: 0;
+    top: 0;
+    will-change: translate;
+  }
+
+  .tone-ink {
+    --bg: var(--ink);
+    --fg: var(--paper);
+    --fg-soft: var(--aqua);
+  }
+  .tone-paper {
+    --bg: var(--paper);
+    --fg: var(--ink);
+    --fg-soft: var(--teal-deep);
+  }
+  .tone-orange {
+    --bg: var(--orange);
+    --fg: var(--ink);
+    --fg-soft: var(--ink);
+  }
+  .tone-teal {
+    --bg: var(--teal-deep);
+    --fg: var(--paper);
+    --fg-soft: var(--aqua);
+  }
+
+  /* The link is always the size of the open bubble. At rest it is scaled down around its round end
+     and clipped to it, so growing costs no layout. */
+  .thought__link {
+    position: absolute;
+    left: calc(var(--H) / -2);
+    top: calc(var(--H) / -2);
+    display: block;
+    width: var(--W);
+    height: var(--H);
+    border-radius: calc(var(--H) / 2);
+    color: var(--fg);
+    text-decoration: none;
+    transform-origin: calc(var(--H) / 2) 50%;
+    scale: var(--s);
+    transition: scale 0.4s var(--ease);
+    pointer-events: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .thought__body {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    border-radius: inherit;
+    background: var(--bg);
+    clip-path: inset(0 calc(100% - var(--H)) 0 0 round calc(var(--H) / 2));
+    transition: clip-path 0.4s var(--ease);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .thought__photo {
+    flex: none;
+    width: calc(var(--H) - var(--ring) * 2);
+    height: calc(var(--H) - var(--ring) * 2);
+    margin: var(--ring);
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--aqua-pale);
+  }
+
+  .thought__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .thought__text {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+    padding: 0 calc(var(--H) * 0.2) 0 0.4rem;
+    opacity: 0;
+    transition: opacity 0.14s linear;
+  }
+
+  .thought__title {
+    font-size: 1.4rem;
+    line-height: 1.03;
+  }
+
+  .thought__meta {
+    font-size: 0.7rem;
+    color: var(--fg-soft);
+    text-wrap: balance;
+  }
+
+  .thought__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: 0.15rem;
+    font-size: 0.9rem;
+    font-weight: 650;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-thickness: 0.1em;
+    text-underline-offset: 0.2em;
+  }
+
+  .thought__more :global(svg) {
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .thought__link:hover .thought__more :global(svg) {
+    transform: translateX(0.3em);
+  }
+
+  /* The tail: the two dots of the logo's bubble, in the same places and sizes relative to its height. */
+  .thought__tail {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+
+  .thought__tail::before,
+  .thought__tail::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .thought__tail::before {
+    left: 15.6%;
+    top: 100%;
+    width: 28.8%;
+    height: 28.8%;
+  }
+
+  .thought__tail::after {
+    left: 1.6%;
+    top: 126.6%;
+    width: 15.6%;
+    height: 15.6%;
+  }
+
+  /* Open, the dots stay modest: the bubble grows more than its tail does. */
+  .thought__tail {
+    transform-origin: 30% 100%;
+    transition: scale 0.4s var(--ease);
+  }
+
+  .thought[data-open] .thought__tail,
+  .thoughts:not([data-live]) .thought:is(:hover, :focus-within) .thought__tail {
+    scale: 0.62;
+    transition-duration: 0.55s;
+  }
+
+  /* Opening to the left: the photograph stays where it is and the name appears on its other side. */
+  .thought[data-flip] .thought__link {
+    left: calc(var(--H) / 2 - var(--W));
+    transform-origin: calc(100% - var(--H) / 2) 50%;
+  }
+
+  .thought[data-flip] .thought__body {
+    flex-direction: row-reverse;
+    clip-path: inset(0 0 0 calc(100% - var(--H)) round calc(var(--H) / 2));
+  }
+
+  .thought[data-flip] .thought__text {
+    padding: 0 0.4rem 0 calc(var(--H) * 0.2);
+  }
+
+  .thought[data-flip] .thought__tail {
+    left: auto;
+    right: 0;
+  }
+
+  /* Open: by the script where it runs, by hover and focus where it does not. */
+  .thought[data-open],
+  .thoughts:not([data-live]) .thought:is(:hover, :focus-within) {
+    z-index: 2;
+    transition: z-index 0s;
+  }
+
+  .thought[data-open] .thought__link,
+  .thoughts:not([data-live]) .thought:is(:hover, :focus-within) .thought__link {
+    scale: 1;
+    transition-duration: 0.55s;
+  }
+
+  .thought[data-open] .thought__body,
+  .thoughts:not([data-live]) .thought:is(:hover, :focus-within) .thought__body {
+    clip-path: inset(0 round calc(var(--H) / 2));
+    transition-duration: 0.55s;
+  }
+
+  .thought[data-open] .thought__text,
+  .thoughts:not([data-live]) .thought:is(:hover, :focus-within) .thought__text {
+    opacity: 1;
+    transition: opacity 0.28s linear 0.16s;
+  }
+
+  .thought[data-open] .thought__photo :global(img) {
+    view-transition-name: var(--travels);
+  }
+
+  /* Focus: around the whole bubble when it is open, around its round end when it is not. */
+  .thought__link:focus-visible {
+    outline: none;
+  }
+
+  .thought[data-open] .thought__link:focus-visible,
+  .thoughts:not([data-live]) .thought__link:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  .thoughts[data-live] .thought:not([data-open]) .thought__link:focus-visible .thought__tail {
+    border-radius: 50%;
+    outline: calc(3px / var(--s)) solid var(--ink);
+    outline-offset: calc(4px / var(--s));
+  }
+
+  /* While one is open the rest draw back a little. */
+  .thoughts[data-busy] .thought:not([data-open]) .thought__link {
+    scale: calc(var(--s) * var(--recede));
+  }
+
+  /* The entrance: each thought comes up once. */
+  @media (prefers-reduced-motion: no-preference) {
+    .thought {
+      animation: thought-in 0.7s var(--ease) both;
+      animation-delay: calc(var(--i) * 45ms + 120ms);
+    }
+  }
+
+  @keyframes thought-in {
+    from {
+      opacity: 0;
+      scale: 0.4;
+    }
+  }
+
+  .tier-2,
+  .tier-3,
+  .tier-4 {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .tier-2 {
+      display: block;
+    }
+  }
+
+  @media (min-width: 1180px) {
+    .tier-3 {
+      display: block;
+    }
+  }
+
+  @media (min-width: 1400px) {
+    .tier-4 {
+      display: block;
+    }
+  }
+
+  @media (max-width: 759px) {
+    .thoughts {
+      --k: 0.64;
+      height: 19rem;
+    }
+
+    .thought {
+      left: var(--nx);
+      top: var(--ny);
+    }
+  }
+
+  @media (max-width: 559px) {
+    .thoughts {
+      --Hn: 148;
+      --W: min(21.5rem, 100vw - 1.5rem);
+      --ring: 0.4rem;
+    }
+
+    .thought__text {
+      gap: 0.35rem;
+    }
+
+    .thought__title {
+      font-size: 1.15rem;
+    }
+
+    .thought__meta {
+      font-size: 0.66rem;
+    }
+
+    .thought__more {
+      font-size: 0.85rem;
+    }
+  }
+
+  @media (max-width: 379px) {
+    .thoughts {
+      --Hn: 126;
+    }
+
+    .thought__text {
+      padding-right: calc(var(--H) * 0.22);
+    }
+
+    .thought[data-flip] .thought__text {
+      padding-left: calc(var(--H) * 0.22);
+    }
+
+    .thought__title {
+      font-size: 1.05rem;
+    }
+
+    .thought__meta {
+      font-size: 0.62rem;
+    }
+  }
+</style>

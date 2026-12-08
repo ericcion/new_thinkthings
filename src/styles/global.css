@@ -260,7 +260,7 @@ textarea {
   color: var(--paper);
 }
 
-/* The button: a shelf label, squared. The bubble shape stays with the logo. */
+/* The button: a shelf label, squared. The bubble shape stays with the logo and the thoughts of the home hero. */
 
 .btn {
   --btn-bg: var(--orange);

@@ -32,7 +32,7 @@ The site is built for `https://www.thinkthings.es` at the root of the domain. A 
 | --- | --- |
 | Packages and prices, clients, contact details | `src/data/site.ts` |
 | Cases (text, record rows, images) | `src/data/cases.ts` |
-| The spines on the home shelf | `src/data/spines.ts` |
+| The thought bubbles in the home hero | `src/data/thoughts.ts` |
 | Photographs of the work | `src/assets/work/` |
 | Colours, type scale, shared styles | `src/styles/global.css` |
 | Pages | `src/pages/` |

@@ -2,7 +2,7 @@
 import { to } from '../data/paths';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Shelf from '../components/Shelf.astro';
+import Thoughts from '../components/Thoughts.astro';
 import BriefStarter from '../components/BriefStarter.astro';
 import PriceList from '../components/PriceList.astro';
 import OrderSlip from '../components/OrderSlip.astro';
@@ -35,7 +35,7 @@ const routes = [
   },
 ];
 
-/* The home page tells five cases. Each one shows a different plate from the one on the shelf. */
+/* The home page tells five cases. Each one shows a different plate from the one its thought holds. */
 const told = [
   { slug: 'hydrogen-europe', image: 'he-heroes-2023', rows: ['Sector', 'Working together since', 'Formats'], span: 7 },
   { slug: 'housing-europe', image: 'hou-austria', rows: ['Sector', 'Publication'], span: 6 },
@@ -56,12 +56,21 @@ const checks = [
   <section class="hero on-aqua">
     <div class="wrap hero__head">
       <h1 class="display hero__title">Reports and publications that make complex energy and policy content clear.</h1>
-      <p class="hero__deck">
-        A two-person design studio in Barcelona and Zaragoza. Every spine on this shelf is a project we
-        designed. Pull one out.
-      </p>
+      <div class="hero__aside">
+        <p class="hero__deck">
+          A two-person design studio in Barcelona and Zaragoza. Every bubble below holds a project we
+          designed. Stop on one.
+        </p>
+        <button class="hero__pause" type="button" data-thoughts-pause hidden>
+          <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+            <path class="hero__bars" d="M2 1h3v10H2zM7 1h3v10H7z"></path>
+            <path class="hero__go" d="M2.5 1l8 5-8 5z"></path>
+          </svg>
+          <span data-thoughts-pause-label>Pause the drift</span>
+        </button>
+      </div>
     </div>
-    <Shelf />
+    <Thoughts />
   </section>
 
   <BriefStarter />
@@ -178,10 +187,10 @@ const checks = [
 </Base>
 
 <style>
-  /* Hero: headline, then the shelf standing on the black board below. */
+  /* Hero: headline, then the field of thoughts adrift above the black board. */
 
   .hero {
-    --shelf-share: 43svh;
+    --field-share: 43svh;
     padding-top: clamp(0.5rem, 2.2svh, 2rem);
     overflow: clip;
   }
@@ -200,14 +209,61 @@ const checks = [
     line-height: 0.97;
   }
 
-  .hero__deck {
+  .hero__aside {
     grid-column: 10 / -1;
+    display: grid;
+    justify-items: start;
+    gap: 0.4rem;
+  }
+
+  .hero__deck {
     max-width: 22em;
-    padding-bottom: 0.35em;
     font-size: 1.05rem;
     font-weight: 550;
     line-height: 1.4;
     text-wrap: pretty;
+  }
+
+  /* The drift can always be stopped. The control sits with the sentence that explains the bubbles. */
+  .hero__pause {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    min-height: 2rem;
+    margin-left: -0.25rem;
+    padding: 0 0.25rem;
+    border: 0;
+    background: none;
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .hero__pause[hidden] {
+    display: none;
+  }
+
+  .hero__pause svg {
+    width: 0.7rem;
+    height: 0.7rem;
+    fill: currentColor;
+  }
+
+  .hero__pause:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.14em;
+    text-underline-offset: 0.25em;
+  }
+
+  .hero__go,
+  .hero__pause[data-paused] .hero__bars {
+    display: none;
+  }
+
+  .hero__pause[data-paused] .hero__go {
+    display: inline;
   }
 
   @media (max-width: 1099px) {
@@ -216,10 +272,13 @@ const checks = [
       font-size: var(--d1);
     }
 
-    .hero__deck {
+    .hero__aside {
       grid-column: 1 / -1;
-      max-width: 30em;
       padding-top: 1rem;
+    }
+
+    .hero__deck {
+      max-width: 30em;
     }
   }
 
@@ -232,8 +291,11 @@ const checks = [
       font-size: clamp(2.05rem, 9.6vw, 2.5rem);
     }
 
-    .hero__deck {
+    .hero__aside {
       padding-top: 0.7rem;
+    }
+
+    .hero__deck {
       font-size: 1rem;
     }
 
