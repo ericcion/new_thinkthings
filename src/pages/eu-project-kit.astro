@@ -1,4 +1,5 @@
 ---
+import { to } from '../data/paths';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import BriefStarter from '../components/BriefStarter.astro';
@@ -32,7 +33,7 @@ const subject = encodeURIComponent('Design subcontractor for an EU proposal');
     alt="A person holding the CELINE project poster in front of their face, beside a plant."
   >
     <div class="actions">
-      <a class="btn" href="/start/?need=eu-kit">Start a brief <Arrow /></a>
+      <a class="btn" href={to('/start/?need=eu-kit')}>Start a brief <Arrow /></a>
       <p class="actions__price">
         <span class="display d3 nums">{kit.price}</span>
         {kit.unit}

@@ -1,3 +1,5 @@
+import { to } from './paths';
+
 export const site = {
   name: 'Think Things',
   legalName: 'Think Things Studio',
@@ -12,10 +14,10 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/work/', label: 'Work' },
-  { href: '/report-design/', label: 'Report design' },
-  { href: '/eu-project-kit/', label: 'EU project kit' },
-  { href: '/studio/', label: 'Studio' },
+  { href: to('/work/'), label: 'Work' },
+  { href: to('/report-design/'), label: 'Report design' },
+  { href: to('/eu-project-kit/'), label: 'EU project kit' },
+  { href: to('/studio/'), label: 'Studio' },
 ];
 
 export interface Pack {
@@ -39,7 +41,7 @@ export const packs: Pack[] = [
     includes:
       'Concept, editorial system, 40 to 80 pages, infographics and icons, accessible PDF and web version.',
     price: 'from 8,000 €',
-    href: '/report-design/',
+    href: to('/report-design/'),
   },
   {
     id: 'templates',
@@ -49,7 +51,7 @@ export const packs: Pack[] = [
     includes:
       'InDesign, Word and PowerPoint templates for briefings, position papers and presentations, with a usage guide.',
     price: 'from 4,500 €',
-    href: '/report-design/#templates',
+    href: to('/report-design/#templates'),
   },
   {
     id: 'eu-kit',
@@ -60,7 +62,7 @@ export const packs: Pack[] = [
       'Identity, deliverable templates, poster, roll-up, brochure and a basic website.',
     price: 'from 7,500 €',
     unit: 'plus annual fee',
-    href: '/eu-project-kit/',
+    href: to('/eu-project-kit/'),
   },
   {
     id: 'accessible-pdf',
@@ -70,7 +72,7 @@ export const packs: Pack[] = [
     includes: 'Tagging, reading order, alternative text and a PDF/UA check.',
     price: 'from 600 €',
     unit: 'per document',
-    href: '/report-design/#accessible-pdf',
+    href: to('/report-design/#accessible-pdf'),
   },
   {
     id: 'retainer',
@@ -80,7 +82,7 @@ export const packs: Pack[] = [
     includes: 'A monthly pool of work with priority and a fixed price.',
     price: '1,500 to 3,000 €',
     unit: 'per month',
-    href: '/report-design/#retainer',
+    href: to('/report-design/#retainer'),
   },
 ];
 

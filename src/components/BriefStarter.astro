@@ -1,4 +1,5 @@
 ---
+import { to } from '../data/paths';
 import Arrow from './Arrow.astro';
 import { packs, timings } from '../data/site';
 
@@ -11,7 +12,7 @@ const { need = 'flagship' } = Astro.props;
 const article = (short: string) => (/^[aeiou]/i.test(short) || short.startsWith('EU') ? 'an' : 'a');
 ---
 
-<form class="starter on-ink" action="/start/" method="get" aria-label="Start a brief">
+<form class="starter on-ink" action={to('/start/')} method="get" aria-label="Start a brief">
   <div class="wrap starter__row">
     <p class="starter__sentence">
       <label for="st-need">We need</label>

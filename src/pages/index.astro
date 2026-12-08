@@ -1,4 +1,5 @@
 ---
+import { to } from '../data/paths';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Shelf from '../components/Shelf.astro';
@@ -15,21 +16,21 @@ const routes = [
     who: 'You publish reports',
     what: 'Annual reports, position papers, magazines and books. One flagship a year, or everything you publish.',
     price: 'from 8,000 €',
-    href: '/report-design/',
+    href: to('/report-design/'),
     go: 'Report design',
   },
   {
     who: 'You coordinate an EU project',
     what: 'Identity, deliverable templates, poster, roll-up, brochure and a basic website, from one studio.',
     price: 'from 7,500 €',
-    href: '/eu-project-kit/',
+    href: to('/eu-project-kit/'),
     go: 'EU project kit',
   },
   {
     who: 'You run a brand',
     what: 'Art direction, training and launch material, as we make for Carolina Herrera at Puig.',
     price: 'on request',
-    href: '/work/#brand',
+    href: to('/work/#brand'),
     go: 'Brand work',
   },
 ];
@@ -107,7 +108,7 @@ const checks = [
     <div class="wrap">
       <div class="told__head">
         <h2 class="display d2">Five clients, told in full</h2>
-        <a class="more" href="/work/">The whole shelf <Arrow /></a>
+        <a class="more" href={to('/work/')}>The whole shelf <Arrow /></a>
       </div>
 
       {told.map((t, i) => <CaseEntry {...t} flip={i % 2 === 1} />)}
@@ -130,7 +131,7 @@ const checks = [
           already exists.
         </p>
         <div class="access__cta">
-          <a class="btn" href="/start/?need=accessible-pdf">Send us a PDF <Arrow /></a>
+          <a class="btn" href={to('/start/?need=accessible-pdf')}>Send us a PDF <Arrow /></a>
           <p class="access__price"><span class="display d3 nums">from 600 €</span> per document</p>
         </div>
       </div>
@@ -168,7 +169,7 @@ const checks = [
             point of contact.
           </p>
         </div>
-        <a class="more" href="/studio/">Meet the studio <Arrow /></a>
+        <a class="more" href={to('/studio/')}>Meet the studio <Arrow /></a>
       </div>
     </div>
   </section>

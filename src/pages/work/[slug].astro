@@ -1,4 +1,5 @@
 ---
+import { to } from '../../data/paths';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import BriefStarter from '../../components/BriefStarter.astro';
@@ -60,7 +61,7 @@ const openingWide = openingMeta.width >= 1000;
           ))}
           <div>
             <dt>Shelf</dt>
-            <dd><a href={`/work/#${shelf.id}`}>{shelf.name}</a></dd>
+            <dd><a href={to(`/work/#${shelf.id}`)}>{shelf.name}</a></dd>
           </div>
         </dl>
       </div>
@@ -119,7 +120,7 @@ const openingWide = openingMeta.width >= 1000;
       <div class="wrap">
         <div class="after__head">
           <h2 class="display d3">Next on the shelf</h2>
-          <a class="more" href="/work/">The whole shelf <Arrow /></a>
+          <a class="more" href={to('/work/')}>The whole shelf <Arrow /></a>
         </div>
         <CaseRow item={next} level="h3" />
       </div>

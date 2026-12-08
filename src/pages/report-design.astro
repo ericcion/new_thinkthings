@@ -1,4 +1,5 @@
 ---
+import { to } from '../data/paths';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import BriefStarter from '../components/BriefStarter.astro';
@@ -62,7 +63,7 @@ const reports = cases.filter((c) => c.shelf === 'policy');
     alt="Cover and introduction spread of the report Clean Ammonia in the Future Energy System, designed for Hydrogen Europe."
   >
     <div class="actions">
-      <a class="btn" href="/start/?need=flagship">Start a brief <Arrow /></a>
+      <a class="btn" href={to('/start/?need=flagship')}>Start a brief <Arrow /></a>
       <p class="actions__price"><span class="display d3 nums">{flagship.price}</span> for a flagship report</p>
     </div>
   </PageHead>
@@ -127,7 +128,7 @@ const reports = cases.filter((c) => c.shelf === 'policy');
                 <span class="display d3 nums">{l.price}</span>
                 {l.unit && <span>{l.unit}</span>}
               </p>
-              <a class="more" href={`/start/?need=${l.id}`}>
+              <a class="more" href={to(`/start/?need=${l.id}`)}>
                 Start a brief<span class="visually-hidden">: {l.name}</span>
                 <Arrow />
               </a>

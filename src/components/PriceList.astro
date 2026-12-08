@@ -1,4 +1,5 @@
 ---
+import { to } from '../data/paths';
 import Arrow from './Arrow.astro';
 import { packs } from '../data/site';
 
@@ -36,7 +37,7 @@ const list = only ? packs.filter((p) => only.includes(p.id)) : packs;
               <span class="display d3 nums">{p.price}</span>
               {p.unit && <span class="small">{p.unit}</span>}
             </p>
-            <a class="prices__go" href={`/start/?need=${p.id}`} aria-label={`Start a brief for: ${p.name}`}>
+            <a class="prices__go" href={to(`/start/?need=${p.id}`)} aria-label={`Start a brief for: ${p.name}`}>
               <Arrow />
             </a>
           </li>

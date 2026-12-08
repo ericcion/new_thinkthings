@@ -1,10 +1,11 @@
 import type { APIRoute } from 'astro';
 import { cases, shelves } from '../data/cases';
 import { clients, packs, site } from '../data/site';
+import { to } from '../data/paths';
 
 /* A plain-text summary of the site for language models, built from the same data as the pages. */
 export const GET: APIRoute = () => {
-  const url = (path: string) => new URL(path, site.url).href;
+  const url = (path: string) => new URL(to(path), import.meta.env.SITE).href;
   const lines = [
     `# ${site.name}`,
     '',

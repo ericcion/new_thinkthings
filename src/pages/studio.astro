@@ -1,4 +1,5 @@
 ---
+import { to } from '../data/paths';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
@@ -117,7 +118,7 @@ const people = [
         </div>
         <div class="where__go">
           <p>Our association clients are in Brussels, and we work with them in English.</p>
-          <a class="more" href="/work/">See the work <Arrow /></a>
+          <a class="more" href={to('/work/')}>See the work <Arrow /></a>
         </div>
       </div>
     </div>

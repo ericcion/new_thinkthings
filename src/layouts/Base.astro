@@ -1,4 +1,5 @@
 ---
+import { to } from '../data/paths';
 import '@fontsource/anton/latin-400.css';
 import '@fontsource/anton/latin-ext-400.css';
 import '@fontsource-variable/epilogue/wght.css';
@@ -23,6 +24,8 @@ const fullTitle = title === site.name ? `${site.name} | Report design studio, Ba
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site);
+/* A build served anywhere but the studio's own domain is a preview, and stays out of search results. */
+const preview = Astro.site?.hostname !== new URL(site.url).hostname;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -65,8 +68,9 @@ const jsonLd = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {preview && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" href={to('/favicon.png')} />
+    <link rel="apple-touch-icon" href={to('/apple-touch-icon.png')} />
     <meta name="theme-color" content="#8ecfd3" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -75,7 +79,7 @@ const jsonLd = {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogUrl} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href={to('/sitemap-index.xml')} />
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>

@@ -1,4 +1,5 @@
 ---
+import { to } from '../data/paths';
 import { Image } from 'astro:assets';
 import { spines } from '../data/spines';
 import { caseBySlug } from '../data/cases';
@@ -69,7 +70,7 @@ const width = (s: (typeof spines)[number]) =>
                   {s.kind} for {s.client === 'EU project' ? 'an EU project' : s.client}
                 </p>
                 <p class="cover-note">{s.note}</p>
-                <a class="more" href={`/work/${s.caseSlug}/`}>
+                <a class="more" href={to(`/work/${s.caseSlug}/`)}>
                   Read the case <Arrow />
                 </a>
               </div>
@@ -80,7 +81,7 @@ const width = (s: (typeof spines)[number]) =>
     }
   </ul>
   <noscript>
-    <p class="wrap shelf-nojs"><a href="/work/">See everything on the shelf</a></p>
+    <p class="wrap shelf-nojs"><a href={to('/work/')}>See everything on the shelf</a></p>
   </noscript>
 </div>
 

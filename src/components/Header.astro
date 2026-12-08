@@ -1,4 +1,5 @@
 ---
+import { to } from '../data/paths';
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-think-things.png';
 import Arrow from './Arrow.astro';
@@ -10,7 +11,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 
 <header class="site-header on-aqua">
   <div class="wrap bar">
-    <a class="logo" href="/" aria-label="Think Things, home">
+    <a class="logo" href={to('/')} aria-label="Think Things, home">
       <Image src={logo} alt="" width={242} height={104} loading="eager" />
     </a>
 
@@ -33,7 +34,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       </ul>
     </nav>
 
-    <a class="btn btn--small cta" href="/start/" data-action="start">
+    <a class="btn btn--small cta" href={to('/start/')} data-action="start">
       Start a brief <Arrow />
     </a>
   </div>

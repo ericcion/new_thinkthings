@@ -1,4 +1,5 @@
 ---
+import { to } from '../data/paths';
 import { Image } from 'astro:assets';
 import Arrow from './Arrow.astro';
 import { caseBySlug } from '../data/cases';
@@ -24,7 +25,7 @@ const record = item.record.filter(([k]) => rows.includes(k));
 ---
 
 <article class:list={['entry', { 'entry--flip': flip }]} style={`--span:${span}`}>
-  <a class="entry__plate plate" href={`/work/${item.slug}/`} tabindex="-1" aria-hidden="true">
+  <a class="entry__plate plate" href={to(`/work/${item.slug}/`)} tabindex="-1" aria-hidden="true">
     <Image
       src={img(plate.file)}
       alt=""
@@ -34,7 +35,7 @@ const record = item.record.filter(([k]) => rows.includes(k));
   </a>
   <div class="entry__text">
     <Tag class="display d2">
-      <a href={`/work/${item.slug}/`}>{item.client}</a>
+      <a href={to(`/work/${item.slug}/`)}>{item.client}</a>
     </Tag>
     <p class="label entry__kind">{item.kind}</p>
     <p class="entry__lead">{item.lead}</p>
@@ -50,7 +51,7 @@ const record = item.record.filter(([k]) => rows.includes(k));
         </dl>
       )
     }
-    <a class="more" href={`/work/${item.slug}/`}>
+    <a class="more" href={to(`/work/${item.slug}/`)}>
       Read the case<span class="visually-hidden">: {item.client}</span>
       <Arrow />
     </a>

@@ -1,4 +1,5 @@
 ---
+import { to } from '../data/paths';
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 ---
@@ -9,8 +10,8 @@ import Arrow from '../components/Arrow.astro';
       <h1 class="display lost__h">This one is not on the shelf</h1>
       <p class="lead">The page you asked for was moved, renamed or never printed.</p>
       <div class="lost__go">
-        <a class="btn" href="/work/">See the whole shelf <Arrow /></a>
-        <a class="more" href="/">Back to the front page <Arrow /></a>
+        <a class="btn" href={to('/work/')}>See the whole shelf <Arrow /></a>
+        <a class="more" href={to('/')}>Back to the front page <Arrow /></a>
       </div>
     </div>
   </section>

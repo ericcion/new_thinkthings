@@ -1,4 +1,5 @@
 ---
+import { to } from '../data/paths';
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-think-things.png';
 import { nav, site } from '../data/site';
@@ -14,14 +15,14 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="cols">
-      <a class="foot-logo" href="/" aria-label="Think Things, home">
+      <a class="foot-logo" href={to('/')} aria-label="Think Things, home">
         <Image src={logo} alt="" width={300} height={128} />
       </a>
 
       <nav aria-label="Footer">
         <ul role="list">
           {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-          <li><a href="/start/">Start a brief</a></li>
+          <li><a href={to('/start/')}>Start a brief</a></li>
         </ul>
       </nav>
 
