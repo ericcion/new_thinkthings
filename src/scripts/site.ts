@@ -34,7 +34,32 @@ function initShelf() {
   const coverOf = (book: HTMLElement) => book.querySelector<HTMLElement>('.cover')!;
   const visible = () => books.filter((book) => book.offsetParent !== null);
 
+  const innerOf = (book: HTMLElement) => book.querySelector<HTMLElement>('.cover-inner')!;
+  const stacked = () => getComputedStyle(shelf).flexDirection === 'column';
+
+  /* How wide the target's cover will be once it is out: the shelf, less every spine, the gaps, and the leaning book's room. */
+  const coverWidth = (target: HTMLElement) => {
+    const row = visible();
+    const gap = parseFloat(getComputedStyle(shelf).columnGap) || 0;
+    const spines = row.reduce((sum, book) => sum + book.querySelector<HTMLElement>('.spine-h')!.offsetWidth, 0);
+    const leaning = row.find((book) => book.classList.contains('lean') && book !== target);
+    const run = leaning ? (parseFloat(getComputedStyle(leaning).getPropertyValue('--run')) * shelf.clientHeight) / 100 : 0;
+    return shelf.clientWidth - spines - gap * (row.length - 1) - run;
+  };
+
+  let pinned = 0;
   const open = (target: HTMLElement) => {
+    const current = books.find((book) => book.hasAttribute('data-open'));
+    window.clearTimeout(pinned);
+    for (const book of books) book.style.removeProperty('--cover-w');
+    /* Pin both covers at their resting widths for the length of the move, then let them go fluid again. */
+    if (current && current !== target && !stacked() && target.offsetParent !== null) {
+      if (current.offsetParent !== null) current.style.setProperty('--cover-w', `${innerOf(current).offsetWidth}px`);
+      target.style.setProperty('--cover-w', `${Math.max(coverWidth(target), 0)}px`);
+      pinned = window.setTimeout(() => {
+        for (const book of books) book.style.removeProperty('--cover-w');
+      }, 900);
+    }
     for (const book of books) {
       const on = book === target;
       book.toggleAttribute('data-open', on);
@@ -42,6 +67,7 @@ function initShelf() {
       coverOf(book).inert = !on;
     }
   };
+  page.signal.addEventListener('abort', () => window.clearTimeout(pinned));
 
   for (const book of books) {
     const spine = spineOf(book);
@@ -49,9 +75,9 @@ function initShelf() {
     spine.addEventListener('keydown', (event) => {
       const row = visible();
       const at = row.indexOf(book);
-      const stacked = getComputedStyle(shelf).flexDirection === 'column';
-      const next = stacked ? 'ArrowDown' : 'ArrowRight';
-      const prev = stacked ? 'ArrowUp' : 'ArrowLeft';
+      const flat = stacked();
+      const next = flat ? 'ArrowDown' : 'ArrowRight';
+      const prev = flat ? 'ArrowUp' : 'ArrowLeft';
       let to = -1;
       if (event.key === next) to = Math.min(at + 1, row.length - 1);
       else if (event.key === prev) to = Math.max(at - 1, 0);

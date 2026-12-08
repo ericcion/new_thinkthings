@@ -95,7 +95,7 @@ const width = (s: (typeof spines)[number]) =>
      which grow with it, squeeze the open book. --spines is how many shelf-heights
      of width the closed spines take at each tier. */
   .shelf-zone {
-    --spines: 2.5;
+    --spines: 2.55;
     --shelf-w: min(100vw, 120rem);
     position: relative;
     container-type: size;
@@ -283,10 +283,14 @@ const width = (s: (typeof spines)[number]) =>
     transition-delay: 0s;
   }
 
+  /* While a book is pulled out or pushed back, the script pins --cover-w so the
+     cover is revealed like a card and its lettering never re-wraps on the way. */
   .cover-inner {
     position: absolute;
     inset: 0 0 0 0;
+    width: var(--cover-w, auto);
     min-width: 19rem;
+    container: cover / inline-size;
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
     padding: 1.2cqh 1.2cqh 0 0;
@@ -360,15 +364,24 @@ const width = (s: (typeof spines)[number]) =>
     font-weight: 650;
   }
 
+  /* A short shelf or a narrow cover keeps the photograph and drops the note. */
   @container (max-height: 360px) {
     .cover-note {
       display: none;
     }
   }
 
+  @media (min-width: 960px) {
+    @container cover (max-width: 33rem) {
+      .cover-note {
+        display: none;
+      }
+    }
+  }
+
   @media (max-width: 1559px) {
     .shelf-zone {
-      --spines: 2.1;
+      --spines: 2.2;
     }
 
     .tier-3 {
@@ -378,7 +391,7 @@ const width = (s: (typeof spines)[number]) =>
 
   @media (max-width: 1239px) {
     .shelf-zone {
-      --spines: 1.5;
+      --spines: 1.55;
     }
 
     .tier-2 {
@@ -471,6 +484,7 @@ const width = (s: (typeof spines)[number]) =>
 
     .cover-inner {
       position: static;
+      width: auto;
       min-width: 0;
       padding: 0 4px;
       grid-template-rows: auto auto;
