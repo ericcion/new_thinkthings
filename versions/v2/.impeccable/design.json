@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T15:10:00Z",
+  "title": "Design System: Think Things",
+  "extensions": {
+    "colorMeta": {
+      "orange": {
+        "role": "primary",
+        "displayName": "Poster Orange",
+        "canonical": "#f07b00",
+        "tonalRamp": [
+          "#211508",
+          "#4f2f0d",
+          "#8b4e0e",
+          "#ce6e08",
+          "#f99125",
+          "#f1b474",
+          "#f2d4b5",
+          "#f9f0e6"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Sheet Teal",
+        "canonical": "#3f8287",
+        "tonalRamp": [
+          "#101819",
+          "#22383a",
+          "#366063",
+          "#478a8f",
+          "#68b0b5",
+          "#9cc6c9",
+          "#c9dddf",
+          "#ecf3f3"
+        ]
+      },
+      "aqua": {
+        "role": "secondary",
+        "displayName": "Sheet Aqua",
+        "canonical": "#8ecfd3",
+        "tonalRamp": [
+          "#0f191a",
+          "#203b3c",
+          "#316568",
+          "#3f9297",
+          "#60b8bd",
+          "#97cbce",
+          "#c6dfe1",
+          "#ecf3f4"
+        ]
+      },
+      "black": {
+        "role": "neutral",
+        "displayName": "Press Black",
+        "canonical": "#0b0b0b",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#2a2a2a",
+          "#4b4b4b",
+          "#6b6b6b",
+          "#9a9a9a",
+          "#d2d2d2",
+          "#f1f1f1",
+          "#ffffff"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#2a2a2a",
+          "#4b4b4b",
+          "#6b6b6b",
+          "#9a9a9a",
+          "#d2d2d2",
+          "#f1f1f1",
+          "#ffffff"
+        ]
+      },
+      "black-on-teal": {
+        "role": "neutral",
+        "displayName": "Black On Teal",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#000000",
+          "#2a2a2a",
+          "#4b4b4b",
+          "#6b6b6b",
+          "#9a9a9a",
+          "#d2d2d2",
+          "#f1f1f1",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Fitted stack",
+        "purpose": "Every h1 and h2, client names, the bill of clients, the index, the imprint line. No fixed size: each line is 100cqi over its ink width in em; the stack is sized by its box."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "The numbers of steps. From 900px a row of steps can fill the height its sheet has left."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "A price set large on an offer sheet."
+      },
+      "go": {
+        "displayName": "Way on",
+        "purpose": "A link that leads on, with a 0.12em rule and the arrow."
+      },
+      "press": {
+        "displayName": "Button",
+        "purpose": "The label of a block-of-ink button; 1.15rem when small."
+      },
+      "row-name": {
+        "displayName": "Row name",
+        "purpose": "The name of a specification row or a step; other Anton labels use the same line at sizes local to their sheet."
+      },
+      "tab-name": {
+        "displayName": "Tab",
+        "purpose": "The name on a tear-off tab, upright; 1.35rem when the tabs lie down below 900px."
+      },
+      "corner-label": {
+        "displayName": "Corner label",
+        "purpose": "\"INDEX\" and \"CLOSE\"."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The one paragraph beside a headline."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The lead of a told case and the text of a numbered step."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text. Prose is held to 62ch."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "The second line of a row, facts, the imprint, notes under a button."
+      },
+      "top-line": {
+        "displayName": "Top line",
+        "purpose": "The line of links across the top of a page's first sheet."
+      },
+      "credit": {
+        "displayName": "Credit",
+        "purpose": "Who, what, for whom, under a name or a photograph; the label of a fact (800) and of a form field. The one tracked uppercase style in Epilogue."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "paper",
+        "value": "cubic-bezier(0.16, 0.84, 0.24, 1)",
+        "purpose": "The one curve, for paper that moves: the index dropping and a new page pasted up."
+      },
+      {
+        "name": "paste",
+        "value": "position: sticky; top: min(0px, calc(100svh - var(--h, 100svh))); margin-bottom: 28svh",
+        "purpose": "Scrolling pastes each sheet over the one before it. --h is the sheet's measured height, so a tall sheet scrolls to its end first; the margin is the hold before the next sheet starts to cover it. Set by the script (data-paste), not under reduced motion; the last sheet has no hold and a sheet with a form (data-loose) never sticks."
+      },
+      {
+        "name": "index-drop",
+        "value": "translate 0 -100% to 0 0, 0.36s paper; panel hidden 380ms after closing",
+        "purpose": "The index drops over the page as one more sheet and leaves the same way. No transition under reduced motion."
+      },
+      {
+        "name": "paste-up",
+        "value": "@view-transition navigation: auto; ::view-transition-new(root) translate 0 100% to 0, 0.42s paper; old root does not animate",
+        "purpose": "A new page is pasted up over the old one. Off under reduced motion."
+      },
+      {
+        "name": "ink",
+        "value": "no transition",
+        "purpose": "Every colour change (overprint on hover, pressed and chosen states, a photograph returning to full colour) is immediate."
+      },
+      {
+        "name": "press-down",
+        "value": "translate 0 2px on :active, no transition",
+        "purpose": "A pressed button."
+      },
+      {
+        "name": "tab-tear",
+        "value": "translate 0 0.4rem on hover (0.4rem 0 below 900px), no transition",
+        "purpose": "A tab being torn hangs a little lower."
+      },
+      {
+        "name": "lit",
+        "value": "IntersectionObserver, rootMargin -38% 0px -38% 0px, only with (hover: none)",
+        "purpose": "Where nothing can point, a printed photograph is in full colour while it stands in the middle band of the window."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sheet-16-to-10-and-columns",
+        "value": "900px"
+      },
+      {
+        "name": "top-line-links",
+        "value": "860px"
+      },
+      {
+        "name": "headline-recut-and-price-rows-stack",
+        "value": "600px"
+      },
+      {
+        "name": "spec-rows-stack",
+        "value": "560px"
+      },
+      {
+        "name": "single-column-lists",
+        "value": "480px"
+      },
+      {
+        "name": "small-logo",
+        "value": "360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Fitted stack on a sheet",
+      "kind": "custom",
+      "refersTo": "sheet-orange",
+      "description": "The unit of the system: a full-bleed sheet in one ink with its headline as a stack of Anton capitals, every line scaled to fill the measure from its build-time ink width (--w, in em) and left bearing (--l). Widths here are the build's own for this headline's first two lines.",
+      "html": "<div class=\"ds-sheet\"><p class=\"ds-fit\"><span class=\"ds-fit-line\" style=\"--w:10.1617;--l:0.0313\">Reports and publications</span> <span class=\"ds-fit-line\" style=\"--w:7.8317;--l:0.0\">that make complex</span></p><p class=\"ds-sheet-lead\">A two-person design studio in Barcelona and Zaragoza.</p></div>",
+      "css": ".ds-sheet { display: grid; gap: 1.25rem; padding: var(--edge, clamp(1rem, 3.2vw, 3rem)); background: var(--orange, #f07b00); color: var(--black, #0b0b0b); font-family: var(--text, 'Epilogue Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif); } .ds-fit { container-type: inline-size; display: block; margin: 0; font-family: var(--display, 'Anton', 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Narrow', sans-serif); font-weight: 400; text-transform: uppercase; line-height: 0.859; letter-spacing: 0; font-kerning: none; font-variant-ligatures: none; white-space: nowrap; } .ds-fit-line { display: block; font-size: calc(100cqi / var(--w)); margin-inline-start: calc(var(--l, 0) * -1em); clip-path: inset(-0.06em -0.03em); } .ds-fit-line + .ds-fit-line { margin-block-start: calc(100cqi * 0.02); } .ds-sheet-lead { margin: 0; max-width: 30ch; font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.6rem); font-weight: 600; line-height: 1.26; letter-spacing: -0.012em; }"
+    },
+    {
+      "name": "Button (block of ink)",
+      "kind": "button",
+      "refersTo": "press",
+      "description": "A square block of the sheet's ink with the sheet's ground as type, in Anton capitals with the arrow. Pointed at it turns to white paper at once; pressed it drops 2px. Shown on an orange sheet.",
+      "html": "<div class=\"ds-press-sheet\"><a class=\"ds-press\" href=\"#\">Write the email <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 10h14M10 3.5l6.5 6.5-6.5 6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\"/></svg></a></div>",
+      "css": ".ds-press-sheet { padding: 1.5rem; background: var(--orange, #f07b00); } .ds-press { display: inline-flex; align-items: center; gap: 0.5em; min-height: 3.25rem; padding: 0.55em 1em 0.5em; border: 0; border-radius: 0; font-family: var(--display, 'Anton', 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Narrow', sans-serif); font-weight: 400; text-transform: uppercase; font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.75rem); line-height: 1; letter-spacing: 0.01em; text-decoration: none; color: var(--orange, #f07b00); background: var(--black, #0b0b0b); cursor: pointer; } .ds-press svg { flex: none; width: 0.95em; height: 0.95em; } .ds-press:hover { color: var(--black, #0b0b0b); background: var(--white, #fff); } .ds-press:active { translate: 0 2px; } .ds-press:focus-visible { outline: 0.2rem solid var(--black, #0b0b0b); outline-offset: 0.2rem; }"
+    },
+    {
+      "name": "Text link and way on",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "A link is small print with a thick rule under it; the way on is Anton with a thicker rule and the arrow. Pointed at, either is overprinted: the sheet's ink becomes its ground. Shown on an aqua sheet.",
+      "html": "<div class=\"ds-links\"><p>Or write to us directly: <a class=\"ds-link\" href=\"#\">hola@thinkthings.es</a></p><a class=\"ds-link ds-go\" href=\"#\">Read the case <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 10h14M10 3.5l6.5 6.5-6.5 6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\"/></svg></a></div>",
+      "css": ".ds-links { display: grid; gap: 1.1rem; justify-items: start; padding: 1.5rem; background: var(--aqua, #8ecfd3); color: var(--black, #0b0b0b); font-family: var(--text, 'Epilogue Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif); font-size: 1.0625rem; font-weight: 500; line-height: 1.45; } .ds-links p { margin: 0; } .ds-link { color: inherit; text-decoration-line: underline; text-decoration-thickness: 0.14em; text-underline-offset: 0.22em; text-decoration-skip-ink: none; } .ds-link:hover { color: var(--aqua, #8ecfd3); background: var(--black, #0b0b0b); box-shadow: 0 0 0 0.18em var(--black, #0b0b0b); text-decoration-color: transparent; } .ds-link:focus-visible { outline: 0.2rem solid var(--black, #0b0b0b); outline-offset: 0.2rem; } .ds-go { display: inline-flex; align-items: center; gap: 0.45em; font-family: var(--display, 'Anton', 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Narrow', sans-serif); font-weight: 400; text-transform: uppercase; font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem); line-height: 1.1; letter-spacing: 0.01em; text-decoration-thickness: 0.12em; text-underline-offset: 0.2em; } .ds-go svg { flex: none; width: 0.95em; height: 0.95em; }"
+    },
+    {
+      "name": "Tear-off tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "The way into a brief: \"Take one\" and a strip of upright tabs along the bottom edge of a sheet, one per package, cut apart by a dashed perforation. A hovered tab is printed solid and hangs 0.4rem lower. Below 900px the tabs lie down as rows.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Start a brief for\"><p class=\"ds-tabs-say\">Take one</p><ul class=\"ds-tabs-row\"><li><a class=\"ds-tab\" href=\"#\"><span class=\"ds-tab-text\"><span class=\"ds-tab-name\">a flagship report</span><span class=\"ds-tab-price\">from 8,000 €</span></span></a></li><li><a class=\"ds-tab\" href=\"#\"><span class=\"ds-tab-text\"><span class=\"ds-tab-name\">an EU project kit</span><span class=\"ds-tab-price\">from 7,500 € plus annual fee</span></span></a></li><li><a class=\"ds-tab\" href=\"#\"><span class=\"ds-tab-text\"><span class=\"ds-tab-name\">not sure yet</span><span class=\"ds-tab-price\">we will work it out</span></span></a></li></ul></nav>",
+      "css": ".ds-tabs { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 6fr); align-items: end; padding-left: 1.5rem; background: var(--orange, #f07b00); color: var(--black, #0b0b0b); border-top: 0.16rem dashed var(--black, #0b0b0b); font-family: var(--text, 'Epilogue Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif); } .ds-tabs-say { align-self: center; margin: 0; font-family: var(--display, 'Anton', 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Narrow', sans-serif); font-weight: 400; text-transform: uppercase; font-size: clamp(1.6rem, 1rem + 2.2vw, 3rem); line-height: 0.95; } .ds-tabs-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; } .ds-tabs-row li { display: flex; } .ds-tab { flex: 1; display: flex; align-items: flex-end; height: 10.5rem; padding: 0.9rem 0.75rem 1.1rem; color: inherit; text-decoration: none; border-left: 0.16rem dashed var(--black, #0b0b0b); } .ds-tab-text { display: flex; flex-direction: column; gap: 0.3rem; writing-mode: vertical-rl; rotate: 180deg; max-height: 100%; } .ds-tab-name { font-family: var(--display, 'Anton', 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Narrow', sans-serif); font-weight: 400; text-transform: uppercase; font-size: clamp(1.15rem, 0.8rem + 0.9vw, 1.6rem); line-height: 1; letter-spacing: 0.005em; } .ds-tab-price { font-size: 0.8125rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; } .ds-tab:hover { color: var(--orange, #f07b00); background: var(--black, #0b0b0b); translate: 0 0.4rem; } .ds-tab:focus-visible { outline: 0.2rem solid var(--black, #0b0b0b); outline-offset: -0.5rem; } .ds-tab:hover:focus-visible { outline-color: var(--orange, #f07b00); }"
+    },
+    {
+      "name": "Index label",
+      "kind": "button",
+      "refersTo": "index-label",
+      "description": "The way to the index, printed in the top right corner of every sheet in the sheet's own ink, flush with the paper's corner. The sheet keeps that corner clear. Shown on a teal sheet, where type on a block of ink is white on pure black.",
+      "html": "<div class=\"ds-corner\"><button class=\"ds-index-btn\" type=\"button\">Index</button></div>",
+      "css": ".ds-corner { position: relative; min-height: 7rem; background: var(--teal, #3f8287); } .ds-index-btn { position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; justify-content: center; inline-size: 4.75rem; block-size: 2.75rem; padding: 0.12rem 0 0; border: 0; border-radius: 0; font-family: var(--display, 'Anton', 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Narrow', sans-serif); font-weight: 400; text-transform: uppercase; font-size: 1.15rem; line-height: 1; letter-spacing: 0.02em; color: var(--white, #fff); background: #000; cursor: pointer; } .ds-index-btn:hover { color: var(--black, #0b0b0b); background: var(--white, #fff); } .ds-index-btn:focus-visible { outline: 0.2rem solid #000; outline-offset: -0.5rem; box-shadow: inset 0 0 0 0.3rem var(--white, #fff); }"
+    },
+    {
+      "name": "Index",
+      "kind": "nav",
+      "refersTo": "sheet-black",
+      "description": "The index itself: a black sheet dropped over the whole window, its destinations one fitted stack of links. The current page is aqua, \"Start a brief\" orange; a hovered line is overprinted. Widths are the build's measurements for these labels.",
+      "html": "<nav class=\"ds-index\" aria-label=\"Index\"><ul class=\"ds-index-stack\"><li><a href=\"#\" aria-current=\"page\" style=\"--w:2.1592;--l:0.0\">Work</a></li><li><a href=\"#\" style=\"--w:5.4683;--l:0.0313\">Report design</a></li><li><a href=\"#\" style=\"--w:2.5034;--l:0.0156\">Studio</a></li><li><a class=\"ds-index-start\" href=\"#\" style=\"--w:5.1369;--l:0.0156\">Start a brief</a></li></ul></nav>",
+      "css": ".ds-index { padding: 1.5rem; background: var(--black, #0b0b0b); color: var(--white, #fff); } .ds-index-stack { container-type: inline-size; max-width: 22rem; margin: 0; padding: 0; list-style: none; font-family: var(--display, 'Anton', 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Narrow', sans-serif); font-weight: 400; text-transform: uppercase; line-height: 0.859; letter-spacing: 0; font-kerning: none; white-space: nowrap; } .ds-index-stack li + li { margin-top: calc(100cqi * 0.02); } .ds-index-stack a { display: block; font-size: calc(100cqi / var(--w)); margin-inline-start: calc(var(--l, 0) * -1em); color: inherit; text-decoration: none; } .ds-index-stack a[aria-current='page'] { color: var(--aqua, #8ecfd3); } .ds-index-stack .ds-index-start { color: var(--orange, #f07b00); } .ds-index-stack a:hover { color: var(--black, #0b0b0b); background: var(--white, #fff); box-shadow: 0 0 0 calc(100cqi * 0.01) var(--white, #fff); } .ds-index-stack .ds-index-start:hover { background: var(--orange, #f07b00); box-shadow: 0 0 0 calc(100cqi * 0.01) var(--orange, #f07b00); } .ds-index-stack a:focus-visible { outline: 0.25rem solid var(--orange, #f07b00); outline-offset: 0.25rem; }"
+    },
+    {
+      "name": "Printed photograph",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "A photograph printed into its sheet as a duotone: grey values multiplied into the plate colour. Pointed at or focused it returns to full colour at once. The picture here is a drawn stand-in; the treatment is the build's.",
+      "html": "<a class=\"ds-print\" href=\"#\" aria-label=\"A printed photograph\"><span class=\"ds-print-img\"></span></a>",
+      "css": ".ds-print { position: relative; display: block; isolation: isolate; overflow: clip; aspect-ratio: 3 / 2; max-width: 24rem; background: var(--orange, #f07b00); } .ds-print-img { position: absolute; inset: 0; background: linear-gradient(135deg, #1d4f7a 0 28%, #e9e4d8 28% 52%, #c23b4a 52% 74%, #2f6b4a 74%); filter: grayscale(1) contrast(1.12) brightness(1.06); mix-blend-mode: multiply; } .ds-print:hover .ds-print-img, .ds-print:focus-visible .ds-print-img { filter: none; mix-blend-mode: normal; } .ds-print:focus-visible { outline: 0.2rem solid var(--black, #0b0b0b); outline-offset: 0.2rem; }"
+    },
+    {
+      "name": "Poster",
+      "kind": "card",
+      "refersTo": "poster-teal",
+      "description": "A case as a small sheet in the A proportion on a wall: its photograph printed in one ink, the client's name fitted beneath in white, the kind of work as a credit line in pure black. Pointed at, the photograph returns to colour and the poster is overprinted in the ink of its wall (here a white wall).",
+      "html": "<a class=\"ds-poster\" href=\"#\"><span class=\"ds-poster-photo\"><span></span></span><span class=\"ds-poster-text\"><span class=\"ds-poster-name\"><span style=\"--w:3.7353;--l:0.0313\">Hydrogen</span> <span style=\"--w:2.6952;--l:0.0313\">Europe</span></span><span class=\"ds-poster-kind\">Reports, magazine, photobook and book</span></span></a>",
+      "css": ".ds-poster { --ground: var(--teal, #3f8287); --ink: #000; --loud: var(--white, #fff); display: flex; flex-direction: column; width: 14rem; aspect-ratio: 1 / 1.4142; color: var(--ink); background: var(--ground); text-decoration: none; font-family: var(--text, 'Epilogue Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif); } .ds-poster-photo { position: relative; flex: 1; min-height: 0; isolation: isolate; overflow: clip; background: var(--teal, #3f8287); } .ds-poster-photo span { position: absolute; inset: 0; background: linear-gradient(160deg, #e9e4d8 0 40%, #1d4f7a 40% 70%, #c23b4a 70%); filter: grayscale(1) contrast(1.05) brightness(1.3); mix-blend-mode: multiply; } .ds-poster-text { display: grid; gap: 0.6rem; padding: clamp(0.6rem, 1.2vw, 1rem); } .ds-poster-name { container-type: inline-size; display: block; font-family: var(--display, 'Anton', 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Narrow', sans-serif); font-weight: 400; text-transform: uppercase; line-height: 0.859; font-kerning: none; white-space: nowrap; color: var(--loud); } .ds-poster-name span { display: block; font-size: calc(100cqi / var(--w)); margin-inline-start: calc(var(--l, 0) * -1em); } .ds-poster-name span + span { margin-block-start: calc(100cqi * 0.02); } .ds-poster-kind { min-height: 2.6em; font-size: 0.75rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.05em; text-transform: uppercase; } .ds-poster:hover, .ds-poster:focus-visible { --ground: var(--black, #0b0b0b); --ink: var(--white, #fff); --loud: var(--white, #fff); } .ds-poster:hover .ds-poster-photo span, .ds-poster:focus-visible .ds-poster-photo span { filter: none; mix-blend-mode: normal; } .ds-poster:focus-visible { outline: 0.25rem solid var(--white, #fff); outline-offset: -0.75rem; }"
+    },
+    {
+      "name": "Brief choices and field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "The form on its teal sheet: choices are slips of white paper (aqua when pointed at, printed solid black when chosen), fields are white paper with no border under a credit label in pure black. A field to fix carries a bar of black under it and a message in Epilogue 800.",
+      "html": "<div class=\"ds-brief\"><div class=\"ds-needs\"><label class=\"ds-need\"><input type=\"radio\" name=\"ds-need\" checked /><span class=\"ds-need-box\"><b>Flagship report</b><span>from 8,000 €</span></span></label><label class=\"ds-need\"><input type=\"radio\" name=\"ds-need\" /><span class=\"ds-need-box\"><b>Template system</b><span>from 4,500 €</span></span></label></div><div class=\"ds-field\"><label for=\"ds-org\">Organisation</label><input id=\"ds-org\" type=\"text\" aria-invalid=\"true\" /><p>Add the organisation the publication is for.</p></div></div>",
+      "css": ".ds-brief { display: grid; gap: 1.25rem; padding: 1.5rem; background: var(--teal, #3f8287); color: #000; font-family: var(--text, 'Epilogue Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif); } .ds-needs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; } .ds-need { display: block; cursor: pointer; } .ds-need input { position: absolute; opacity: 0; width: 1px; height: 1px; } .ds-need-box { display: grid; gap: 0.2rem; min-height: 4rem; align-content: center; padding: 0.7rem 0.9rem 0.6rem; color: var(--black, #0b0b0b); background: var(--white, #fff); } .ds-need-box b { font-family: var(--display, 'Anton', 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Narrow', sans-serif); font-weight: 400; text-transform: uppercase; font-size: 1.3rem; line-height: 0.95; letter-spacing: 0.005em; } .ds-need-box span { font-size: 0.8125rem; font-weight: 700; } .ds-need:hover .ds-need-box { background: var(--aqua, #8ecfd3); } .ds-need input:checked + .ds-need-box { color: var(--white, #fff); background: var(--black, #0b0b0b); } .ds-need input:focus-visible + .ds-need-box { outline: 0.2rem solid var(--black, #0b0b0b); outline-offset: 0.2rem; } .ds-need input:checked:focus-visible + .ds-need-box { outline-color: var(--white, #fff); outline-offset: -0.45rem; } .ds-field { display: grid; gap: 0.4rem; } .ds-field label { font-size: 0.8125rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.05em; text-transform: uppercase; } .ds-field input { width: 100%; min-height: 3.1rem; padding: 0.7rem 0.9rem; border: 0; border-radius: 0; font: inherit; font-weight: 600; color: var(--black, #0b0b0b); background: var(--white, #fff); } .ds-field input:focus-visible { outline: 0.2rem solid var(--black, #0b0b0b); outline-offset: 0.2rem; } .ds-field [aria-invalid='true'] { box-shadow: 0 0.4rem 0 var(--black, #0b0b0b); } .ds-field p { margin: 0.45rem 0 0; font-size: 0.9375rem; font-weight: 800; }"
+    },
+    {
+      "name": "Top line",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "The line of small print across the top of a page's first sheet: links in the sheet's ink with the thick rule, a 0.3em rule under the current page, and the overprint on hover. The bubble logo stands at its left, unaltered (not reproduced here).",
+      "html": "<nav class=\"ds-top\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">Report design</a><a href=\"#\">EU project kit</a><a href=\"#\">Studio</a><a href=\"#\">Start a brief</a></nav>",
+      "css": ".ds-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem clamp(1rem, 2.4vw, 2.25rem); min-height: 3.75rem; padding-inline: 1.5rem; background: var(--orange, #f07b00); color: var(--black, #0b0b0b); font-family: var(--text, 'Epilogue Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif); font-size: 0.9375rem; font-weight: 700; line-height: 1.2; } .ds-top a { display: inline-block; padding-block: 0.45rem; color: inherit; text-decoration-line: underline; text-decoration-thickness: 0.14em; text-underline-offset: 0.35em; text-decoration-skip-ink: none; } .ds-top a[aria-current='page'] { text-decoration-thickness: 0.3em; } .ds-top a:hover { color: var(--orange, #f07b00); background: var(--black, #0b0b0b); box-shadow: 0 0 0 0.18em var(--black, #0b0b0b); text-decoration-color: transparent; } .ds-top a:focus-visible { outline: 0.2rem solid var(--black, #0b0b0b); outline-offset: 0.2rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Poster Wall",
+    "overview": "The studio makes posters, roll-ups and covers for a living, so this version of its site is a wall of them. A page is a run of sheets, one idea to a sheet, each printed edge to edge in one ink of the brand: orange, teal, aqua, white or black. The message of a sheet is a stack of Anton capitals in which every line is scaled to fill the same measure, and the stack is sized to the box the sheet has left for it. Everything else is small print in Epilogue, set flush left on twelve columns like the credit lines of a poster.\n\nNothing on the wall is boxed, rounded, shaded or tinted. Structure is the sheet, the stack and the column. A photograph of the work is printed into its sheet as a duotone in that sheet's ink and comes back in full colour when it is pointed at, focused, or read on a touch screen; on a case page the plates hang in full colour in the A proportion. Controls are printed matter: a link is small print with a thick rule under it, the way on is a line of Anton with an arrow, a button is a block of ink, and the way into a brief is a strip of upright tabs to tear off the bottom edge of a sheet.\n\nMovement is paper and ink. Paper moves: scrolling pastes each sheet over the one before it, the index drops over the page as one more sheet, and a new page is pasted up over the old one, all flat and square on one curve (cubic-bezier(0.16, 0.84, 0.24, 1)). Ink does not move: hover, focus and pressed states change at once, with no transition. Under reduced motion, and without scripts, the sheets simply follow one another down the page.",
+    "keyCharacteristics": [
+      "Full-bleed sheets in one ink each (orange, teal, aqua, white, black), never two alike in a row.",
+      "Headlines are fitted stacks of uppercase Anton: every line fills the measure, sized from Anton's own glyph widths worked out at build time.",
+      "Small print in Epilogue 500 to 800 on a twelve-column sheet; small text on teal is pure black, white on teal only at poster size.",
+      "Photographs print as duotones in the sheet's ink and return to full colour on hover, focus and, on touch, while they stand in the middle of the window.",
+      "Scrolling pastes each sheet over the last, after a hold; a sheet with a form on it is never covered.",
+      "Every sheet carries an \"INDEX\" label in its top right corner that drops a full-screen index over the page.",
+      "Flat and square: no radius, no blur, no gradient; the only line drawn is the dashed perforation of the tear-off tabs."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "A sheet is one ground and one ink for its type, set by five classes: orange, aqua and white take black; black takes white; teal takes pure black for small print and white for fitted type. No sheet is followed by a sheet of the same ink, on any page, including the closing sheet (orange) and the imprint (black) that end every page. A new sheet picks from the five; there is no sixth ground, no tint and no gradient.",
+        "section": "colors"
+      },
+      {
+        "name": "The Black On Teal Rule",
+        "body": "Small text on teal is pure black (4.75:1). The studio's black is 4.46:1 there and white is 4.42:1, so neither sets small print. White on teal is for fitted stacks only. Type that stands on a block of ink on a teal sheet (a button, the corner label, a hovered link, a current tab) is white on pure black, never teal on black. A poster printed in teal on another sheet follows the same rule.",
+        "section": "colors"
+      },
+      {
+        "name": "The Overprint Rule",
+        "body": "State is shown by ink and ground changing places, at once. A hovered text link takes the sheet's ink as its ground and the sheet's ground as its colour, spread 0.18em beyond its box. A button and the corner label are already a block of ink, so pointed at they turn to white paper with black type; on a white or black sheet, where that would vanish or do nothing, they turn orange with black type. A poster pointed at is overprinted in the ink of the wall it hangs on.",
+        "section": "colors"
+      },
+      {
+        "name": "The Duotone Rule",
+        "body": "A photograph printed into a sheet is grey values multiplied into the sheet's plate colour (grayscale(1) contrast(1.12) brightness(1.06), mix-blend-mode multiply; on teal, contrast(1.05) brightness(1.3) so it does not sink). The plate is the sheet's own ground, except white sheets print in aqua and black sheets in orange, and a sheet may name another plate when a picture would be lost in its ink. It returns to full colour on hover, when it has keyboard focus (on a sheet that is not a wall of tiles, when anything on its sheet but the corner label has it), and, where nothing can point, while it stands in the middle band of the window. Plates hung on a case page are never duotoned.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fitted Stack Rule",
+        "body": "A headline is not given a size; it is given a box. Each line is cut by hand or by the build to lines of even width, and each fills the full measure of the stack, flush to both margins. The stack then takes one of three sizes: the full width of its column; the width at which its height fits a stated allowance (`--avail`, for stacks that share a sheet with other things); or whatever height its grid row has left, measured by the browser, never below a stated share of the measure (62% by default), at which point the sheet grows instead. Below 900px a stack simply takes the measure, and a stack may carry a second cut of more, shorter lines for sheets under 600px so the type keeps poster scale.",
+        "section": "typography"
+      },
+      {
+        "name": "The Measured Anton Rule",
+        "body": "Fitting depends on Anton's real widths. Line widths, left bearings and the room for accents and tails come from a table of Anton's glyphs computed at build time, so Anton is loaded with `font-display: block` and preloaded, kerning and ligatures are off in fitted type, and each line is clipped to its own ink so its oversized line box does not take its neighbours' clicks. A character missing from the table is measured as an N. No fitted stack is ever set in a fallback face by design, and no other face is ever fitted.",
+        "section": "typography"
+      },
+      {
+        "name": "The Capitals Rule",
+        "body": "Anton is always uppercase and never tracked beyond 0.02em. Epilogue is sentence case, except the credit line, which is the one tracked uppercase style (0.05em at 0.8125rem) and stays small print: it follows a name or labels a fact or a field.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paste Rule",
+        "body": "With scripts on and motion allowed, each sheet is sticky at the top of the window and the next slides over it. A sheet taller than the window scrolls to its own end first (its measured height sets the offset), and every sheet is given a hold of 28svh on its own before the next begins to cover it, so what stands at its foot can be read and pressed. The last sheet has no hold. A sheet with a form on it is loose: it is never covered and leaves the window the ordinary way. Focus moving into a covered sheet, and a link to a part of the page, scroll to where that sheet is the one on top.",
+        "section": "layout"
+      },
+      {
+        "name": "The Clear Corner Rule",
+        "body": "Nothing is printed, and nothing can be pressed, under the index label. The sheet's top margin, a wall's first tile and a linked photograph's clip all make room for it; the top line stops short of it below 860px.",
+        "section": "layout"
+      },
+      {
+        "name": "The Fallback Rule",
+        "body": "Pasting and the index are added by the script and need it. Without scripts, and under reduced motion, sheets follow one another in the ordinary flow; without scripts there are no corner labels and the top line shows all its links, wrapping under the logo on a narrow screen. Nothing is hidden waiting for a script.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper And Ink Rule",
+        "body": "Paper moves; ink does not. Three things move, all by translation on `cubic-bezier(0.16, 0.84, 0.24, 1)`, flat and square with no fade, tilt or scale: a sheet pasted over another by scrolling, the index dropping from above the window (0.36s), and a new page pasted up from below over the old one (0.42s, a cross-document view transition; the old page does not animate). Two small displacements are instant: a pressed button drops 2px and a hovered tab hangs 0.4rem lower. Every colour change is immediate. Under reduced motion the index appears and leaves at once, the page transition is off and nothing sticks.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Cut Rule",
+        "body": "Radius is 0 and nothing is boxed. A new element is a block of flat ink, a piece of white paper, or type on the sheet. The dashed perforation belongs to things that tear off and to nothing else.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do give every idea its own sheet in one of the five inks, and check the sheet before and after it: never two alike in a row.",
+      "Do set every headline as a fitted stack through the FitStack component, and choose how it is sized: full measure, capped by `--avail`, or filling the row the sheet has left.",
+      "Do set small print on teal in pure black and keep white on teal for fitted stacks.",
+      "Do take colours from the sheet's own variables (ground, ink, loud, plate, mount, accent, over) so a component works on any of the five sheets.",
+      "Do print a photograph into its sheet as a duotone in the sheet's plate, and let hover, focus and the touch reading band return it to colour; hang case plates in full colour in the A proportion.",
+      "Do show state by overprinting, at once: ink and ground change places; a block of ink turns to white paper, or to orange on white and black sheets.",
+      "Do keep the top right corner of every sheet clear for the index label, and cut the notch from any linked photograph that reaches it.",
+      "Do mark a sheet that carries a form as loose so it is never pasted over.",
+      "Do keep every sheet readable in ordinary flow: pasting, the corner labels and the touch colour are added by the script, and reduced motion turns pasting, the index drop and the page transition off.",
+      "Do keep the bubble logo as supplied, in the top line of the first sheet."
+    ],
+    "donts": [
+      "Don't add a sixth ground, a tint, a gradient or a translucent layer; a sheet is one flat ink.",
+      "Don't set white or the studio's black as small text on teal, or teal type on black; white on teal is 4.42:1 and black on teal 4.46:1.",
+      "Don't give a headline a font size, set a fitted stack in any face but Anton, or turn kerning or ligatures on in one; the fit is computed from Anton's widths.",
+      "Don't set Anton in lower case or Epilogue in tracked capitals outside the credit line.",
+      "Don't round a corner, draw a border or a box around content, or add a blurred or offset shadow; `box-shadow` is used only with zero blur, as ink.",
+      "Don't use the dashed perforation for anything that does not tear off.",
+      "Don't ease, fade, tilt or scale anything; paper moves by translation on the one curve and ink changes at once.",
+      "Don't put text or a link under the corner label, or paste a sheet over a form.",
+      "Don't duotone a plate on a case page, or leave a printed photograph with no way back to full colour.",
+      "Don't use orange or aqua as type on white; on white they are hover grounds and plates, with black type on them."
+    ]
+  }
+}
