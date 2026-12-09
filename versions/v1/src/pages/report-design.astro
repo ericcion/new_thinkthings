@@ -1,0 +1,332 @@
+---
+import { to } from '@shared/data/paths';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import BriefStarter from '../components/BriefStarter.astro';
+import CaseRow from '../components/CaseRow.astro';
+import Arrow from '../components/Arrow.astro';
+import { cases } from '@shared/data/cases';
+import { packs } from '@shared/data/site';
+
+const pack = (id: string) => packs.find((p) => p.id === id)!;
+const flagship = pack('flagship');
+
+const included = [
+  ['Concept', 'A cover and sample spreads that set the tone before the full layout starts.'],
+  ['Editorial system', 'Grid, type, colour and chart styles that hold from the first page to the annexes.'],
+  ['40 to 80 pages', 'Layout of the whole manuscript, with its tables, notes and annexes.'],
+  ['Infographics and icons', 'Your data and processes, drawn for this report.'],
+  ['Accessible PDF', 'Tagged, ordered and described, then checked against PDF/UA.'],
+  ['Web version', 'A lighter file for screens, with links and bookmarks that work.'],
+  ['Revisions', 'Two rounds. Further rounds are priced in the proposal.'],
+];
+
+const steps = [
+  ['Brief', 'You send the manuscript, or the outline if it is still being written, the data, and the date it has to be out.'],
+  ['Concept', 'We design the cover and a few sample spreads. You see how the report will look and read before the layout starts.'],
+  ['Layout', 'We lay out every page and draw the charts, infographics and icons.'],
+  ['Revisions', 'Two rounds. You gather your organisation’s comments, we apply them.'],
+  ['Final files', 'Print file, accessible PDF and web version, checked and delivered.'],
+];
+
+const uses = ['Print it', 'Share it by email', 'Upload it to your website', 'Turn it into a flipbook', 'Share it on social media'];
+
+const lines = [
+  {
+    ...pack('templates'),
+    anchor: 'templates',
+    body: 'For the documents your own team produces between flagships. We build the templates, write the guide and hand them over. Your briefings, position papers and slides keep looking like yours without a designer on each one.',
+  },
+  {
+    ...pack('accessible-pdf'),
+    anchor: 'accessible-pdf',
+    body: 'We make the PDF work with screen readers and keyboards, whether we designed the document or someone else did. The European Accessibility Act has applied since 28 June 2025. Whether or not it covers what you publish, some of your readers need it.',
+  },
+  {
+    ...pack('retainer'),
+    anchor: 'retainer',
+    body: 'For organisations with a publication calendar. Send us the year’s plan and we agree a monthly pool of work. You get priority and a price that does not move with each job.',
+  },
+];
+
+const reports = cases.filter((c) => c.group === 'policy');
+---
+
+<Base
+  title="Report design"
+  description="Report design for European associations and companies: annual reports, position papers, magazines and books, with infographics and an accessible PDF. Flagship reports from 8,000 €."
+>
+  <PageHead
+    title="Report design"
+    lead="Annual reports, position papers, magazines and books for organisations whose content is long, technical and full of data. We design them so the argument is easy to find and the evidence is easy to read."
+    image="he-clean-ammonia"
+    alt="Cover and introduction spread of the report Clean Ammonia in the Future Energy System, designed for Hydrogen Europe."
+  >
+    <div class="actions">
+      <a class="btn" href={to('/start/?need=flagship')}>Start a brief <Arrow /></a>
+      <p class="actions__price"><span class="display d3 nums">{flagship.price}</span> for a flagship report</p>
+    </div>
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__head">
+        <h2 class="display d2">What a flagship report includes</h2>
+        <p>
+          A closed scope, so the price in the proposal is the price on the invoice. The exact figure depends
+          on the length of the report and how much of it is infographics.
+        </p>
+      </div>
+      <dl class="record">
+        {included.map(([k, v]) => (
+          <div>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section on-pale">
+    <div class="wrap">
+      <h2 class="display d2">From manuscript to final files</h2>
+      <ol role="list" class="steps">
+        {steps.map(([k, v], i) => (
+          <li>
+            <span class="steps__n display nums" aria-hidden="true">{i + 1}</span>
+            <h3 class="display d3">{k}</h3>
+            <p>{v}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section on-aqua uses">
+    <div class="wrap uses__grid">
+      <h2 class="uses__h lead">One file does not end at the PDF. With the same report you can:</h2>
+      <ul role="list" class="uses__list display">
+        {uses.map((u) => <li>{u}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="display d2">Beyond the flagship</h2>
+      <div class="lines">
+        {lines.map((l) => (
+          <article class="line" id={l.anchor}>
+            <h3 class="display d2">{l.name}</h3>
+            <div class="line__body">
+              <p class="lead">{l.body}</p>
+              <p class="line__includes">{l.includes}</p>
+            </div>
+            <div class="line__buy">
+              <p class="line__price">
+                <span class="display d3 nums">{l.price}</span>
+                {l.unit && <span>{l.unit}</span>}
+              </p>
+              <a class="more" href={to(`/start/?need=${l.id}`)}>
+                Start a brief<span class="visually-hidden">: {l.name}</span>
+                <Arrow />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-pale">
+    <div class="wrap split">
+      <div class="split__head">
+        <h2 class="display d2">Reports in the portfolio</h2>
+        <p>Associations in Brussels that have published with us, some of them for years.</p>
+      </div>
+      <ul role="list" class="rows">
+        {reports.map((item) => (
+          <li>
+            <CaseRow item={item} morph />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <BriefStarter need="flagship" />
+</Base>
+
+<style>
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    flex-wrap: wrap;
+  }
+
+  .actions__price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-weight: 550;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2rem var(--gap);
+    align-items: start;
+  }
+
+  .split__head {
+    display: grid;
+    gap: 1.1rem;
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .split__head p {
+    max-width: 30em;
+    font-weight: 500;
+  }
+
+  .rows {
+    margin: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  /* The steps are numbered because the order is the point. */
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+    counter-reset: none;
+  }
+
+  .steps li {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .steps__n {
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 0.9;
+    color: var(--teal-deep);
+  }
+
+  .steps p {
+    font-size: 1rem;
+    text-wrap: pretty;
+  }
+
+  /* One report, five lives */
+
+  .uses__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 2rem var(--gap);
+    align-items: start;
+  }
+
+  .uses__h {
+    max-width: 16em;
+    font-weight: 550;
+    text-wrap: balance;
+  }
+
+  .uses__list {
+    margin: 0;
+    font-size: clamp(2.25rem, 5.2vw + 0.3rem, 5.6rem);
+    line-height: 1;
+  }
+
+  .uses__list li {
+    padding-block: 0.14em 0.1em;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .uses__list li:first-child {
+    border-top: 2px solid var(--ink);
+  }
+
+  .uses__list li:nth-child(even) {
+    color: var(--teal-deep);
+  }
+
+  /* Other lines of work */
+
+  .lines {
+    margin-top: clamp(1.75rem, 3vw, 3rem);
+    border-top: 2px solid var(--ink);
+  }
+
+  .line {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+    gap: 1.25rem var(--gap);
+    align-items: start;
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--rule);
+    scroll-margin-top: 1rem;
+  }
+
+  .line__body {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .line__includes {
+    max-width: 46ch;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+
+  .line__buy {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .line__price {
+    display: grid;
+    gap: 0.15rem;
+    font-weight: 550;
+  }
+
+  .line:target h3 {
+    color: var(--teal-deep);
+  }
+
+  @media (max-width: 1099px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 899px) {
+    .split,
+    .uses__grid,
+    .line {
+      grid-template-columns: 1fr;
+    }
+
+    .split__head {
+      position: static;
+    }
+  }
+
+  @media (max-width: 559px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

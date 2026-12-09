@@ -4,9 +4,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "dev": "astro dev --root versions/v1",
+    "dev:v1": "astro dev --root versions/v1",
+    "dev:v2": "astro dev --root versions/v2",
+    "dev:v3": "astro dev --root versions/v3",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

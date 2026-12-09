@@ -1,0 +1,235 @@
+---
+import { to } from '@shared/data/paths';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import BriefStarter from '../components/BriefStarter.astro';
+import Arrow from '../components/Arrow.astro';
+import { img } from '@shared/data/images';
+import { clients } from '@shared/data/site';
+
+const people = [
+  {
+    name: 'Eric Puig',
+    role: 'Art director and photographer',
+    image: 'eric',
+    alt: 'Portrait of Eric Puig.',
+    bio: [
+      'With more than 20 years of experience, Eric has worked with brands from every sector, developing complete campaigns from strategic planning to graphic execution. He moves from concept to final image with a consistent and precise eye.',
+      'Passionate about art, photography, music and film, he finds inspiration in everything that conveys emotion and authenticity.',
+    ],
+    record: [
+      ['Studied', 'Advertising and Public Relations, INSA Barcelona'],
+      ['Postgraduate', 'Strategic Planning of Corporate Communication, and Art Direction, Universitat Ramon Llull'],
+    ],
+  },
+  {
+    name: 'Noelia Barreda',
+    role: 'Graphic designer, editorial design',
+    image: 'noelia',
+    alt: 'Portrait of Noelia Barreda.',
+    bio: [
+      'Noelia finds in paper her most natural medium. Since 2010 she has worked in studios and agencies on editorial design, visual identity, packaging, posters and product photography. She has been part of Think Things since 2015.',
+      'She has a special talent for arranging the elements of a page as if she were playing Tetris, always finding the balance between space, order and aesthetics.',
+    ],
+    record: [
+      ['Studied', 'Graphic Design, Escola Superior d’Art i Disseny Llotja, Barcelona'],
+      ['Also', 'Handmade visual identity, lettering, product photography'],
+    ],
+  },
+];
+---
+
+<Base
+  title="Studio"
+  description="Think Things is Eric Puig and Noelia Barreda: a two-person design studio in Barcelona and Zaragoza, working for European associations, EU-funded projects and brands."
+  image={img('team')}
+>
+  <PageHead
+    title="A small studio with a big mindset"
+    lead="We are two. Working as a small team keeps us agile, approachable and flexible, without giving up on the scale of the projects. And we love it."
+    image="team"
+    alt="Eric Puig and Noelia Barreda, the two designers of Think Things."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="visually-hidden">The two of us</h2>
+      {people.map((p, i) => (
+        <article class:list={['person', { 'person--flip': i % 2 === 1 }]}>
+          <div class="person__photo plate">
+            <Image src={img(p.image)} alt={p.alt} widths={[400, 720, 1000]} sizes="(min-width: 900px) 34vw, 100vw" />
+          </div>
+          <div class="person__text">
+            <h3 class="display d1">{p.name}</h3>
+            <p class="label person__role">{p.role}</p>
+            <div class="prose">
+              {p.bio.map((b, k) => <p class={k === 0 ? 'lead' : undefined}>{b}</p>)}
+            </div>
+            <dl class="record">
+              {p.record.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section on-ink how">
+    <div class="wrap how__grid">
+      <h2 class="display d2">One point of contact, more hands when you need them</h2>
+      <div class="prose">
+        <p class="lead">
+          We have a network of trusted collaborators, experts in different disciplines, who join in when a
+          project requires it.
+        </p>
+        <p>
+          You still deal with one of us. We coordinate the whole process, so the report that reaches your
+          board is consistent from the first chart to the last annex.
+        </p>
+        <p>
+          What we take on ourselves is design for publications, identities and campaigns. Social media, video
+          and website maintenance are not what we sell. If a project needs them, we bring in people we trust.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap where">
+      <h2 class="display d2">Barcelona, Zaragoza, and wherever you publish</h2>
+      <div class="where__cols">
+        <div>
+          <h3 class="label">Associations and institutes</h3>
+          <ul role="list">
+            {clients.policy.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 class="label">Brands</h3>
+          <ul role="list">
+            {clients.brands.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+        <div class="where__go">
+          <p>Our association clients are in Brussels, and we work with them in English.</p>
+          <a class="more" href={to('/work/')}>See the work <Arrow /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <BriefStarter />
+</Base>
+
+<style>
+  .person {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: 1.5rem;
+    align-items: end;
+    padding-block: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .person + .person {
+    border-top: 1px solid var(--rule);
+  }
+
+  .person:first-of-type {
+    padding-top: 0;
+  }
+
+  .person__photo {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+    aspect-ratio: 4 / 5;
+  }
+
+  .person__photo img {
+    object-position: 50% 20%;
+  }
+
+  .person__text {
+    grid-column: 6 / -1;
+    grid-row: 1;
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .person--flip .person__photo {
+    grid-column: 9 / -1;
+  }
+
+  .person--flip .person__text {
+    grid-column: 1 / span 7;
+  }
+
+  .person__role {
+    margin-top: -0.5rem;
+    color: var(--teal-deep);
+  }
+
+  .how__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2rem var(--gap);
+    align-items: start;
+  }
+
+  .where {
+    display: grid;
+    gap: clamp(1.75rem, 3vw, 3rem);
+  }
+
+  .where h2 {
+    max-width: 14em;
+  }
+
+  .where__cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem var(--gap);
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .where__cols ul {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0.8rem 0 0;
+    font-size: 1.2rem;
+    font-weight: 550;
+  }
+
+  .where__go {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    justify-items: start;
+  }
+
+  @media (max-width: 899px) {
+    .person__photo,
+    .person--flip .person__photo,
+    .person__text,
+    .person--flip .person__text {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+
+    .person__photo {
+      max-width: 22rem;
+    }
+
+    .how__grid,
+    .where__cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

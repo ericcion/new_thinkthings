@@ -1,0 +1,113 @@
+---
+import { to } from '@shared/data/paths';
+import Arrow from './Arrow.astro';
+import { packs, timings } from '@shared/data/site';
+
+interface Props {
+  /** Pack id to preselect. */
+  need?: string;
+}
+
+const { need = 'flagship' } = Astro.props;
+const article = (short: string) => (/^[aeiou]/i.test(short) || short.startsWith('EU') ? 'an' : 'a');
+---
+
+<form class="starter on-ink" action={to('/start/')} method="get" aria-label="Start a brief">
+  <div class="wrap starter__row">
+    <p class="starter__sentence">
+      <label for="st-need">We need</label>
+      <span class="pick">
+        <select id="st-need" name="need">
+          {packs.map((p) => <option value={p.id} selected={p.id === need}>{article(p.short)} {p.short}</option>)}
+        </select>
+      </span>
+      <label for="st-when" class="visually-hidden">Published</label>
+      <span class="pick">
+        <select id="st-when" name="when">
+          {timings.map((t) => <option value={t.id} selected={t.id === '3-6'}>{t.label}</option>)}
+        </select>
+      </span>
+    </p>
+    <button class="btn" type="submit" id="starter-submit">
+      Start a brief <Arrow />
+    </button>
+  </div>
+</form>
+
+<style>
+  .starter {
+    border-top: var(--board) solid var(--ink);
+  }
+
+  .starter__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+    padding-block: clamp(0.9rem, 1.8svh, 1.4rem) clamp(1.1rem, 2.2svh, 1.75rem);
+  }
+
+  .starter__sentence {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.8rem;
+    font-size: clamp(1.1rem, 1vw + 0.85rem, 1.6rem);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .pick {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .pick::after {
+    content: '';
+    position: absolute;
+    right: 0.15rem;
+    top: 50%;
+    width: 0.5em;
+    height: 0.5em;
+    border-right: 3px solid var(--aqua);
+    border-bottom: 3px solid var(--aqua);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  select {
+    appearance: none;
+    max-width: 100%;
+    padding: 0.15rem 1.6rem 0.2rem 0;
+    border: 0;
+    border-bottom: 3px solid var(--aqua);
+    background: none;
+    color: var(--aqua);
+    font-weight: 650;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+
+  select:hover {
+    border-bottom-color: var(--paper);
+    color: var(--paper);
+  }
+
+  option {
+    color: var(--ink);
+    background: var(--paper);
+    font-weight: 500;
+  }
+
+  @media (max-width: 719px) {
+    .starter__row {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .starter .btn {
+      justify-content: space-between;
+    }
+  }
+</style>

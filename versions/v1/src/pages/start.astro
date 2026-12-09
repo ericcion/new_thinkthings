@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import OrderSlip from '../components/OrderSlip.astro';
+import { site } from '@shared/data/site';
+---
+
+<Base
+  title="Start a brief"
+  description="Tell Think Things what you are publishing and when. Flagship reports, template systems, EU project kits, accessible PDFs and annual retainers."
+>
+  <OrderSlip as="h1" />
+
+  <section class="section">
+    <div class="wrap next">
+      <h2 class="display d2">What happens next</h2>
+      <ol role="list" class="next__list">
+        <li>
+          <span class="display nums next__n" aria-hidden="true">1</span>
+          <p>Eric or Noelia reads your brief and answers you in person, by email.</p>
+        </li>
+        <li>
+          <span class="display nums next__n" aria-hidden="true">2</span>
+          <p>We have a video call to look at the manuscript, the data and the date.</p>
+        </li>
+        <li>
+          <span class="display nums next__n" aria-hidden="true">3</span>
+          <p>You receive a proposal with a closed scope, a price and two rounds of revisions.</p>
+        </li>
+      </ol>
+      <p class="next__direct">
+        Prefer to write directly? <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .next {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .next__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: 0;
+  }
+
+  .next__list li {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .next__n {
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 0.9;
+    color: var(--teal-deep);
+  }
+
+  .next__list p {
+    max-width: 28em;
+    font-size: 1.15rem;
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+
+  .next__direct {
+    font-weight: 600;
+  }
+
+  @media (max-width: 799px) {
+    .next__list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

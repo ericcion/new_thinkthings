@@ -1,0 +1,141 @@
+---
+import { to } from '@shared/data/paths';
+import { Image } from 'astro:assets';
+import Arrow from './Arrow.astro';
+import { caseBySlug } from '@shared/data/cases';
+import { img } from '@shared/data/images';
+
+interface Props {
+  slug: string;
+  /** Which plate to show. Defaults to the case's first. */
+  image?: string;
+  /** Record rows to show, by label. */
+  rows?: string[];
+  /** Columns the plate takes, out of 12. */
+  span?: number;
+  flip?: boolean;
+  level?: 'h2' | 'h3';
+}
+
+const { slug, image, rows = [], span = 7, flip = false, level: Tag = 'h3' } = Astro.props;
+const item = caseBySlug(slug);
+if (!item) throw new Error(`No case called "${slug}"`);
+const plate = item.images.find((i) => i.file === image) ?? item.images[0];
+const record = item.record.filter(([k]) => rows.includes(k));
+---
+
+<article class:list={['entry', { 'entry--flip': flip }]} style={`--span:${span}`}>
+  <a class="entry__plate plate" href={to(`/work/${item.slug}/`)} tabindex="-1" aria-hidden="true">
+    <Image
+      src={img(plate.file)}
+      alt=""
+      widths={[480, 800, 1200, 1600]}
+      sizes={`(min-width: 1100px) ${Math.round((span / 12) * 100)}vw, 100vw`}
+    />
+  </a>
+  <div class="entry__text">
+    <Tag class="display d2">
+      <a href={to(`/work/${item.slug}/`)}>{item.client}</a>
+    </Tag>
+    <p class="label entry__kind">{item.kind}</p>
+    <p class="entry__lead">{item.lead}</p>
+    {
+      record.length > 0 && (
+        <dl class="record">
+          {record.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+    <a class="more" href={to(`/work/${item.slug}/`)}>
+      Read the case<span class="visually-hidden">: {item.client}</span>
+      <Arrow />
+    </a>
+  </div>
+</article>
+
+<style>
+  .entry {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: 1.5rem;
+    align-items: end;
+    padding-block: clamp(2.5rem, 5.5vw, 5rem);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .entry:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  /* Text sits on the plate's foot. When it runs longer than the plate, the two share a top edge instead. */
+  .entry__plate {
+    grid-column: 1 / span var(--span);
+    grid-row: 1;
+    display: block;
+    align-self: start;
+    aspect-ratio: 3 / 2;
+  }
+
+  .entry__plate img {
+    transition: scale 0.9s var(--ease);
+  }
+
+  .entry:hover .entry__plate img {
+    scale: 1.025;
+  }
+
+  .entry__text {
+    grid-column: calc(var(--span) + 2) / -1;
+    grid-row: 1;
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .entry--flip .entry__plate {
+    grid-column: calc(13 - var(--span)) / -1;
+  }
+
+  .entry--flip .entry__text {
+    grid-column: 1 / calc(12 - var(--span));
+  }
+
+  .entry__text a:not(.more) {
+    text-decoration: none;
+  }
+
+  .entry__text a:not(.more):hover {
+    color: var(--teal-deep);
+  }
+
+  .entry__kind {
+    margin-top: -0.4rem;
+    color: var(--teal-deep);
+  }
+
+  .entry__lead {
+    max-width: 34em;
+    text-wrap: pretty;
+  }
+
+  .entry .record {
+    width: 100%;
+  }
+
+  @media (max-width: 1099px) {
+    .entry__plate,
+    .entry--flip .entry__plate,
+    .entry__text,
+    .entry--flip .entry__text {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+  }
+</style>
