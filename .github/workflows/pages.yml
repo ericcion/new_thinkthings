@@ -1,6 +1,7 @@
 name: Deploy to GitHub Pages
 
-# Builds the site and publishes it at https://<owner>.github.io/<repository>/.
+# Builds the three versions of the site and publishes them at https://<owner>.github.io/<repository>/,
+# each under its own sub-path (/v1/, /v2/, /v3/), with a page at the root that lists them.
 # In the repository: Settings, Pages, Source must be set to "GitHub Actions".
 on:
   push:

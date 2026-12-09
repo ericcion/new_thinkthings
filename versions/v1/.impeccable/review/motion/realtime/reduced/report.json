@@ -1,0 +1,84 @@
+{
+  "viewport": "1000x760",
+  "reducedMotion": true,
+  "note": "Each frame is its own visit: load, wait 1800 ms, hover bubble 1, wait, screenshot. The drift is the same on every visit. Times are from the pointer arriving (open) or leaving (close); the screenshot itself takes some milliseconds more.",
+  "open": [
+    {
+      "file": "open/at-0000ms.png",
+      "asked": 0,
+      "took": 66
+    },
+    {
+      "file": "open/at-0060ms.png",
+      "asked": 60,
+      "took": 134
+    },
+    {
+      "file": "open/at-0120ms.png",
+      "asked": 120,
+      "took": 180
+    },
+    {
+      "file": "open/at-0200ms.png",
+      "asked": 200,
+      "took": 255
+    },
+    {
+      "file": "open/at-0300ms.png",
+      "asked": 300,
+      "took": 365
+    },
+    {
+      "file": "open/at-0450ms.png",
+      "asked": 450,
+      "took": 507
+    },
+    {
+      "file": "open/at-0700ms.png",
+      "asked": 700,
+      "took": 766
+    },
+    {
+      "file": "open/at-1000ms.png",
+      "asked": 1000,
+      "took": 1066
+    }
+  ],
+  "close": [
+    {
+      "file": "close/at-0000ms.png",
+      "asked": 0,
+      "took": 52
+    },
+    {
+      "file": "close/at-0060ms.png",
+      "asked": 60,
+      "took": 114
+    },
+    {
+      "file": "close/at-0120ms.png",
+      "asked": 120,
+      "took": 213
+    },
+    {
+      "file": "close/at-0200ms.png",
+      "asked": 200,
+      "took": 260
+    },
+    {
+      "file": "close/at-0300ms.png",
+      "asked": 300,
+      "took": 368
+    },
+    {
+      "file": "close/at-0450ms.png",
+      "asked": 450,
+      "took": 506
+    },
+    {
+      "file": "close/at-0700ms.png",
+      "asked": 700,
+      "took": 755
+    }
+  ]
+}

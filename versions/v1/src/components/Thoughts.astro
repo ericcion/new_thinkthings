@@ -146,7 +146,9 @@ const travels = (t: (typeof thoughts)[number]) =>
     text-decoration: none;
     transform-origin: calc(var(--H) / 2) 50%;
     scale: var(--s);
-    transition: scale 0.4s var(--ease);
+    transition:
+      scale 0.4s var(--ease),
+      opacity 0.2s linear;
     pointer-events: none;
     -webkit-tap-highlight-color: transparent;
   }
@@ -189,7 +191,7 @@ const travels = (t: (typeof thoughts)[number]) =>
     gap: 0.5rem;
     padding: 0 calc(var(--H) * 0.2) 0 0.4rem;
     opacity: 0;
-    transition: opacity 0.14s linear;
+    transition: opacity 0.07s linear;
   }
 
   .thought__title {
@@ -342,6 +344,22 @@ const travels = (t: (typeof thoughts)[number]) =>
     scale: calc(var(--s) * var(--recede));
   }
 
+  /* Turning a resting thought to open the other way is not something to watch. */
+  .thought[data-still] :is(.thought__link, .thought__body, .thought__text) {
+    transition: none !important;
+  }
+
+  /* A thought with no room to step aside ducks out of sight while another is open. */
+  .thoughts[data-busy] .thought[data-ducked]:not([data-open]) .thought__link {
+    scale: 0;
+    opacity: 0;
+  }
+
+  /* Without the script nothing can step aside, so the others wait out of sight while one is open. */
+  .thoughts:not([data-live]):has(.thought:is(:hover, :focus-within)) .thought:not(:hover, :focus-within) .thought__link {
+    opacity: 0;
+  }
+
   /* The entrance: each thought comes up once. */
   @media (prefers-reduced-motion: no-preference) {
     .thought {
@@ -409,7 +427,7 @@ const travels = (t: (typeof thoughts)[number]) =>
     }
 
     .thought__meta {
-      font-size: 0.66rem;
+      font-size: 0.6875rem;
     }
 
     .thought__more {
@@ -435,7 +453,22 @@ const travels = (t: (typeof thoughts)[number]) =>
     }
 
     .thought__meta {
-      font-size: 0.62rem;
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  /* With reduced motion the size changes at once, and the words still arrive softly instead of popping in
+     after a blank moment. */
+  @media (prefers-reduced-motion: reduce) {
+    .thought {
+      transition-delay: 0s;
+    }
+
+    .thought[data-open] .thought__text,
+    .thoughts:not([data-live]) .thought:is(:hover, :focus-within) .thought__text {
+      transition-duration: 0.16s !important;
+      transition-delay: 0s;
     }
   }
 </style>

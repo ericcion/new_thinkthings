@@ -65,6 +65,11 @@ function initThoughts() {
     flip: false,
     placed: false,
     tapped: false,
+    /* The way it leaves from under an open thought: 0 not chosen yet, 1 up, 2 down, 3 left, 4 right, -1 no way out. */
+    exit: 0,
+    /* How far it may still be moved aside in this frame, so making room is a glide and never a jump. */
+    give: 0,
+    ducked: false,
   }));
   type Thought = (typeof all)[number];
 
@@ -90,6 +95,8 @@ function initThoughts() {
   let drift = reduce.matches ? 0 : 1;
   let intent = 0;
   let leaving = 0;
+  /* When the open thought opened. */
+  let since = 0;
   const pointer = { x: 0, y: 0, vx: 0, vy: 0, on: false, at: 0 };
 
   const draw = () => {
@@ -129,7 +136,7 @@ function initThoughts() {
     const k = parseFloat(getComputedStyle(root).getPropertyValue('--k')) || 1;
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
     sway = k;
-    roomy = width >= pillW * 2;
+    roomy = width >= pillW * 1.6;
     shrink = 1 - (parseFloat(getComputedStyle(root).getPropertyValue('--recede')) || 1);
     for (const b of bodies) b.r = (b.d * k * rem) / 2;
 
@@ -155,14 +162,46 @@ function initThoughts() {
     return roomy ? rest + (pillH / 2 - rest) * b.out : rest;
   };
   const free = (b: Thought) => (b === hovered || b === current ? 0 : 1);
-  const nearest = (b: Thought, x: number) => {
-    const end = b.x + (roomy ? reach() * b.out * (b.flip ? -1 : 1) : 0);
-    return clamp(x, Math.min(b.x, end), Math.max(b.x, end));
+  const far = (b: Thought) => b.x + (roomy ? reach() * b.out * (b.flip ? -1 : 1) : 0);
+  const nearest = (b: Thought, x: number) => clamp(x, Math.min(b.x, far(b)), Math.max(b.x, far(b)));
+  const opened = (b: Thought) => roomy && !free(b) && b.out > 0.02;
+
+  /* A thought the open one reaches steps aside by the shortest way that has room for it, and keeps to that way:
+     pushed straight up or down it would often be pinned against the edge of the field, half covered.
+     One that would have to travel far, from right under the open thought, has no way out and ducks instead. */
+  const leave = (m: Thought, bar: Thought) => {
+    const half = pillH / 2;
+    const r = m.r * (1 - shrink);
+    const need = half + r + FIELD.gap * 0.6;
+    const from = bar.flip ? bar.toX - reach() : bar.toX;
+    const { edge, top } = FIELD;
+    let way = -1;
+    let cost = Infinity;
+    const offer = (exit: number, ok: boolean, travel: number) => {
+      if (ok && travel < cost) {
+        way = exit;
+        cost = travel;
+      }
+    };
+    /* Above, its own two dots have to clear the open thought as well. */
+    const up = Math.min(bar.toY - need, bar.toY - half - 4 - r * (TAIL.y + TAIL.r));
+    offer(1, up >= top + m.r, m.y - up);
+    offer(2, bar.toY + need <= lowest(m.r, height, pillH), bar.toY + need - m.y);
+    offer(3, from - need >= edge + m.r, m.x - (from - need));
+    offer(4, from + reach() + need <= width - edge - m.r, from + reach() + need - m.x);
+    return cost > 110 ? -1 : way;
   };
+  /* The direction it is sent in: always its chosen way, for its body and its dots alike, so the two never disagree. */
+  const sent = (m: Thought, bar: Thought): [number, number] | null => {
+    if (!m.exit) m.exit = leave(m, bar);
+    if (m.exit < 1) return null;
+    return [m.exit === 3 ? -1 : m.exit === 4 ? 1 : 0, m.exit === 1 ? -1 : m.exit === 2 ? 1 : 0];
+  };
+
   const apart = (a: Thought, b: Thought) => {
     const aFree = free(a);
     const bFree = free(b);
-    if (!aFree && !bFree) return;
+    if ((!aFree && !bFree) || a.ducked || b.ducked) return;
     const ax = nearest(a, b.x);
     const bx = nearest(b, ax);
     const dx = bx - ax || 0.01;
@@ -170,9 +209,21 @@ function initThoughts() {
     const distance = Math.hypot(dx, dy);
     const least = girth(a) + girth(b) + FIELD.gap * 0.6;
     if (distance >= least) return;
-    const nx = dx / distance;
-    const ny = dy / distance;
-    const push = (least - distance) * 0.6;
+    let nx = dx / distance;
+    let ny = dy / distance;
+    let push = (least - distance) * 0.6;
+
+    const bar = opened(a) ? a : opened(b) ? b : null;
+    if (bar) {
+      const m = bar === a ? b : a;
+      const way = sent(m, bar);
+      if (!way) return;
+      nx = way[0] * (m === b ? 1 : -1);
+      ny = way[1] * (m === b ? 1 : -1);
+      push = Math.min(push, m.give);
+      m.give -= push;
+    }
+
     a.x -= nx * push * (aFree / (aFree + bFree));
     a.y -= ny * push * (aFree / (aFree + bFree));
     b.x += nx * push * (bFree / (aFree + bFree));
@@ -186,22 +237,101 @@ function initThoughts() {
       b.vy -= ny * closing * 0.5 * bFree;
     }
   };
-  /* A thought's two dots take room too: others keep off them. */
+  /* A thought's two dots take room too: others keep off them, all along an open one's length. */
   const offTail = (owner: Thought, b: Thought) => {
-    if (!free(b) && !free(owner)) return;
+    if ((!free(b) && !free(owner)) || owner.ducked || b.ducked) return;
     const size = girth(owner);
     const t = roomy ? owner.out : 0;
-    const dx = b.x - (owner.x + (TAIL.x + (TAIL_OPEN.x - TAIL.x) * t) * size) || 0.01;
-    const dy = b.y - (owner.y + (TAIL.y + (TAIL_OPEN.y - TAIL.y) * t) * size) || 0.01;
+    const tx = owner.x + (TAIL.x + (TAIL_OPEN.x - TAIL.x) * t) * size;
+    const ty = owner.y + (TAIL.y + (TAIL_OPEN.y - TAIL.y) * t) * size;
+    const dx = nearest(b, tx) - tx || 0.01;
+    const dy = b.y - ty || 0.01;
     const distance = Math.hypot(dx, dy);
     const least = (TAIL.r + (TAIL_OPEN.r - TAIL.r) * t) * size + girth(b) + 4;
     if (distance >= least) return;
-    const push = (least - distance) * 0.6;
-    const mover = free(b) ? b : owner;
-    const way = free(b) ? 1 : -1;
-    mover.x += (dx / distance) * push * way;
-    mover.y += (dy / distance) * push * way;
+    let push = (least - distance) * 0.6;
+    if (free(b)) {
+      if (opened(owner)) {
+        if (b.exit === -1) return;
+        push = Math.min(push, b.give);
+        b.give -= push;
+      }
+      b.x += (dx / distance) * push;
+      b.y += (dy / distance) * push;
+      return;
+    }
+    /* Its dots are under the open thought: it moves on, the way it was already leaving. */
+    let nx = -dx / distance;
+    let ny = -dy / distance;
+    if (opened(b)) {
+      const way = sent(owner, b);
+      if (!way) return;
+      [nx, ny] = way;
+      push = Math.min(push, owner.give);
+      owner.give -= push;
+    }
+    owner.x += nx * push;
+    owner.y += ny * push;
   };
+
+  /* Everything is eased apart a few times over, and the walls have the last word, so nothing leaves the field. */
+  const separate = () => {
+    const { edge, top } = FIELD;
+    for (let pass = 0; pass < 3; pass++) {
+      for (let i = 0; i < bodies.length; i++) {
+        for (let j = i + 1; j < bodies.length; j++) {
+          apart(bodies[i], bodies[j]);
+          offTail(bodies[i], bodies[j]);
+          offTail(bodies[j], bodies[i]);
+        }
+      }
+      for (const b of bodies) {
+        if (!free(b)) continue;
+        const x = clamp(b.x, edge + b.r, width - edge - b.r);
+        const y = clamp(b.y, top + b.r, lowest(b.r, height, roomy ? pillH : 0));
+        if (x !== b.x) b.vx = 0;
+        if (y !== b.y) b.vy = 0;
+        b.x = x;
+        b.y = y;
+      }
+    }
+  };
+
+  /* A thought with no way to step aside (a narrow field, a corner, or a place right under the open one) ducks
+     out of sight instead of showing in pieces around it, and comes back where it was. So does one that is
+     still caught under it a moment after it has opened. */
+  /* The two dots as they are drawn, in units of the thought's radius: across, down, radius. */
+  const DOTS = [
+    [-0.4, 1.288, 0.288],
+    [-0.81, 1.688, 0.156],
+  ];
+  const covered = (bar: Thought, b: Thought, slack: number) => {
+    const half = pillH / 2;
+    const left = (bar.flip ? bar.toX - reach() : bar.toX) - half;
+    const r = girth(b);
+    const hit = (x: number, y: number, size: number) =>
+      Math.hypot(x - clamp(x, left, left + pillW), y - clamp(y, bar.toY - half, bar.toY + half)) < size + slack;
+    const tail = Math.hypot(b.x - (bar.toX + TAIL_OPEN.x * half), b.y - (bar.toY + TAIL_OPEN.y * half));
+    return (
+      hit(b.x, b.y, r) ||
+      DOTS.some(([across, down, size]) => hit(b.x + across * r, b.y + down * r, size * r)) ||
+      tail < TAIL_OPEN.r * half + r + slack
+    );
+  };
+  const duck = (late = performance.now() - since > 700) => {
+    for (const b of bodies) {
+      const under =
+        !!current &&
+        b !== current &&
+        (b.ducked || !roomy || b.exit === -1
+          ? covered(current, b, b.ducked ? 14 : 6)
+          : late && covered(current, b, -4));
+      if (under === b.ducked) continue;
+      b.ducked = under;
+      b.el.toggleAttribute('data-ducked', under);
+    }
+  };
+
   const step = (now: number) => {
     frame = requestAnimationFrame(step);
     const dt = Math.min((now - last) / 1000, 0.04);
@@ -219,6 +349,9 @@ function initThoughts() {
 
     for (const b of bodies) {
       b.out += ((b === current ? 1 : 0) - b.out) * ease(9);
+      /* Making room is paced: quick enough to clear the open thought, slow enough to read as the same water. */
+      b.give = 380 * dt;
+      if (!current) b.exit = 0;
       if (b === current) {
         b.vx = b.vy = 0;
         b.x += (b.toX - b.x) * ease(10);
@@ -262,26 +395,8 @@ function initThoughts() {
       b.y += b.vy * dt;
     }
 
-    const { edge, top } = FIELD;
-    for (let pass = 0; pass < 3; pass++) {
-      for (let i = 0; i < bodies.length; i++) {
-        for (let j = i + 1; j < bodies.length; j++) {
-          apart(bodies[i], bodies[j]);
-          offTail(bodies[i], bodies[j]);
-          offTail(bodies[j], bodies[i]);
-        }
-      }
-      /* The walls have the last word, so nothing is pushed out of the field. */
-      for (const b of bodies) {
-        if (!free(b)) continue;
-        const x = clamp(b.x, edge + b.r, width - edge - b.r);
-        const y = clamp(b.y, top + b.r, lowest(b.r, height, roomy ? pillH : 0));
-        if (x !== b.x) b.vx = 0;
-        if (y !== b.y) b.vy = 0;
-        b.x = x;
-        b.y = y;
-      }
-    }
+    separate();
+    duck();
     draw();
   };
 
@@ -292,10 +407,13 @@ function initThoughts() {
     frame = requestAnimationFrame(step);
   };
 
-  /* With reduced motion nothing drifts or gives way: a thought opens where it is, at once. */
+  /* With reduced motion nothing drifts or travels: a thought opens where it is, at once, and the others are
+     set straight to the places they would have glided to, and straight back when it closes. */
   const settle = () => {
+    recede = current ? 1 : 0;
     for (const b of bodies) {
       b.out = b === current ? 1 : 0;
+      b.vx = b.vy = 0;
       if (b === current) {
         b.x = b.toX;
         b.y = b.toY;
@@ -304,6 +422,13 @@ function initThoughts() {
         b.y = b.homeY;
       }
     }
+    if (current && roomy) {
+      for (let round = 0; round < 80; round++) {
+        for (const b of bodies) b.give = Infinity;
+        separate();
+      }
+    }
+    duck(true);
     draw();
   };
 
@@ -318,17 +443,39 @@ function initThoughts() {
     window.clearTimeout(leaving);
     if (current === b) return;
     if (current) close(current);
-    /* It opens to the right where there is room, to the left where there is not. */
+    /* It opens to the right where there is room, to the left where there is not, and where both sides have
+       room, towards the side with fewer thoughts in the way. */
     if (b.out < 0.05) {
       const room = pillH / 2 + reach() + FIELD.edge;
-      b.flip = b.x + room > width && b.x > width / 2;
-      b.el.toggleAttribute('data-flip', b.flip);
+      const rightward = b.x + room <= width;
+      const leftward = b.x - room >= 0;
+      b.flip = !rightward && b.x > width / 2;
+      if (roomy && rightward && leftward) {
+        const inTheWay = (flip: boolean) => {
+          b.flip = flip;
+          aim(b);
+          return bodies.filter((other) => other !== b && covered(b, other, 0)).length;
+        };
+        const right = inTheWay(false);
+        b.flip = inTheWay(true) < right;
+      }
+      if (b.flip !== b.el.hasAttribute('data-flip')) {
+        /* The mirrored resting shape is taken up at once, so it opens from its own round end. */
+        b.el.setAttribute('data-still', '');
+        b.el.toggleAttribute('data-flip', b.flip);
+        void b.link.offsetWidth;
+        b.el.removeAttribute('data-still');
+      }
     }
+    since = performance.now();
     current = b;
     aim(b);
+    /* Each of the others learns its way out now, so the ones that must duck start as the thought starts to open. */
+    for (const other of bodies) other.exit = other === b || !roomy ? 0 : leave(other, b);
     b.el.setAttribute('data-open', '');
     root.setAttribute('data-busy', '');
     if (reduce.matches) settle();
+    else duck(false);
   };
 
   for (const b of all) {
