@@ -70,7 +70,7 @@ Undecided, do not invent:
 
 ## Evidence on Hand
 
-Real, from thinkthings.es. Images live in `src/assets/` after import.
+Real, from thinkthings.es. Images live in `shared/assets/` after import.
 
 - Clients named on the site: Hydrogen Europe, SolarPower Europe, smartEn, Housing Europe, APPLiA, RE-Source, Element Energy, SINTEF, Puig, Carolina Herrera, AliExpress, FC Barcelona, Abacus, Velcro.
 - Hydrogen Europe: reports, the magazine "The Hydrogen Europe Quarterly", the photobook "Heroes of Hydrogen", and the book "The Hydrogen Philosophy" for CEO Jorgo Chatzimarkakis.

@@ -5,13 +5,6 @@ primary_target: "src/pages/index.astro"
 related_targets: []
 ---
 
----
-version: 1
-slug: "src-pages-index-astro"
-primary_target: "src/pages/index.astro"
-related_targets: []
----
-
 # Surface brief: home (`src/pages/index.astro`)
 
 Scope: the home page of thinkthings.es and the shared site shell (header, footer, tokens). Visitor mode: Persuade.
