@@ -84,7 +84,7 @@ import { series, counts } from '../data/figures';
     transition: background-color 0.1s linear;
   }
 
-  .chip:hover:not(:disabled) {
+  .chip:hover:not(:disabled, [aria-pressed='true']) {
     background: var(--wash);
   }
 
@@ -133,6 +133,20 @@ import { series, counts } from '../data/figures';
     font-size: 0.85rem;
     line-height: 1.25;
     text-align: right;
+  }
+
+  /* Where the status is shown beside the key, it takes what is left: the entries never give up their line to it. */
+  @media (min-width: 1181px) {
+    .key__chips {
+      flex: none;
+      flex-wrap: nowrap;
+    }
+
+    .key__status {
+      flex: 1 1 0;
+      min-width: 0;
+      text-wrap: balance;
+    }
   }
 
   @media (max-width: 1180px) {
