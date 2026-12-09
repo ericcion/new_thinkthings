@@ -27,6 +27,8 @@ const rows = await Promise.all(
     ),
   })),
 );
+/* The reading opens on plate 1, so the panel is never empty. */
+const first = rows[0].items[0];
 ---
 
 <figure class="fig uchart" data-figure data-units>
@@ -48,9 +50,10 @@ const rows = await Promise.all(
                     data-thumb={c.thumb}
                     data-draw="rise"
                     data-mark-fill
+                    data-reading-on={c.figure === 1 ? '' : undefined}
                     style={`--i:${c.figure}`}
                   >
-                    <span class="umark__n tnum" aria-hidden="true">{c.figure}</span>
+                    <span class="umark__n num" aria-hidden="true">{c.figure}</span>
                     <span class="visually-hidden">
                       {c.client}: {c.kind}
                     </span>
@@ -68,18 +71,18 @@ const rows = await Promise.all(
     </div>
 
     <div class="uchart__reading" data-reading aria-hidden="true">
-      <p class="uchart__hint" data-reading-hint>Point at a square, or tab to it, to read what it stands for.</p>
-      <div class="uchart__read" data-reading-body hidden>
-        <img src={rows[0].items[0].thumb} alt="" width="640" height="480" loading="lazy" decoding="async" data-reading-img />
+      <div class="uchart__read" data-reading-body>
+        <img src={first.thumb} alt="" width="640" height="480" loading="lazy" decoding="async" data-reading-img />
         <p class="uchart__client">
-          <span class="sw" data-reading-sw></span>
-          <span data-reading-client></span>
+          <span class="sw" data-reading-sw data-series={first.group}></span>
+          <span data-reading-client>{first.figure}  {first.client}</span>
         </p>
-        <p class="uchart__kind" data-reading-kind></p>
+        <p class="uchart__kind" data-reading-kind>{first.kind}</p>
         <p class="uchart__go">
           Read the case <Arrow />
         </p>
       </div>
+      <p class="uchart__hint" data-reading-hint>Point at another square, or tab to it, to read what it stands for.</p>
     </div>
   </div>
 
@@ -148,10 +151,11 @@ const rows = await Promise.all(
     transition: background-color 0.15s linear;
   }
 
+  /* The plate number, in Anton at display size: white on the teal squares holds only when it is this large. */
   .umark__n {
-    font-size: 0.82rem;
-    font-weight: 700;
+    font-size: 1.5rem;
     line-height: 1;
+    padding-top: 0.06em;
   }
 
   .umark:hover,
@@ -176,13 +180,13 @@ const rows = await Promise.all(
     align-self: stretch;
     padding-left: var(--gap);
     border-left: var(--line) solid var(--ink);
-    min-height: 15rem;
   }
 
   .uchart__hint {
-    max-width: 22ch;
+    max-width: 26ch;
+    margin-top: 1.1rem;
     color: var(--ink-2);
-    font-size: 0.95rem;
+    font-size: 0.875rem;
     line-height: 1.35;
   }
 

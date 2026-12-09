@@ -49,6 +49,11 @@ const packSeries: Record<string, GroupId> = {
 const number = new Intl.NumberFormat('en-GB');
 export const fmt = (n: number) => number.format(n);
 
+/** A small count written out, for a heading: 5 gives "five". */
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+export const word = (n: number) => words[n] ?? String(n);
+export const Word = (n: number) => word(n).replace(/^./, (c) => c.toUpperCase());
+
 /** Every amount written in a price, in euros: "from 8,000 €" gives [8000], "1,500 to 3,000 €" gives [1500, 3000]. */
 export function euros(price: string): number[] {
   return (price.match(/\d[\d,]*/g) ?? []).map((d) => Number(d.replace(/,/g, '')));
@@ -61,14 +66,34 @@ export interface Priced extends Pack {
   high?: number;
   /** A "from" price: the bar ends where the price starts. */
   open: boolean;
+  /** What one price buys: a whole project unless the price list says "per document" or "per month". */
+  per: string;
+  /** A note the price list adds to the price that is not its unit, such as "plus annual fee". */
+  plus?: string;
 }
 
 export const priced: Priced[] = packs.map((p) => {
   const [low, high] = euros(p.price);
   if (!Number.isFinite(low)) throw new Error(`No amount found in the price of "${p.name}".`);
   if (!packSeries[p.id]) throw new Error(`The package "${p.id}" has no colour in the key.`);
-  return { ...p, series: packSeries[p.id], low, high, open: /^from\b/i.test(p.price) };
+  const per = p.unit?.match(/^per\s+(.+)$/i)?.[1];
+  return {
+    ...p,
+    series: packSeries[p.id],
+    low,
+    high,
+    open: /^from\b/i.test(p.price),
+    per: per ?? 'project',
+    plus: per ? undefined : p.unit,
+  };
 });
+
+/** A price as it must always be printed: with whatever the price list attaches to it. */
+export const fullPrice = (p: Pack) => (p.unit ? `${p.price} ${p.unit}` : p.price);
+
+/* The price list by unit, in the order the list first names each: euros per project, per document, per month.
+   A price per month is not a smaller price than a project's, so the two are never drawn as one run of bars. */
+export const priceUnits = [...new Set(priced.map((p) => p.per))];
 
 export const pricedById = (id: string) => priced.find((p) => p.id === id)!;
 

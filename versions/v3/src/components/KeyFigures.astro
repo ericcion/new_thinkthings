@@ -8,7 +8,6 @@ import { people } from '../data/people';
 import { counts, fmt, lowest, portfolio, priced } from '../data/figures';
 
 const cities = site.cities.join(' and ');
-const tallest = Math.max(...priced.map((p) => p.high ?? p.low));
 const article = (short: string) => (/^[aeiou]/i.test(short) || short.startsWith('EU') ? 'an' : 'a');
 ---
 
@@ -47,16 +46,8 @@ const article = (short: string) => (/^[aeiou]/i.test(short) || short.startsWith(
   <li class="kf__item">
     <a href={to('/#prices')}>
       <span class="kf__num num">{counts.packs}</span>
-      <span class="kf__marks kf__marks--cols" aria-hidden="true">
-        {
-          priced.map((p) => (
-            <i
-              class="kf__col"
-              data-series={p.series}
-              style={`--h:${(p.high ?? p.low) / tallest}; --b:${p.high ? p.low / tallest : 0}`}
-            />
-          ))
-        }
+      <span class="kf__marks kf__marks--tags" aria-hidden="true">
+        {priced.map((p) => <i class:list={['kf__tag', { 'kf__tag--repeats': p.per !== 'project' }]} data-series={p.series} />)}
       </span>
       <span class="kf__cap">packages with a closed scope and a published price</span>
     </a>
@@ -153,21 +144,16 @@ const article = (short: string) => (/^[aeiou]/i.test(short) || short.startsWith(
     border-radius: 50%;
   }
 
-  .kf__marks--cols {
-    align-items: flex-end;
-    height: 1.9rem;
-    gap: 4px;
-    border-bottom: var(--line) solid var(--ink);
-  }
-
-  .kf__col {
+  /* One tag per package, all the same size: this strip counts them, the chart below measures them. */
+  .kf__tag {
     width: 0.78rem;
-    height: calc((var(--h) - var(--b)) * 100%);
-    margin-bottom: calc(var(--b) * 1.9rem);
-    min-height: 4px;
+    height: 1.2rem;
     background: var(--c);
     border: var(--line) solid var(--ink);
-    border-bottom: 0;
+  }
+
+  .kf__tag--repeats {
+    background: repeating-linear-gradient(-45deg, var(--c) 0 3px, var(--paper) 3px 5px);
   }
 
   .kf__eur {

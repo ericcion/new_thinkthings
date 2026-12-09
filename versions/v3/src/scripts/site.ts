@@ -172,15 +172,14 @@ function initGuides() {
 function initUnits() {
   for (const chart of document.querySelectorAll<HTMLElement>('[data-units]')) {
     const panel = chart.querySelector<HTMLElement>('[data-reading]');
-    const hint = chart.querySelector<HTMLElement>('[data-reading-hint]');
-    const body = chart.querySelector<HTMLElement>('[data-reading-body]');
     const image = chart.querySelector<HTMLImageElement>('[data-reading-img]');
     const client = chart.querySelector<HTMLElement>('[data-reading-client]');
     const kind = chart.querySelector<HTMLElement>('[data-reading-kind]');
     const swatch = chart.querySelector<HTMLElement>('[data-reading-sw]');
-    if (!panel || !hint || !body || !image || !client || !kind) continue;
+    if (!panel || !image || !client || !kind) continue;
 
-    let current: HTMLElement | null = null;
+    /* The panel opens on the first plate, so it is never empty. */
+    let current = chart.querySelector<HTMLElement>('[data-unit][data-reading-on]');
     const read = (unit: HTMLElement) => {
       if (current === unit) return;
       current?.removeAttribute('data-reading-on');
@@ -191,8 +190,6 @@ function initUnits() {
       client.textContent = `${unit.querySelector('.umark__n')?.textContent ?? ''}  ${unit.dataset.client ?? ''}`;
       kind.textContent = unit.dataset.kind ?? '';
       if (swatch) swatch.style.background = getComputedStyle(unit).backgroundColor;
-      hint.hidden = true;
-      body.hidden = false;
     };
 
     for (const unit of chart.querySelectorAll<HTMLElement>('[data-unit]')) {

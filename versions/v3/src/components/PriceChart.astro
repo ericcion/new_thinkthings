@@ -1,9 +1,11 @@
 ---
-/* The price list as a bar chart. One euro axis for every package; each row is a link that starts
-   a brief for that package. The row itself is the text equivalent: name, for whom, price, contents. */
+/* The price list as a bar chart. One euro axis for every package, and one group of bars for each unit
+   the price list uses: a whole project, one document, one month. A price that repeats is hatched, so it
+   never reads as a smaller project. Each row is a link that starts a brief for that package, and the
+   row itself is the text equivalent: name, for whom, price with its unit, contents. */
 import { to } from '@shared/data/paths';
 import Arrow from './Arrow.astro';
-import { fmt, priceAxis, priced } from '../data/figures';
+import { fmt, priceAxis, priced, priceUnits } from '../data/figures';
 
 interface Props {
   /** Figure number on this page. */
@@ -21,21 +23,29 @@ const { max, ticks } = priceAxis;
 
 const rows = priced
   .filter((p) => !only || only.includes(p.id))
-  .map((p) => {
+  .map((p, i) => {
     const from = p.high ? p.low / max : 0;
     const upTo = (p.high ?? p.low) / max;
     const [lead, ...rest] = p.price.split(' ');
+    const repeats = p.per !== 'project';
     return {
       ...p,
+      i,
       from,
       upTo,
+      repeats,
       /* A long bar carries its value inside; a short one sets it beside its end. */
       inside: upTo - from >= 0.55,
       prefix: p.open ? lead : '',
       amount: p.open ? rest.join(' ') : p.price,
-      flag: p.high ? `${fmt(p.low)} to ${fmt(p.high)} €` : `${fmt(p.low)} €`,
+      flag: `${p.high ? `${fmt(p.low)} to ${fmt(p.high)}` : fmt(p.low)} €${repeats ? ` per ${p.per}` : ''}`,
     };
   });
+
+const groups = priceUnits.map((per) => ({ per, rows: rows.filter((r) => r.per === per) })).filter((g) => g.rows.length);
+const repeating = groups.filter((g) => g.per !== 'project').map((g) => `per ${g.per}`);
+const list = (items: string[]) =>
+  items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0];
 ---
 
 <figure class="fig pchart" id={id} data-figure data-chart>
@@ -57,95 +67,128 @@ const rows = priced
     <div class="pchart__plotarea">
       <div class="pchart__grid" aria-hidden="true" style={`--steps:${ticks.length - 1}`} data-plot></div>
 
-      <ol role="list" class="pchart__rows">
+      <div class="pchart__groups">
         {
-          rows.map((p, i) => (
-            <li class="prow" data-series={p.series} id={`${id}-${p.id}`}>
-              <a
-                class="prow__link"
-                href={to(`/start/?need=${p.id}`)}
-                data-mark
-                data-at={p.upTo}
-                data-flag={p.flag}
-              >
-                <span class="prow__label">
-                  <span class="prow__name">{p.name}</span>
-                  <span class="prow__for">{p.forWhom}</span>
-                </span>
-                <span class:list={['prow__plot', { 'is-inside': p.inside }]} style={`--from:${p.from}; --to:${p.upTo}; --i:${i}`}>
-                  {p.high && <span class="prow__stem" data-draw="mark" aria-hidden="true" />}
-                  <span class="prow__bar" data-draw="mark" data-mark-fill>
-                    {p.inside && (
-                      <span class="prow__value" data-draw="label">
-                        {p.prefix && <span class="unit prow__prefix">{p.prefix}</span>}
-                        <span class="num">{p.amount}</span>
+          groups.map((g) => (
+            <div class:list={['pgroup', { 'pgroup--repeats': g.per !== 'project' }]} role="group" aria-labelledby={`${id}-per-${g.per}`}>
+              <p class="pgroup__unit unit" id={`${id}-per-${g.per}`}>
+                <span class="pgroup__mark" aria-hidden="true" />
+                Euros per {g.per}
+              </p>
+              <ol role="list" class="pchart__rows">
+                {g.rows.map((p) => (
+                  <li class:list={['prow', { 'prow--repeats': p.repeats }]} data-series={p.series} id={`${id}-${p.id}`}>
+                    <a
+                      class="prow__link"
+                      href={to(`/start/?need=${p.id}`)}
+                      data-mark
+                      data-at={p.upTo}
+                      data-flag={p.flag}
+                    >
+                      <span class="prow__label">
+                        <span class="prow__name">{p.name}</span>
+                        <span class="prow__for">{p.forWhom}</span>
                       </span>
-                    )}
-                  </span>
-                  <span class="prow__after" data-draw="label">
-                    {p.open && (
-                      <svg class="prow__up" viewBox="0 0 30 16" aria-hidden="true" focusable="false">
-                        <path d="M1 8h26M21 2l6 6-6 6" />
-                      </svg>
-                    )}
-                    {!p.inside && (
-                      <span class="prow__value">
-                        {p.prefix && <span class="unit prow__prefix">{p.prefix}</span>}
-                        <span class="num">{p.amount}</span>
+                      <span class:list={['prow__plot', { 'is-inside': p.inside }]} style={`--from:${p.from}; --to:${p.upTo}; --i:${p.i}`}>
+                        {p.high && <span class="prow__stem" data-draw="mark" aria-hidden="true" />}
+                        <span class="prow__bar" data-draw="mark" data-mark-fill>
+                          {p.inside && (
+                            <span class="prow__value" data-draw="label">
+                              {p.prefix && <span class="unit prow__prefix">{p.prefix}</span>}
+                              <span class="num">{p.amount}</span>
+                            </span>
+                          )}
+                        </span>
+                        <span class="prow__after" data-draw="label">
+                          {p.open && (
+                            <svg class="prow__up" viewBox="0 0 30 16" aria-hidden="true" focusable="false">
+                              <path d="M1 8h26M21 2l6 6-6 6" />
+                            </svg>
+                          )}
+                          {!p.inside && (
+                            <span class="prow__value">
+                              {p.prefix && <span class="unit prow__prefix">{p.prefix}</span>}
+                              <span class="num">{p.amount}</span>
+                              {p.repeats && <span class="unit prow__per">per {p.per}</span>}
+                            </span>
+                          )}
+                          {p.inside && p.repeats && <span class="unit prow__per">per {p.per}</span>}
+                        </span>
+                        {p.plus && (
+                          <span class="prow__plus" data-draw="label">
+                            {p.plus}
+                          </span>
+                        )}
                       </span>
-                    )}
-                    {p.unit && <span class="prow__unit">{p.unit}</span>}
-                  </span>
-                </span>
-                <span class="prow__inc">
-                  <span class="visually-hidden">Includes: </span>
-                  {p.includes}
-                </span>
-                <span class="prow__go">
-                  Start a brief<span class="visually-hidden"> for this</span>
-                  <Arrow />
-                </span>
-              </a>
-            </li>
+                      <span class="prow__inc">
+                        <span class="visually-hidden">Includes: </span>
+                        {p.includes}
+                      </span>
+                      <span class="prow__go">
+                        Start a brief<span class="visually-hidden"> for this</span>
+                        <Arrow />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
           ))
         }
         {
           onRequest && (
-            <li class="prow prow--open" data-series="brand">
-              <a class="prow__link" href={to('/work/#brand')}>
-                <span class="prow__label">
-                  <span class="prow__name">Brand and campaign work</span>
-                  <span class="prow__for">Brand and corporate teams</span>
-                </span>
-                <span class="prow__plot">
-                  <span class="prow__after prow__after--zero" data-draw="label">
-                    <span class="sw" aria-hidden="true" />
-                    <span class="prow__value">
-                      <span class="num">On request</span>
+            <div class="pgroup" role="group" aria-labelledby={`${id}-per-none`}>
+              <p class="pgroup__unit unit" id={`${id}-per-none`}>
+                No published price
+              </p>
+              <ol role="list" class="pchart__rows">
+                <li class="prow prow--open" data-series="brand">
+                  <a class="prow__link" href={to('/work/#brand')}>
+                    <span class="prow__label">
+                      <span class="prow__name">Brand and campaign work</span>
+                      <span class="prow__for">Brand and corporate teams</span>
                     </span>
-                    <span class="prow__unit">no published price</span>
-                  </span>
-                </span>
-                <span class="prow__inc">
-                  Art direction, training and launch material, as we make for Carolina Herrera at Puig.
-                </span>
-                <span class="prow__go">
-                  See the brand work
-                  <Arrow />
-                </span>
-              </a>
-            </li>
+                    <span class="prow__plot">
+                      <span class="prow__after prow__after--zero" data-draw="label">
+                        <span class="sw" aria-hidden="true" />
+                        <span class="prow__value">
+                          <span class="num">On request</span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="prow__inc">
+                      Art direction, training and launch material, as we make for Carolina Herrera at Puig.
+                    </span>
+                    <span class="prow__go">
+                      See the brand work
+                      <Arrow />
+                    </span>
+                  </a>
+                </li>
+              </ol>
+            </div>
           )
         }
-      </ol>
+      </div>
     </div>
   </div>
 
   <figcaption class="cap">
     <b>Figure {n}.</b>{' '}
-    {caption ?? 'What each package costs, in euros, on one axis.'}{' '}
-    A bar ends at the published price. The arrow means “from”: the proposal sets the exact figure. A bar
-    with two ends is a range. Each row starts a brief for that package.
+    {caption ?? 'What each package costs, in euros.'}{' '}
+    {
+      repeating.length > 0 ? (
+        <>
+          The bars are grouped by what one price buys. A solid bar is the price of a whole project. A hatched
+          bar is a price that repeats, {list(repeating)}: read it against the axis, not against the projects
+          above it.
+        </>
+      ) : (
+        <>Every bar here is the price of a whole project.</>
+      )
+    }{' '}
+    A bar ends at the published price. The arrow means “from”: the proposal sets the exact figure. A bar with
+    two ends is a range. Each row starts a brief for that package.
     <span class="src">Source: the price list of Think Things, the same on every page of this site.</span>
   </figcaption>
 </figure>
@@ -210,9 +253,43 @@ const rows = priced
     pointer-events: none;
   }
 
+  .pchart__groups {
+    position: relative;
+  }
+
   .pchart__rows {
     position: relative;
     margin: 0;
+  }
+
+  /* A group opens with the unit its bars are in, set where an axis would carry it. */
+  .pgroup + .pgroup {
+    border-top: var(--line) solid var(--ink);
+  }
+
+  .pgroup__unit {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-left: calc(var(--label-w) + var(--gap));
+    padding: 0.7rem 0.6rem 0 0.5rem;
+    width: fit-content;
+    background: var(--paper);
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+
+  /* The mark of the group, as in a legend: solid for a project, hatched for a price that repeats. */
+  .pgroup__mark {
+    flex: none;
+    width: 1.5rem;
+    height: 0.8rem;
+    border: var(--line) solid var(--ink);
+    background: var(--ink);
+  }
+
+  .pgroup--repeats .pgroup__mark {
+    background: repeating-linear-gradient(-45deg, var(--ink) 0 2px, var(--paper) 2px 5px);
   }
 
   .prow__link {
@@ -288,6 +365,11 @@ const rows = priced
     transition: background-color 0.15s linear;
   }
 
+  /* Per document, per month: the same colour, hatched. */
+  .prow--repeats .prow__bar {
+    background: repeating-linear-gradient(-45deg, var(--c) 0 5px, var(--paper) 5px 8px);
+  }
+
   .prow__after {
     display: flex;
     align-items: center;
@@ -327,9 +409,15 @@ const rows = priced
     line-height: 1;
   }
 
-  .prow__prefix {
+  .prow__prefix,
+  .prow__per {
     font-size: 0.95rem;
     line-height: 1;
+  }
+
+  .prow__per {
+    white-space: nowrap;
+    color: var(--label, var(--ink));
   }
 
   .prow__bar .prow__value {
@@ -337,10 +425,20 @@ const rows = priced
     color: var(--on-c);
   }
 
-  .prow__unit {
-    color: var(--label, var(--ink-2));
-    font-size: 0.85rem;
+  /* Words set on a filled bar are never small: white on the teal holds only at display size. */
+  .prow__bar .prow__prefix {
+    font-size: 1.5rem;
+  }
+
+  /* What the price list adds to a price, such as an annual fee: always printed with it. */
+  .prow__plus {
+    flex: none;
+    margin-left: 0.6rem;
+    color: var(--label, var(--ink));
+    font-size: 0.9rem;
+    font-weight: 650;
     line-height: 1.2;
+    white-space: nowrap;
   }
 
   .prow__inc {
@@ -414,6 +512,48 @@ const rows = priced
       left: 0;
     }
 
+    .pgroup__unit {
+      margin-left: 0;
+      padding-left: 0;
+    }
+
+    /* A bar keeps its height; what does not fit beside it goes under it. */
+    .prow__plot {
+      flex-wrap: wrap;
+      height: auto;
+      row-gap: 0.3rem;
+    }
+
+    .prow__bar {
+      height: var(--bar-h);
+    }
+
+    .prow__after {
+      min-height: var(--bar-h);
+    }
+
+    .prow__stem {
+      top: calc(var(--bar-h) / 2);
+    }
+
+    .prow__value {
+      flex-wrap: wrap;
+      row-gap: 0.15rem;
+      white-space: normal;
+    }
+
+    .prow__value .num {
+      white-space: nowrap;
+    }
+
+    .prow__plus {
+      flex-basis: 100%;
+      margin-left: 0;
+      padding-block: 0.1rem;
+      background: var(--paper);
+      font-size: 0.85rem;
+    }
+
     .prow__link {
       grid-template-columns: minmax(0, 1fr);
       padding-block: 1.1rem 1rem;
@@ -464,10 +604,6 @@ const rows = priced
       flex-wrap: wrap;
       gap: 0.1rem 0.45rem;
       padding-left: 0.4rem;
-    }
-
-    .prow__unit {
-      font-size: 0.78rem;
     }
 
     .pchart__ticks .is-odd {

@@ -13,7 +13,7 @@ import Exhibit from '../components/Exhibit.astro';
 import StartStrip from '../components/StartStrip.astro';
 import { img } from '@shared/data/images';
 import { site } from '@shared/data/site';
-import { counts, pricedById } from '../data/figures';
+import { counts, fullPrice, pricedById, Word } from '../data/figures';
 
 const flagship = pricedById('flagship');
 const kit = pricedById('eu-kit');
@@ -24,7 +24,7 @@ const routes = [
     series: 'policy',
     who: 'You publish reports',
     what: 'Annual reports, position papers, magazines and books. One flagship a year, or everything you publish.',
-    price: flagship.price,
+    price: fullPrice(flagship),
     href: to('/report-design/'),
     go: 'Report design',
   },
@@ -32,7 +32,7 @@ const routes = [
     series: 'eu',
     who: 'You coordinate an EU project',
     what: 'Identity, deliverable templates, poster, roll-up, brochure and a basic website, from one studio.',
-    price: kit.price,
+    price: fullPrice(kit),
     href: to('/eu-project-kit/'),
     go: 'EU project kit',
   },
@@ -141,7 +141,7 @@ const checks = [
   <section class="section told" aria-labelledby="h-told">
     <div class="wrap">
       <div class="grid head">
-        <h2 id="h-told">Five clients, told in full</h2>
+        <h2 id="h-told">{Word(told.length)} cases, told in full</h2>
         <p class="lead">
           Reports like yours, for organisations you know. Each one opens on its own fact sheet.
         </p>

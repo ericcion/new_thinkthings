@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Questionnaire from '../components/Questionnaire.astro';
 import Flow from '../components/Flow.astro';
 import { site } from '@shared/data/site';
+import { word } from '../data/figures';
+import { questions, required } from '../data/brief';
 
 const next = [
   { picto: 'mail', text: 'Eric or Noelia reads your brief and answers you in person, by email.' },
@@ -14,6 +16,7 @@ const next = [
 <Base
   title="Start a brief"
   description="Tell Think Things what you are publishing and when. Flagship reports, template systems, EU project kits, accessible PDFs and annual retainers."
+  key={false}
 >
   <section class="start">
     <div class="wrap grid start__grid">
@@ -23,8 +26,8 @@ const next = [
           Tell us what you are publishing and when. One of us two, Eric or Noelia, answers you in person.
         </p>
         <p class="start__count">
-          <span class="num">7</span>
-          <span>questions, three of them optional</span>
+          <span class="num">{questions.length}</span>
+          <span>questions, {word(required)} of them required</span>
         </p>
         <p class="small start__direct">
           Or skip the questions: <a href={`mailto:${site.email}`}>{site.email}</a>

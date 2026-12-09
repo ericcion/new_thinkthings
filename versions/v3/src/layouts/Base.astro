@@ -32,7 +32,7 @@ const preview = Astro.site?.hostname !== new URL(site.url).hostname;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-no-key={key ? undefined : ''}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,16 +52,19 @@ const preview = Astro.site?.hostname !== new URL(site.url).hostname;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href={to('/sitemap-index.xml')} />
     <script is:inline>
-      /* Before the first paint: note that scripts run, restore the key the visitor pressed on another page,
-         and let figures draw themselves only where motion is welcome. If the page's script never arrives,
+      /* Before the first paint: note that scripts run, restore the key the visitor pressed on another page
+         (never on a page that has no key to release it with), and let figures draw themselves only where
+         motion is welcome. If the page's script never arrives,
          the figures stop waiting for it. */
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
-        try {
-          var k = sessionStorage.getItem('tt-key');
-          if (k === 'policy' || k === 'eu' || k === 'brand' || k === 'local') d.dataset.key = k;
-        } catch (e) {}
+        if (!d.hasAttribute('data-no-key')) {
+          try {
+            var k = sessionStorage.getItem('tt-key');
+            if (k === 'policy' || k === 'eu' || k === 'brand' || k === 'local') d.dataset.key = k;
+          } catch (e) {}
+        }
         if (window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
           d.classList.add('plot');
           setTimeout(function () {

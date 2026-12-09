@@ -34,8 +34,7 @@ const answers = need ? [...priced.filter((p) => p.id === need), ...priced.filter
 
     <div class="startstrip__q">
       <p class="startstrip__ask" id="startstrip-ask">
-        <span class="num">1</span>
-        <span>What do you need?</span>
+        What do you need?
       </p>
       <ul role="list" class="startstrip__answers" aria-labelledby="startstrip-ask">
         {
@@ -103,19 +102,11 @@ const answers = need ? [...priced.filter((p) => p.id === need), ...priced.filter
   }
 
   .startstrip__ask {
-    display: flex;
-    align-items: baseline;
-    gap: 0.9rem;
     padding-bottom: 0.9rem;
     font-size: var(--h3);
     font-weight: 780;
     letter-spacing: -0.018em;
     line-height: 1.15;
-  }
-
-  .startstrip__ask .num {
-    font-size: var(--num-l);
-    line-height: 0.8;
   }
 
   .startstrip__answers {

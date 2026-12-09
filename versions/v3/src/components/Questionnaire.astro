@@ -1,30 +1,37 @@
 ---
-/* The brief as a questionnaire: seven numbered questions, the first answered with the colours of the key.
+/* The brief as a questionnaire: numbered questions, the first answered with the colours of the key.
+   Nothing is answered for the visitor: a question left open stays out of the email, or reads "Not sure yet".
    Its behaviour is the shared brief script; this file only draws it. */
 import Arrow from './Arrow.astro';
 import { site, timings } from '@shared/data/site';
-import { priced } from '../data/figures';
+import { fullPrice, priced } from '../data/figures';
+import { question } from '../data/brief';
+
+const need = question('need');
+const organisation = question('organisation');
+const doc = question('document');
+const pages = question('pages');
+const when = question('when');
+const notes = question('notes');
+const name = question('name');
 ---
 
 <form class="q" data-slip action={`mailto:${site.email}`} method="post" enctype="text/plain" novalidate>
   <ol role="list" class="q__list">
     <li class="q__item">
-      <span class="q__n num" aria-hidden="true">1</span>
+      <span class="q__n num" aria-hidden="true">{need.n}</span>
       <fieldset class="q__body">
-        <legend class="q__ask">What do you need?</legend>
+        <legend class="q__ask">{need.ask} {!need.required && <span class="q__opt">optional</span>}</legend>
         <ul role="list" class="choices">
           {
-            priced.map((p, i) => (
+            priced.map((p) => (
               <li data-series={p.series}>
                 <label class="choice">
-                  <input type="radio" name="need" value={p.id} data-label={p.name} checked={i === 0} />
+                  <input type="radio" name="need" value={p.id} data-label={p.name} />
                   <span class="choice__mark" aria-hidden="true" />
                   <span class="sw" aria-hidden="true" />
                   <span class="choice__name">{p.name}</span>
-                  <span class="choice__price tnum">
-                    {p.price}
-                    {p.unit ? ` ${p.unit}` : ''}
-                  </span>
+                  <span class="choice__price tnum">{fullPrice(p)}</span>
                 </label>
               </li>
             ))
@@ -43,37 +50,38 @@ import { priced } from '../data/figures';
     </li>
 
     <li class="q__item">
-      <span class="q__n num" aria-hidden="true">2</span>
+      <span class="q__n num" aria-hidden="true">{organisation.n}</span>
       <div class="q__body">
-        <label class="q__ask" for="q-organisation">Which organisation is it for?</label>
+        <label class="q__ask" for="q-organisation">{organisation.ask}</label>
         <input id="q-organisation" name="organisation" type="text" autocomplete="organization" required aria-describedby="err-organisation" />
         <p class="q__error" id="err-organisation" data-error-for="organisation" aria-live="polite"></p>
       </div>
     </li>
 
     <li class="q__item">
-      <span class="q__n num" aria-hidden="true">3</span>
+      <span class="q__n num" aria-hidden="true">{doc.n}</span>
       <div class="q__body">
-        <label class="q__ask" for="q-document">Which document or project? <span class="q__opt">optional</span></label>
+        <label class="q__ask" for="q-document">{doc.ask} {!doc.required && <span class="q__opt">optional</span>}</label>
         <input id="q-document" name="document" type="text" />
       </div>
     </li>
 
     <li class="q__item q__item--half">
-      <span class="q__n num" aria-hidden="true">4</span>
+      <span class="q__n num" aria-hidden="true">{pages.n}</span>
       <div class="q__body">
-        <label class="q__ask" for="q-pages">How many pages, roughly? <span class="q__opt">optional</span></label>
+        <label class="q__ask" for="q-pages">{pages.ask} {!pages.required && <span class="q__opt">optional</span>}</label>
         <input id="q-pages" name="pages" type="text" inputmode="numeric" />
       </div>
     </li>
 
     <li class="q__item q__item--half">
-      <span class="q__n num" aria-hidden="true">5</span>
+      <span class="q__n num" aria-hidden="true">{when.n}</span>
       <div class="q__body">
-        <label class="q__ask" for="q-when">When should it be published?</label>
+        <label class="q__ask" for="q-when">{when.ask} {!when.required && <span class="q__opt">optional</span>}</label>
         <span class="q__select">
           <select id="q-when" name="when">
-            {timings.map((t) => <option value={t.id} selected={t.id === '3-6'}>{t.label}</option>)}
+            <option value="" selected></option>
+            {timings.map((t) => <option value={t.id}>{t.label}</option>)}
           </select>
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" /></svg>
         </span>
@@ -81,17 +89,17 @@ import { priced } from '../data/figures';
     </li>
 
     <li class="q__item">
-      <span class="q__n num" aria-hidden="true">6</span>
+      <span class="q__n num" aria-hidden="true">{notes.n}</span>
       <div class="q__body">
-        <label class="q__ask" for="q-notes">Anything we should know? <span class="q__opt">optional</span></label>
+        <label class="q__ask" for="q-notes">{notes.ask} {!notes.required && <span class="q__opt">optional</span>}</label>
         <textarea id="q-notes" name="notes" rows="3"></textarea>
       </div>
     </li>
 
     <li class="q__item">
-      <span class="q__n num" aria-hidden="true">7</span>
+      <span class="q__n num" aria-hidden="true">{name.n}</span>
       <div class="q__body">
-        <label class="q__ask" for="q-name">What is your name?</label>
+        <label class="q__ask" for="q-name">{name.ask}</label>
         <input id="q-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name" />
         <p class="q__error" id="err-name" data-error-for="name" aria-live="polite"></p>
       </div>
