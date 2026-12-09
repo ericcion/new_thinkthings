@@ -40,7 +40,7 @@ const year = new Date().getFullYear();
 
 <style>
   .imprint {
-    --avail: calc(100svh - var(--edge) * 2 - 14.5rem);
+    --avail: calc(var(--sheet) - var(--edge) * 2 - 14.5rem);
     grid-template-rows: 1fr auto auto;
     align-content: stretch;
     row-gap: clamp(1.5rem, 4vh, 3rem);

@@ -38,7 +38,7 @@ const after: Ink = item.group === 'eu' ? 'teal' : 'aqua';
 ---
 
 <Base title={`${item.client}: ${item.kind}`} description={item.lead} image={img(item.images[0].file)}>
-    <Front ink={first} text={item.title} shape={0.6} foot="8.5rem">
+    <Front ink={first} text={item.title} shape={0.6}>
       <p class="lead">{item.lead}</p>
       <dl slot="foot" class="facts">
         {
@@ -80,7 +80,7 @@ const after: Ink = item.group === 'eu' ? 'teal' : 'aqua';
         <FitStack as="h2" id="more-h" lines={['More', 'work']} />
         <a class="go" href={to('/work/')}>The whole portfolio <Go /></a>
       </div>
-      <Poster item={next} ink={after === 'aqua' ? 'teal' : 'aqua'} class="more__poster" sizes="(min-width: 900px) 45vw, 100vw" />
+      <Poster item={next} ink={after === 'aqua' ? 'teal' : 'aqua'} class="more__poster notch" sizes="(min-width: 900px) 45vw, 100vw" />
     </section>
   <Closing />
 </Base>
@@ -127,8 +127,8 @@ const after: Ink = item.group === 'eu' ? 'teal' : 'aqua';
   .more :global(.more__poster) {
     grid-column: 7 / -1;
     justify-self: end;
-    height: 100svh;
-    margin: calc(var(--edge) * -1) calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
+    height: var(--sheet);
+    margin: calc(var(--top) * -1) calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
   }
 
   @media (max-width: 899px) {

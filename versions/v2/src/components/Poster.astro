@@ -44,8 +44,10 @@ const widths = [320, 480, 720, 1000].filter((w) => w <= meta.width);
     background: var(--ground);
   }
 
+  /* On teal the small print is pure black, as on a teal sheet. */
   .poster--teal {
     --ground: var(--teal);
+    --ink: #000;
     --loud: var(--white);
   }
 

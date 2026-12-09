@@ -102,43 +102,49 @@ function initPaste() {
   if (window.location.hash) requestAnimationFrame(() => requestAnimationFrame(() => jump(window.location.hash, false)));
 }
 
-/* --- The index ------------------------------------------------------------ */
+/* --- The index ------------------------------------------------------------
+   Every sheet carries a label in its top right corner that drops the index over the page. The label of the
+   first sheet is the one in the tab order; the others are there for a hand or a pointer, wherever it is. */
 function initIndex() {
-  const toggle = document.querySelector<HTMLButtonElement>('[data-index-toggle]');
   const panel = document.querySelector<HTMLElement>('[data-index]');
-  const label = document.querySelector<HTMLElement>('[data-index-label]');
-  if (!toggle || !panel || !label) return;
+  const shut = panel?.querySelector<HTMLButtonElement>('[data-index-close]');
+  if (!panel || !shut) return;
 
-  /* On a wide sheet the label is only due once the top line is covered or gone. */
-  const top = document.querySelector<HTMLElement>('[data-top]');
-  const first = top?.closest<HTMLElement>('[data-sheet]');
-  /* The sheet after the first may be the imprint, which stands outside the main element. */
-  const all = Array.from(document.querySelectorAll<HTMLElement>('[data-wall] [data-sheet]'));
-  const second = first ? all[all.indexOf(first) + 1] : null;
-  const due = () => {
-    if (!top || !second) return root.toggleAttribute('data-index-due', true);
-    const line = top.getBoundingClientRect();
-    const covered = second.getBoundingClientRect().top < line.bottom;
-    root.toggleAttribute('data-index-due', covered || line.bottom < 0);
-  };
-  due();
-  window.addEventListener('scroll', due, { passive: true });
-  window.addEventListener('resize', due);
+  const sheets = Array.from(document.querySelectorAll<HTMLElement>('[data-wall] [data-sheet]'));
+  const labels = sheets.map((sheet, i) => {
+    const label = document.createElement('button');
+    label.type = 'button';
+    label.className = 'index-btn';
+    label.textContent = 'Index';
+    label.setAttribute('aria-haspopup', 'dialog');
+    label.setAttribute('aria-expanded', 'false');
+    label.setAttribute('aria-controls', 'index');
+    label.setAttribute('data-index-toggle', '');
+    /* One label is enough for a keyboard or a screen reader: the first. The rest are the same control
+       repeated for the eye and the hand, sheet after sheet. */
+    if (i > 0) {
+      label.tabIndex = -1;
+      label.setAttribute('aria-hidden', 'true');
+    }
+    sheet.append(label);
+    return label;
+  });
 
   const focusable = () =>
-    [toggle, ...Array.from(panel.querySelectorAll<HTMLElement>('a[href], button'))].filter((el) => el.getClientRects().length > 0);
+    Array.from(panel.querySelectorAll<HTMLElement>('a[href], button')).filter((el) => el.getClientRects().length > 0);
 
   let closing = 0;
-  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  let opener: HTMLElement | null = null;
+  const isOpen = () => panel.hasAttribute('data-open');
 
-  const open = () => {
+  const open = (from: HTMLElement) => {
     window.clearTimeout(closing);
+    opener = from;
     panel.hidden = false;
     /* The sheet starts above the window; the next frame lets it drop. */
     void panel.offsetHeight;
     panel.toggleAttribute('data-open', true);
-    toggle.setAttribute('aria-expanded', 'true');
-    label.textContent = 'Close';
+    labels.forEach((label) => label.setAttribute('aria-expanded', 'true'));
     root.toggleAttribute('data-index-open', true);
     const current = panel.querySelector<HTMLElement>('nav a[aria-current="page"]') ?? panel.querySelector<HTMLElement>('nav a');
     current?.focus({ preventScroll: true });
@@ -147,18 +153,17 @@ function initIndex() {
   const close = (returnFocus = true) => {
     if (!isOpen()) return;
     panel.removeAttribute('data-open');
-    toggle.setAttribute('aria-expanded', 'false');
-    label.textContent = 'Index';
+    labels.forEach((label) => label.setAttribute('aria-expanded', 'false'));
     root.removeAttribute('data-index-open');
     const wait = reduce.matches ? 0 : 380;
     closing = window.setTimeout(() => {
       panel.hidden = true;
     }, wait);
-    if (returnFocus) toggle.focus({ preventScroll: true });
-    due();
+    if (returnFocus) opener?.focus({ preventScroll: true });
   };
 
-  toggle.addEventListener('click', () => (isOpen() ? close() : open()));
+  labels.forEach((label) => label.addEventListener('click', () => open(label)));
+  shut.addEventListener('click', () => close());
 
   document.addEventListener('keydown', (event) => {
     if (!isOpen()) return;
@@ -182,6 +187,19 @@ function initIndex() {
   });
 }
 
+/* --- Colour without a pointer ---------------------------------------------
+   Where there is no hover, a printed photograph comes back in full colour while it stands in the middle of
+   the window, and goes back to its ink when it leaves. Ink changes at once, so there is nothing to reduce. */
+function initLit() {
+  if (!window.matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) return;
+  const reading = new IntersectionObserver(
+    (entries) => entries.forEach((entry) => entry.target.toggleAttribute('data-lit', entry.isIntersecting)),
+    { rootMargin: '-38% 0px -38% 0px' },
+  );
+  document.querySelectorAll('[data-wall] .print').forEach((print) => reading.observe(print));
+}
+
 initPaste();
 initIndex();
+initLit();
 initBrief();

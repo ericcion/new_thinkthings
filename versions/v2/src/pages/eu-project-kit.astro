@@ -43,8 +43,8 @@ const subject = encodeURIComponent('Design subcontractor for an EU proposal');
     </div>
   </Front>
 
-  <section class="sheet sheet--white split" data-sheet aria-labelledby="kit-h">
-    <FitStack as="h2" id="kit-h" class="split__h" lines={['What is in the kit']} />
+  <section class="sheet sheet--white split split--list" data-sheet aria-labelledby="kit-h">
+    <FitStack as="h2" id="kit-h" class="split__h" lines={['What is in the kit']} narrow={['What is', 'in the kit']} />
     <p class="lead split__lead">
       The communication work package asks for the same things in almost every project. We make them as one system, so the
       poster, the deliverable and the website belong together.
@@ -84,7 +84,7 @@ const subject = encodeURIComponent('Design subcontractor for an EU proposal');
 
 <style>
   .proposal {
-    --avail: calc(100svh - var(--edge) * 2 - 15rem);
+    --avail: calc(var(--sheet) - var(--edge) * 2 - 15rem);
     grid-template-rows: 1fr auto;
     align-content: stretch;
     row-gap: var(--edge);
@@ -99,6 +99,13 @@ const subject = encodeURIComponent('Design subcontractor for an EU proposal');
     display: grid;
     gap: 1.1rem;
     justify-items: start;
+  }
+
+  /* The offer grows with the sheet, so a large window does not leave it small under the headline. */
+  @media (min-width: 900px) {
+    .proposal__text :global(.lead) {
+      font-size: clamp(1.6rem, 2vw, 2.4rem);
+    }
   }
 
   @media (max-width: 899px) {

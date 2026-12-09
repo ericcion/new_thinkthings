@@ -25,7 +25,7 @@ const { ink = 'orange', need } = Astro.props;
 
 <style>
   .closing {
-    --avail: calc(100svh - var(--edge) * 2 - 12.5rem);
+    --avail: calc(var(--sheet) - var(--edge) * 2 - 12.5rem);
     grid-template-rows: 1fr auto;
     align-content: stretch;
     row-gap: var(--edge);

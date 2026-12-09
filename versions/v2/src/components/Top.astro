@@ -98,10 +98,11 @@ const isCurrent = (href: string) => path === href || (href !== to('/') && path.s
     outline: none;
   }
 
-  /* Narrow sheets keep the logo and the way into a brief; the rest is behind the index. */
+  /* Narrow sheets keep the logo and the way into a brief; the rest is behind the index, whose label stands
+     in the corner of the sheet: the line stops short of it. */
   @media (max-width: 859px) {
-    .top {
-      padding-right: 5.25rem;
+    :global(.js) .top {
+      padding-right: calc(var(--corner-w) - var(--edge) + 0.75rem);
     }
 
     :global(.js) .top__nav {

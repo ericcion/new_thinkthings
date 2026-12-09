@@ -98,7 +98,7 @@ const people: {
   }
 
   <section class="sheet sheet--black split" data-sheet aria-labelledby="how-h">
-    <FitStack as="h2" id="how-h" class="split__h" lines={['One point of contact,', 'more hands when', 'you need them']} cap />
+    <FitStack as="h2" id="how-h" class="split__h" lines={['One point of contact,', 'more hands when', 'you need them']} fill />
     <p class="lead split__lead">
       We have a network of trusted collaborators, experts in different disciplines, who join in when a project requires
       it.
@@ -116,16 +116,16 @@ const people: {
   </section>
 
   <section class="sheet sheet--white where" data-sheet aria-labelledby="where-h">
-    <FitStack as="h2" id="where-h" class="where__h" lines={['Barcelona, Zaragoza,', 'and wherever you publish']} />
+    <FitStack as="h2" id="where-h" class="where__h" lines={['Barcelona, Zaragoza,', 'and wherever', 'you publish']} fill />
     <div class="where__list">
       <h3 class="credit">Associations and institutes</h3>
-      <ul role="list" class="anton where__names">
+      <ul role="list" class="anton where__names" style={`--rows:${Math.ceil(clients.policy.length / 2)}`}>
         {clients.policy.map((c) => <li>{c}</li>)}
       </ul>
     </div>
     <div class="where__list">
       <h3 class="credit">Brands</h3>
-      <ul role="list" class="anton where__names">
+      <ul role="list" class="anton where__names" style={`--rows:${Math.ceil(clients.brands.length / 2)}`}>
         {clients.brands.map((c) => <li>{c}</li>)}
       </ul>
     </div>
@@ -140,7 +140,7 @@ const people: {
 
 <style>
   .person {
-    --avail: calc(100svh - var(--edge) * 2 - 24rem);
+    --avail: calc(var(--sheet) - var(--edge) * 2 - 24rem);
     grid-template-rows: 1fr;
     align-content: stretch;
   }
@@ -148,8 +148,8 @@ const people: {
   .person__photo {
     grid-column: 1 / span 5;
     grid-row: 1;
-    min-height: 100svh;
-    margin: calc(var(--edge) * -1) 0 calc(var(--edge) * -1) calc(var(--edge) * -1);
+    min-height: var(--sheet);
+    margin: calc(var(--top) * -1) 0 calc(var(--edge) * -1) calc(var(--edge) * -1);
   }
 
   .person__photo :global(img) {
@@ -177,42 +177,54 @@ const people: {
 
   .person--flip .person__photo {
     grid-column: 8 / -1;
-    margin: calc(var(--edge) * -1) calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
+    margin: calc(var(--top) * -1) calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
   }
 
   .person--flip .person__text {
     grid-column: 1 / span 6;
   }
 
+  /* The headline takes the height; the foot is kept low so the headline can run across the sheet: the names
+     in two columns a group, the note beside them. */
   .where {
     grid-template-rows: 1fr auto;
     align-content: stretch;
-    row-gap: calc(var(--edge) * 1.5);
-  }
-
-  .where :global(.where__h) {
-    align-self: start;
+    row-gap: var(--edge);
   }
 
   .where__list {
-    grid-column: span 3;
+    grid-column: 1 / span 5;
     display: grid;
-    gap: 0.75rem;
+    gap: 0.7rem;
     align-content: start;
+  }
+
+  .where__list + .where__list {
+    grid-column: 6 / span 4;
   }
 
   .where__names {
     display: grid;
-    gap: 0.3rem;
-    font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.75rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows), auto);
+    grid-auto-flow: column;
+    gap: 0.2rem var(--gut);
+    font-size: clamp(1.15rem, 0.7rem + 0.8vw, 1.5rem);
+    line-height: 1.1;
   }
 
   .where__go {
-    grid-column: 8 / -1;
+    grid-column: 10 / -1;
     display: grid;
-    gap: 1.25rem;
+    gap: 1rem;
     justify-items: start;
     align-content: start;
+  }
+
+  .where__go p {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   @media (max-width: 899px) {
@@ -232,7 +244,7 @@ const people: {
       grid-row: 1;
       min-height: 0;
       aspect-ratio: 1 / 1;
-      margin: calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
+      margin: calc(var(--top) * -1) calc(var(--edge) * -1) 0;
     }
 
     .person__text,
@@ -247,8 +259,16 @@ const people: {
       row-gap: 1.75rem;
     }
 
-    .where__list {
+    .where__list,
+    .where__list + .where__list {
       grid-column: span 6;
+    }
+
+    .where__names {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-auto-flow: row;
+      font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.75rem);
     }
 
     .where__go {
@@ -257,7 +277,8 @@ const people: {
   }
 
   @media (max-width: 479px) {
-    .where__list {
+    .where__list,
+    .where__list + .where__list {
       grid-column: 1 / -1;
     }
   }

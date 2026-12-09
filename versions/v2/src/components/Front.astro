@@ -25,14 +25,24 @@ const hasFoot = Astro.slots.has('foot');
 ---
 
 <header
-  class:list={['sheet', `sheet--${ink}`, 'front', { 'front--photo': image }, className]}
+  class:list={['sheet', `sheet--${ink}`, 'front', { 'front--photo': image, 'front--foot': hasFoot, 'front--bare': !image && !hasFoot }, className]}
   data-sheet
   aria-labelledby="page-h"
   style={`--foot:${foot}`}
   {...rest}
 >
   <Top />
-  <FitStack as="h1" id="page-h" cap class="front__h" lines={lines} text={text} shape={lines ? undefined : shape} />
+  <FitStack
+    as="h1"
+    id="page-h"
+    cap={Boolean(image)}
+    fill={!image}
+    least={0.4}
+    class="front__h"
+    lines={lines}
+    text={text}
+    shape={lines ? undefined : shape}
+  />
   <div class="front__side">
     <slot />
   </div>
@@ -53,7 +63,7 @@ const hasFoot = Astro.slots.has('foot');
 <style>
   .front {
     --gap: clamp(1.5rem, 3vw, 2.75rem);
-    --avail: calc(100svh - var(--edge) * 2 - 3.75rem - var(--gap) * 2 - var(--foot));
+    --avail: calc(var(--sheet) - var(--edge) * 2 - 3.75rem - var(--gap) * 2 - var(--foot));
     grid-template-rows: auto 1fr auto;
     align-content: stretch;
     row-gap: var(--gap);
@@ -63,6 +73,16 @@ const hasFoot = Astro.slots.has('foot');
     grid-column: 1 / span 8;
     grid-row: 2;
     align-self: start;
+  }
+
+  /* Without a photograph the headline's box is measured: it takes exactly the height the sheet has left. */
+  .front--foot :global(.front__h),
+  .front--bare :global(.front__h) {
+    align-self: stretch;
+  }
+
+  .front--bare {
+    grid-template-rows: auto 1fr;
   }
 
   .front__side {
@@ -82,7 +102,7 @@ const hasFoot = Astro.slots.has('foot');
   /* With a photograph: the headline keeps the left, the small print and the photograph share the right,
      and the photograph runs off the corner of the sheet. */
   .front--photo {
-    --avail: calc(100svh - var(--edge) * 2 - 3.75rem - var(--gap));
+    --avail: calc(var(--sheet) - var(--edge) * 2 - 3.75rem - var(--gap));
     grid-template-rows: auto auto 1fr;
   }
 

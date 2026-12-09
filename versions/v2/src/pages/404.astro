@@ -6,7 +6,7 @@ import { to } from '@shared/data/paths';
 ---
 
 <Base title="Page not found" description="This page is not on the Think Things website.">
-  <Front ink="aqua" lines={['This page', 'is not in the', 'portfolio']}>
+  <Front ink="aqua" class="lost" lines={['This page', 'is not in the', 'portfolio']}>
     <p class="lead">The page you asked for was moved, renamed or never printed.</p>
     <div class="acts lost__acts">
       <a class="press" href={to('/work/')}>See the whole portfolio <Go /></a>
@@ -16,6 +16,17 @@ import { to } from '@shared/data/paths';
 </Base>
 
 <style>
+  /* The headline takes three quarters of the sheet, the way out the rest. */
+  @media (min-width: 900px) {
+    :global(.sheet.front.lost .front__h) {
+      grid-column: 1 / span 9;
+    }
+
+    :global(.sheet.front.lost .front__side) {
+      grid-column: 10 / -1;
+    }
+  }
+
   .lost__acts {
     flex-direction: column;
     align-items: flex-start;

@@ -7,6 +7,8 @@ import Poster, { posterInks } from '../../components/Poster.astro';
 import { cases, groups as categories } from '@shared/data/cases';
 
 const across = 4;
+/* A photograph that is nearly all white paper sinks into the darkest ink: it is printed in another. */
+const inkOf: Record<string, (typeof posterInks)[number]> = { v2market: 'orange' };
 const groups = categories.map((category, at) => {
   const items = cases.filter((c) => c.group === category.id);
   /* The heading takes what the posters leave of the first row, so every row of the wall is full. */
@@ -19,7 +21,7 @@ const groups = categories.map((category, at) => {
   title="Work"
   description="The whole Think Things portfolio: reports, magazines and books for European energy and housing associations, kits for EU-funded projects, and brand work."
 >
-  <Front ink="aqua" lines={['The whole', 'portfolio']} foot="7rem">
+  <Front ink="aqua" class="folio" lines={['The whole', 'portfolio']}>
     <p class="lead">
       {cases.length} clients and projects, grouped by the kind of organisation they were made for. Reports and publications
       come first, because that is most of what we do.
@@ -29,9 +31,8 @@ const groups = categories.map((category, at) => {
         {
           groups.map((g) => (
             <li>
-              <a href={`#${g.id}`}>
-                <span class="jump__n anton nums">{g.items.length}</span>
-                <span class="jump__name">{g.name}</span>
+              <a class="bare jump__a" href={`#${g.id}`}>
+                <FitStack as="span" text={g.name} shape={0.4} />
               </a>
             </li>
           ))
@@ -52,7 +53,13 @@ const groups = categories.map((category, at) => {
           <FitStack as="h2" id={`h-${g.id}`} text={g.name} shape={g.span === across ? 0.2 : 0.34} cap />
           <p class="lead group__note">{g.note}</p>
         </div>
-        {g.items.map((item, i) => <Poster item={item} ink={posterInks[(g.span + i) % 3]} />)}
+        {g.items.map((item, i) => (
+          <Poster
+            item={item}
+            ink={inkOf[item.slug] ?? posterInks[(g.span + i) % 3]}
+            class={g.span < across && i === across - g.span - 1 ? 'notch' : undefined}
+          />
+        ))}
       </section>
     ))
   }
@@ -61,38 +68,40 @@ const groups = categories.map((category, at) => {
 </Base>
 
 <style>
+  /* The four walls, named along the foot of the sheet: each name fitted to its column, with the rule of a
+     link under it. */
+  /* The headline takes three quarters of the sheet, the note the rest. */
+  @media (min-width: 900px) {
+    :global(.sheet.front.folio .front__h) {
+      grid-column: 1 / span 9;
+    }
+
+    :global(.sheet.front.folio .front__side) {
+      grid-column: 10 / -1;
+    }
+  }
+
   .jump ul {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem var(--gut);
+    gap: 1.5rem var(--gut);
+    align-items: end;
   }
 
-  .jump a {
-    display: grid;
-    gap: 0.35rem;
-    justify-items: start;
-    align-content: start;
-    height: 100%;
-    font-size: 0.9375rem;
-    font-weight: 700;
-    line-height: 1.25;
-    text-decoration: none;
+  .jump__a {
+    display: block;
+    padding-bottom: 0.7rem;
+    box-shadow: inset 0 -0.3rem 0 var(--ink);
   }
 
-  .jump__n {
-    font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
-    line-height: 0.85;
+  .jump__a:hover {
+    --loud: var(--ground);
+    background: var(--ink);
+    box-shadow: 0 0 0 0.5rem var(--ink);
   }
 
-  .jump__name {
-    text-decoration: underline;
-    text-decoration-thickness: var(--rule);
-    text-underline-offset: 0.22em;
-    text-decoration-skip-ink: none;
-  }
-
-  .jump a:hover .jump__name {
-    text-decoration-color: transparent;
+  .jump__a:focus-visible {
+    outline-offset: 0.5rem;
   }
 
   /* A wall is as tall as its rows of posters: the posters set the height, not the window. */

@@ -83,8 +83,14 @@ const span = across - (reports.length % across);
     </div>
   </Front>
 
-  <section class="sheet sheet--white split" data-sheet aria-labelledby="included-h">
-    <FitStack as="h2" id="included-h" class="split__h" lines={['What a flagship', 'report includes']} cap />
+  <section class="sheet sheet--white split split--list" data-sheet aria-labelledby="included-h">
+    <FitStack
+      as="h2"
+      id="included-h"
+      class="split__h"
+      lines={['What a flagship report includes']}
+      narrow={['What a flagship', 'report includes']}
+    />
     <p class="lead split__lead">
       A closed scope, so the price in the proposal is the price on the invoice. The exact figure depends on the length of
       the report and how much of it is infographics.
@@ -103,11 +109,11 @@ const span = across - (reports.length % across);
 
   <section class="sheet sheet--black path" data-sheet aria-labelledby="path-h">
     <FitStack as="h2" id="path-h" class="path__h" lines={['From manuscript', 'to final files']} />
-    <ol class="steps path__steps" role="list">
+    <ol class="steps steps--fill steps--deep path__steps" role="list">
       {
         steps.map(([k, v], i) => (
           <li>
-            <span class="steps__n nums" aria-hidden="true">{i + 1}</span>
+            <span class="steps__n nums" aria-hidden="true"><span>{i + 1}</span></span>
             <h3>{k}</h3>
             <p>{v}</p>
           </li>
@@ -118,15 +124,19 @@ const span = across - (reports.length % across);
 
   <section class="sheet sheet--orange uses" data-sheet aria-labelledby="uses-h">
     <h2 class="lead uses__h" id="uses-h">One file does not end at the PDF. With the same report you can:</h2>
-    <ul role="list" class="fit fit--cap uses__list" style={`--r:${usesRatio};--g:0.02`}>
-      {
-        usesLines.map((l) => (
-          <li class="fit__line" style={`--w:${l.w};--l:${l.l}`}>
-            {l.text}
-          </li>
-        ))
-      }
-    </ul>
+    <div class="fill uses__box" style={`--r:${usesRatio};--least:0.5`}>
+      <div class="fill__box">
+        <ul role="list" class="fit fit--fill uses__list" style={`--r:${usesRatio};--g:0.02`}>
+          {
+            usesLines.map((l) => (
+              <li class="fit__line" style={`--w:${l.w};--l:${l.l}`}>
+                {l.text}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
   </section>
 
   {
@@ -134,7 +144,7 @@ const span = across - (reports.length % across);
       const p = pack(l.id);
       return (
         <section class:list={['sheet', `sheet--${l.ink}`, 'offer']} id={l.id} data-sheet aria-labelledby={`h-${l.id}`}>
-          <FitStack as="h2" id={`h-${l.id}`} class="offer__h" lines={l.head} cap />
+          <FitStack as="h2" id={`h-${l.id}`} class="offer__h" lines={l.head} fill least={0.45} />
           <div class="offer__text">
             <p class="lead">{l.body}</p>
             <p class="small">{p.includes}</p>
@@ -159,37 +169,30 @@ const span = across - (reports.length % across);
       <FitStack as="h2" id="reports-h" lines={['Reports in', 'the portfolio']} cap />
       <p class="lead reports__note">Associations in Brussels that have published with us, some of them for years.</p>
     </div>
-    {reports.map((item, i) => <Poster item={item} ink={posterInks[(span + i) % 3]} />)}
+    {reports.map((item, i) => (
+      <Poster item={item} ink={posterInks[(span + i) % 3]} class={span < across && i === across - span - 1 ? 'notch' : undefined} />
+    ))}
   </section>
 
   <Closing need="flagship" />
 </Base>
 
 <style>
+  /* The headline runs across the sheet and the five numerals take the height that is left. */
   .path {
-    grid-template-rows: 1fr auto;
+    grid-template-rows: auto 1fr;
     align-content: stretch;
-    row-gap: calc(var(--edge) * 1.5);
+    row-gap: calc(var(--edge) * 1.25);
   }
 
-  .path :global(.path__h) {
-    grid-column: 1 / span 7;
-    align-self: start;
-  }
-
-  .path__steps {
-    align-self: end;
-  }
-
+  /* The five uses take the height of the sheet, measured, with the note in the margin beside them. */
   .uses {
-    --avail: calc(100svh - var(--edge) * 2);
     grid-template-rows: 1fr;
     align-content: stretch;
-    align-items: start;
   }
 
-  .uses__list {
-    grid-column: 1 / span 8;
+  .uses__box {
+    grid-column: 1 / span 9;
     grid-row: 1;
   }
 
@@ -200,18 +203,12 @@ const span = across - (reports.length % across);
   }
 
   .offer {
-    --avail: calc(100svh - var(--edge) * 3 - 16.5rem);
     grid-template-rows: 1fr auto;
     align-content: stretch;
     row-gap: var(--edge);
   }
 
-  .offer :global(.offer__h) {
-    grid-column: 1 / span 8;
-    align-self: start;
-  }
-
-  .sheet--black.offer :global(.offer__h) {
+  .sheet--black.offer :global(.offer__h .fit) {
     color: var(--aqua);
   }
 
@@ -259,7 +256,7 @@ const span = across - (reports.length % across);
     }
 
     .path :global(.path__h),
-    .uses__list,
+    .uses__box,
     .uses__h,
     .offer :global(.offer__h),
     .offer__text,
@@ -269,7 +266,6 @@ const span = across - (reports.length % across);
     }
 
     .uses {
-      --avail: 200svh;
       grid-template-rows: auto 1fr;
       row-gap: 1.5rem;
     }
@@ -279,12 +275,11 @@ const span = across - (reports.length % across);
       align-self: start;
     }
 
-    .uses__list {
+    .uses__box {
       align-self: end;
     }
 
     .offer {
-      --avail: 200svh;
       grid-template-rows: auto auto auto;
       row-gap: 1.5rem;
     }

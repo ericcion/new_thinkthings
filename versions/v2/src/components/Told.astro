@@ -29,7 +29,7 @@ const meta = img(shot.file);
 ---
 
 <article class:list={['sheet', `sheet--${ink}`, 'told', { 'told--flip': flip }]} data-sheet>
-  <a class:list={['told__photo print bare', plate && `print--${plate}`]} href={href} tabindex="-1" aria-hidden="true">
+  <a class:list={['told__photo print bare notch-narrow', { notch: flip }, plate && `print--${plate}`]} href={href} tabindex="-1" aria-hidden="true">
     <Image src={meta} alt="" widths={[480, 800, 1200, 1500].filter((w) => w <= meta.width)} sizes="(min-width: 900px) 58vw, 100vw" />
   </a>
   <div class="told__text">
@@ -64,8 +64,8 @@ const meta = img(shot.file);
   .told__photo {
     grid-column: 1 / span 7;
     grid-row: 1;
-    margin: calc(var(--edge) * -1) 0 calc(var(--edge) * -1) calc(var(--edge) * -1);
-    min-height: 100svh;
+    margin: calc(var(--top) * -1) 0 calc(var(--edge) * -1) calc(var(--edge) * -1);
+    min-height: var(--sheet);
   }
 
   .told__photo :global(img) {
@@ -101,7 +101,7 @@ const meta = img(shot.file);
 
   .told--flip .told__photo {
     grid-column: 6 / -1;
-    margin: calc(var(--edge) * -1) calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
+    margin: calc(var(--top) * -1) calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
   }
 
   .told--flip .told__text {
@@ -118,7 +118,7 @@ const meta = img(shot.file);
     .told--flip .told__photo {
       grid-column: 1 / -1;
       grid-row: 1;
-      margin: calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
+      margin: calc(var(--top) * -1) calc(var(--edge) * -1) 0;
       min-height: 0;
       aspect-ratio: 4 / 3;
     }

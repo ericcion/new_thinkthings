@@ -16,22 +16,71 @@ interface Props {
   class?: string;
   /** Fit a height as well: the parent sets --avail. */
   cap?: boolean;
+  /** Take whatever height the sheet has left over, measured rather than guessed: the stack stands in a box
+      that fills its grid row, and is as wide as that box allows, up to the full measure. */
+  fill?: boolean;
+  /** With `fill`: the least share of the measure the stack keeps when the window is short. The sheet then grows. */
+  least?: number;
+  /** A second cut for a narrow sheet (a phone held upright): more and shorter lines, so the type keeps poster scale. */
+  narrow?: string[];
   gap?: number;
 }
 
-const { lines, text, n, aim, shape, as: Tag = 'p', id, class: className, cap = false, gap = GAP, ...rest } = Astro.props;
+const {
+  lines,
+  text,
+  n,
+  aim,
+  shape,
+  as: Tag = 'p',
+  id,
+  class: className,
+  cap = false,
+  fill = false,
+  least = 0.62,
+  narrow,
+  gap = GAP,
+  ...rest
+} = Astro.props;
 const rows = (lines ?? (shape ? cutToShape(text ?? '', shape) : cut(text ?? '', { lines: n, aim }))).map(measure);
 const r = ratio(rows, gap);
+const tight = narrow?.map(measure);
+const rTight = tight ? ratio(tight, gap) : undefined;
 const vars = (row: (typeof rows)[number]) =>
   `--w:${row.w};--l:${row.l}` + (row.a ? `;--a:${row.a}` : '') + (row.b ? `;--b:${row.b}` : '');
+const style = `--r:${r};--g:${gap}` + (rTight ? `;--r-narrow:${rTight}` : '');
 ---
 
-<Tag class:list={['fit', { 'fit--cap': cap }, className]} id={id} style={`--r:${r};--g:${gap}`} {...rest}>
-  {
-    rows.map((row) => (
-      <>
-        <span class="fit__line" style={vars(row)}>{row.text}</span>{' '}
-      </>
-    ))
-  }
-</Tag>
+{
+  fill ? (
+    <div class:list={['fill', className]} style={`--r:${r};--least:${least}`} {...rest}>
+      <div class="fill__box">
+      <Tag class:list={['fit', 'fit--fill', { 'fit--recut': tight }]} id={id} style={style}>
+        {rows.map((row) => (
+          <>
+            <span class:list={['fit__line', { 'fit__line--wide': tight }]} style={vars(row)}>{row.text}</span>{' '}
+          </>
+        ))}
+        {tight?.map((row, i) => (
+          <>
+            <span class:list={['fit__line fit__line--narrow', { 'fit__line--first': i === 0 }]} style={vars(row)}>{row.text}</span>{' '}
+          </>
+        ))}
+      </Tag>
+      </div>
+    </div>
+  ) : (
+    <Tag class:list={['fit', { 'fit--cap': cap, 'fit--recut': tight }, className]} id={id} style={style} {...rest}>
+      {rows.map((row) => (
+        <>
+          <span class:list={['fit__line', { 'fit__line--wide': tight }]} style={vars(row)}>{row.text}</span>{' '}
+        </>
+      ))}
+      {tight?.map((row, i) => (
+        <>
+          <span class:list={['fit__line fit__line--narrow', { 'fit__line--first': i === 0 }]} style={vars(row)}>{row.text}</span>{' '}
+        </>
+      ))}
+    </Tag>
+  )
+}
