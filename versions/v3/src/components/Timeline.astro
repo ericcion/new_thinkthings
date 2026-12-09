@@ -55,7 +55,7 @@ const at = (year: number) => (year - first) / span;
 
     <div class="tline__axis" aria-hidden="true">
       <div class="tline__rule" data-axis="bottom" data-draw="axis"></div>
-      <div class="tline__ticks" data-draw="label">
+      <div class="tline__ticks" data-ticks data-draw="label">
         {
           ticks.map((y) => (
             <span class:list={['tnum', { 'is-minor': (now - y) % 2 === 1 }]} style={`left:${at(y) * 100}%`}>

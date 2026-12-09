@@ -51,7 +51,7 @@ const list = (items: string[]) =>
 <figure class="fig pchart" id={id} data-figure data-chart>
   <div class="pchart__frame">
     <div class="pchart__axis" aria-hidden="true">
-      <div class="pchart__ticks" data-draw="label">
+      <div class="pchart__ticks" data-ticks data-draw="label">
         {
           ticks.map((t, i) => (
             <span class:list={['tnum', { 'is-odd': i % 2 === 1 }]} style={`left:${(t / max) * 100}%`}>
@@ -272,6 +272,8 @@ const list = (items: string[]) =>
     align-items: center;
     gap: 0.55rem;
     margin-left: calc(var(--label-w) + var(--gap));
+    position: relative;
+    z-index: 4;
     padding: 0.7rem 0.6rem 0.5rem 0.5rem;
     width: fit-content;
     background: var(--paper);
@@ -301,6 +303,8 @@ const list = (items: string[]) =>
     padding-block: 1.05rem 0.95rem;
     text-decoration: none;
     transition: background-color 0.1s linear;
+    /* What the words of this row stand on: paper, or the wash of the row being read. */
+    --ground: var(--paper);
   }
 
   .prow + .prow .prow__link {
@@ -314,6 +318,7 @@ const list = (items: string[]) =>
 
   .prow__link:hover,
   .prow__link:focus-visible {
+    --ground: var(--wash);
     background: linear-gradient(to right, transparent var(--label-w), var(--wash) var(--label-w));
   }
 
@@ -375,12 +380,17 @@ const list = (items: string[]) =>
     background: repeating-linear-gradient(-45deg, var(--c) 0 5px, var(--paper) 5px 8px);
   }
 
+  /* The value beside a bar stands above the reading's guide. The gap next to the bar stays clear, which is
+     where the guide of this very row comes down. */
   .prow__after {
+    position: relative;
+    z-index: 4;
     display: flex;
     align-items: center;
     gap: 0.6rem;
     min-width: 0;
     padding-left: 0.5rem;
+    background: var(--ground) content-box;
   }
 
   .prow__after--zero {
@@ -437,8 +447,11 @@ const list = (items: string[]) =>
 
   /* What the price list adds to a price, such as an annual fee: always printed with it. */
   .prow__plus {
+    position: relative;
+    z-index: 4;
     flex: none;
     margin-left: 0.6rem;
+    background: var(--ground);
     color: var(--label, var(--ink));
     font-size: 0.9rem;
     font-weight: 650;
@@ -451,8 +464,10 @@ const list = (items: string[]) =>
     justify-self: start;
     max-width: 62ch;
     margin-left: 0.5rem;
+    position: relative;
+    z-index: 4;
     padding: 0.1rem 0.5rem 0.1rem 0.2rem;
-    background: var(--paper);
+    background: var(--ground);
     color: var(--label, var(--ink-2));
     font-size: 0.9rem;
     line-height: 1.4;

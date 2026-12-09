@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T14:00:48Z",
+  "title": "Design System: Think Things",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#2a2a2a",
+          "#4b4b4b",
+          "#6b6b6b",
+          "#9a9a9a",
+          "#d2d2d2",
+          "#f1f1f1",
+          "#ffffff"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#0b0b0b",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#2a2a2a",
+          "#4b4b4b",
+          "#6b6b6b",
+          "#9a9a9a",
+          "#d2d2d2",
+          "#f1f1f1",
+          "#ffffff"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Second Ink",
+        "canonical": "#4b4b4b",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#2a2a2a",
+          "#4b4b4b",
+          "#6b6b6b",
+          "#9a9a9a",
+          "#d2d2d2",
+          "#f1f1f1",
+          "#ffffff"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Put-out Ink",
+        "canonical": "#6b6b6b",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#2a2a2a",
+          "#4b4b4b",
+          "#6b6b6b",
+          "#9a9a9a",
+          "#d2d2d2",
+          "#f1f1f1",
+          "#ffffff"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Grid Grey",
+        "canonical": "#d2d2d2",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#2a2a2a",
+          "#4b4b4b",
+          "#6b6b6b",
+          "#9a9a9a",
+          "#d2d2d2",
+          "#f1f1f1",
+          "#ffffff"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Reading Wash",
+        "canonical": "#f1f1f1",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#2a2a2a",
+          "#4b4b4b",
+          "#6b6b6b",
+          "#9a9a9a",
+          "#d2d2d2",
+          "#f1f1f1",
+          "#ffffff"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Report Teal",
+        "canonical": "#3f8287",
+        "tonalRamp": [
+          "#101819",
+          "#22383a",
+          "#366063",
+          "#478a8f",
+          "#68b0b5",
+          "#9cc6c9",
+          "#c9dddf",
+          "#ecf3f3"
+        ]
+      },
+      "aqua": {
+        "role": "secondary",
+        "displayName": "Consortium Aqua",
+        "canonical": "#8ecfd3",
+        "tonalRamp": [
+          "#0f191a",
+          "#203b3c",
+          "#316568",
+          "#3f9297",
+          "#60b8bd",
+          "#97cbce",
+          "#c6dfe1",
+          "#ecf3f4"
+        ]
+      },
+      "orange": {
+        "role": "secondary",
+        "displayName": "Campaign Orange",
+        "canonical": "#f07b00",
+        "tonalRamp": [
+          "#211508",
+          "#4f2f0d",
+          "#8b4e0e",
+          "#ce6e08",
+          "#f99125",
+          "#f1b474",
+          "#f2d4b5",
+          "#f9f0e6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The h1 of a page, a person's name, the closing \"Start a brief\". Heavy Epilogue, sentence case, lines balanced."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings, the client name of a told case, the closing line of the footer."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3 (750), and at 780 the questions of the questionnaire, group headings and scope names."
+      },
+      "row-name": {
+        "displayName": "Row name",
+        "purpose": "The label of a chart row: a package, a series, a client. Its second line is 0.85rem in Second Ink."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The one paragraph beside a section heading, at most 50ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text. Prose is held to 62ch."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Figure captions, sources and small print, in Second Ink, with \"Figure n.\" in ink at 750. At most 68ch."
+      },
+      "axis": {
+        "displayName": "Axis",
+        "purpose": "Tick labels, reading flags (700) and plate captions, with tabular numerals."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels. Epilogue, never Anton."
+      },
+      "nav": {
+        "displayName": "Navigation",
+        "purpose": "Header links. 1.15rem at 750 in the folded menu."
+      },
+      "chip": {
+        "displayName": "Key entry",
+        "purpose": "The entries of the key. 0.82rem below 860px and 0.78rem below 400px."
+      },
+      "numeral-xl": {
+        "displayName": "Numeral XL",
+        "purpose": "The key figures of the home page, a group's count on the work index, the count of questions. Anton capitals."
+      },
+      "numeral-l": {
+        "displayName": "Numeral L",
+        "purpose": "Counts beside lists, question numbers, prices in text, row totals of the unit chart."
+      },
+      "numeral-m": {
+        "displayName": "Numeral M",
+        "purpose": "The value on or beside a bar, the year on a timeline bar."
+      },
+      "unit": {
+        "displayName": "Unit",
+        "purpose": "The short unit of a numeral and the label a chart reads its unit from: \"from\", \"per month\", \"Euros per project\", \"Key\". Anton capitals, 0.95rem to 1.25rem on paper."
+      },
+      "unit-on-fill": {
+        "displayName": "Unit on a filled mark",
+        "purpose": "A unit set on a filled bar (\"from\", \"since\") and the plate number in a unit square: 24px, the floor for text on teal."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one curve for anything that travels: a figure plotting, an arrow nudging, a leader line growing, the navigation tick."
+      },
+      {
+        "name": "plot-axis",
+        "value": "transform scaleX(0 to 1) from the left, 0.5s ease",
+        "purpose": "First step of a figure drawing itself: the axis."
+      },
+      {
+        "name": "plot-mark",
+        "value": "transform scaleX(0 to 1) from the left, 0.7s ease, delay 0.25s + i x 0.06s",
+        "purpose": "Second step: bars and lines grow from the axis, one row after another."
+      },
+      {
+        "name": "plot-rise",
+        "value": "transform scale(0.2 to 1) from the bottom centre and opacity, 0.6s ease, delay 0.2s + i x 0.035s",
+        "purpose": "Unit squares and flow stations coming up, in plate order."
+      },
+      {
+        "name": "plot-label",
+        "value": "opacity 0 to 1, 0.35s linear, delay 0.55s + i x 0.06s",
+        "purpose": "Last step: the labels."
+      },
+      {
+        "name": "plot-trigger",
+        "value": "IntersectionObserver, rootMargin 0px 0px -6% 0px, once per figure",
+        "purpose": "A figure plots the first time it enters the view and never again. Only with prefers-reduced-motion: no-preference; if the script has not arrived after 2.5s the figures stop waiting and are simply there."
+      },
+      {
+        "name": "state-swap",
+        "value": "background-color and color, 0.1s to 0.15s linear",
+        "purpose": "Ink and paper swapping on a button, the wash arriving on a row, a mark giving up its fill when the key puts it out."
+      },
+      {
+        "name": "nudge",
+        "value": "translate 0.2em to 0.25rem right, 0.3s ease",
+        "purpose": "The arrow of a button or a list row on hover; the leader of an annotation link grows from 1.75rem to 2.75rem on the same timing."
+      },
+      {
+        "name": "reading",
+        "value": "no transition",
+        "purpose": "The guide, its flag and the unit-chart panel appear at once."
+      },
+      {
+        "name": "plate-hover",
+        "value": "scale 1 to 1.03, 0.6s ease; off under prefers-reduced-motion: reduce",
+        "purpose": "The photograph of a small multiple under the pointer."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "key-status-beside",
+        "value": "1181px"
+      },
+      {
+        "name": "key-figures-3-up",
+        "value": "1100px"
+      },
+      {
+        "name": "key-short-names",
+        "value": "1040px"
+      },
+      {
+        "name": "section-head-stacks",
+        "value": "1000px"
+      },
+      {
+        "name": "unit-chart-reading-off",
+        "value": "980px"
+      },
+      {
+        "name": "pairs-stack",
+        "value": "900px"
+      },
+      {
+        "name": "menu-folds",
+        "value": "860px"
+      },
+      {
+        "name": "chart-labels-above",
+        "value": "760px"
+      },
+      {
+        "name": "key-figures-2-up",
+        "value": "640px"
+      },
+      {
+        "name": "timeline-labels-above",
+        "value": "620px"
+      },
+      {
+        "name": "lists-1-up",
+        "value": "520px"
+      },
+      {
+        "name": "key-name-hidden",
+        "value": "400px"
+      },
+      {
+        "name": "key-wraps",
+        "value": "360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action of a view: a plain ink rectangle with paper Epilogue and the two-stroke arrow. Ink and paper swap on hover.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Start a brief <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M1 8h13M9 3l5 5-5 5\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.65em; min-height: 3rem; padding: 0.7rem 1.15rem 0.65rem; border: 1.5px solid var(--ink, #0b0b0b); border-radius: 0; background: var(--ink, #0b0b0b); color: var(--paper, #fff); font-family: var(--text, 'Epilogue Variable', 'Epilogue', system-ui, sans-serif); font-weight: 700; font-size: 1rem; line-height: 1.1; letter-spacing: -0.005em; text-decoration: none; cursor: pointer; transition: background-color 0.12s linear, color 0.12s linear; } .ds-btn svg { width: 1.05em; height: 1.05em; transition: translate 0.3s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:hover { background: var(--paper, #fff); color: var(--ink, #0b0b0b); } .ds-btn:hover svg { translate: 0.2em 0; } .ds-btn:active { translate: 0 1px; } .ds-btn:focus-visible { outline: 3px solid var(--ink, #0b0b0b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "The second action, such as \"Copy the brief\": the primary reversed at rest, here at the small size.",
+      "html": "<button class=\"ds-btn-line\" type=\"button\">Copy the brief</button>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.5rem 0.85rem 0.45rem; border: 1.5px solid var(--ink, #0b0b0b); border-radius: 0; background: var(--paper, #fff); color: var(--ink, #0b0b0b); font-family: var(--text, 'Epilogue Variable', 'Epilogue', system-ui, sans-serif); font-weight: 700; font-size: 0.95rem; line-height: 1.1; cursor: pointer; transition: background-color 0.12s linear, color 0.12s linear; } .ds-btn-line:hover { background: var(--ink, #0b0b0b); color: var(--paper, #fff); } .ds-btn-line:active { translate: 0 1px; } .ds-btn-line:focus-visible { outline: 3px solid var(--ink, #0b0b0b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Annotation link",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "A link that leads on, written as an annotation: a leader line, the note, the arrow. The leader grows on hover.",
+      "html": "<a class=\"ds-note\" href=\"#\">Read the case <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M1 8h13M9 3l5 5-5 5\"/></svg></a>",
+      "css": ".ds-note { display: inline-flex; align-items: center; gap: 0.6em; min-height: 1.75rem; color: var(--ink, #0b0b0b); font-family: var(--text, 'Epilogue Variable', 'Epilogue', system-ui, sans-serif); font-weight: 700; text-decoration: none; } .ds-note::before { content: ''; width: 1.75rem; height: 1.5px; background: currentColor; transition: width 0.3s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-note:hover::before { width: 2.75rem; } .ds-note svg { width: 1em; height: 1em; } .ds-note:focus-visible { outline: 3px solid var(--ink, #0b0b0b); outline-offset: 3px; }"
+    },
+    {
+      "name": "The key",
+      "kind": "chip",
+      "refersTo": "key-chip",
+      "description": "The legend as a control: one entry per series and \"All\". At rest text on paper, wash on hover, an ink rectangle when pressed. The bar closes with the 1.5px ink rule that is the top axis of the page.",
+      "html": "<div class=\"ds-key\"><p class=\"ds-key-name\">Key</p><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\"><i class=\"ds-sw ds-sw-policy\"></i>Energy, climate and housing</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\"><i class=\"ds-sw ds-sw-eu\"></i>EU-funded projects</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\"><i class=\"ds-sw ds-sw-brand\"></i>Brands and campaigns</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\"><i class=\"ds-sw ds-sw-local\"></i>Identities and handmade</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">All</button></div>",
+      "css": ".ds-key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; min-height: 3rem; padding-block: 0.35rem; border-bottom: 1.5px solid var(--ink, #0b0b0b); background: var(--paper, #fff); color: var(--ink, #0b0b0b); font-family: var(--text, 'Epilogue Variable', 'Epilogue', system-ui, sans-serif); } .ds-key-name { margin: 0; font-family: var(--figure, 'Anton', 'Epilogue Variable', sans-serif); font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; } .ds-chip { display: inline-flex; align-items: center; gap: 0.5em; min-height: 2.25rem; padding: 0.3rem 0.6rem 0.25rem; border: 1.5px solid transparent; border-radius: 0; background: none; color: inherit; font: inherit; font-size: 0.92rem; font-weight: 620; line-height: 1.1; white-space: nowrap; cursor: pointer; transition: background-color 0.1s linear; } .ds-chip:hover:not([aria-pressed='true']) { background: var(--wash, #f1f1f1); } .ds-chip[aria-pressed='true'] { border-color: var(--ink, #0b0b0b); background: var(--ink, #0b0b0b); color: var(--paper, #fff); } .ds-chip[aria-pressed='true'] .ds-sw { border-color: var(--paper, #fff); } .ds-chip:focus-visible { outline: 3px solid var(--ink, #0b0b0b); outline-offset: 3px; } .ds-sw { flex: none; display: inline-block; width: 0.8em; height: 0.8em; border: 1.5px solid var(--ink, #0b0b0b); } .ds-sw-policy { background: var(--teal, #3f8287); } .ds-sw-eu { background: var(--aqua, #8ecfd3); } .ds-sw-brand { background: var(--orange, #f07b00); } .ds-sw-local { background: var(--ink, #0b0b0b); }"
+    },
+    {
+      "name": "Key figure",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "A giant Anton numeral standing on a strip of marks that counts it out, one outlined mark per thing in the colours of the key, with an Epilogue caption.",
+      "html": "<a class=\"ds-kf\" href=\"#\"><span class=\"ds-kf-num\">14</span><span class=\"ds-kf-marks\" aria-hidden=\"true\"><i class=\"t\"></i><i class=\"t\"></i><i class=\"t\"></i><i class=\"t\"></i><i class=\"t\"></i><i class=\"t\"></i><i class=\"t\"></i><i class=\"t\"></i><i class=\"o\"></i><i class=\"o\"></i><i class=\"o\"></i><i class=\"o\"></i><i class=\"o\"></i><i class=\"o\"></i></span><span class=\"ds-kf-cap\">clients we can name: 8 associations and institutes, 6 brands</span></a>",
+      "css": ".ds-kf { display: grid; justify-items: start; gap: 0.7rem; color: var(--ink, #0b0b0b); text-decoration: none; font-family: var(--text, 'Epilogue Variable', 'Epilogue', system-ui, sans-serif); } .ds-kf-num { font-family: var(--figure, 'Anton', 'Epilogue Variable', sans-serif); font-weight: 400; font-size: clamp(4.75rem, 2rem + 8.6vw, 9.6rem); line-height: 0.84; letter-spacing: 0.005em; } .ds-kf-marks { display: grid; grid-template-columns: repeat(7, 0.78rem); gap: 3px; } .ds-kf-marks i { width: 0.78rem; height: 0.78rem; border: 1.5px solid var(--ink, #0b0b0b); border-radius: 50%; } .ds-kf-marks .t { background: var(--teal, #3f8287); } .ds-kf-marks .o { background: var(--orange, #f07b00); } .ds-kf-cap { max-width: 19ch; font-size: 0.95rem; font-weight: 560; line-height: 1.3; text-decoration: underline transparent; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; transition: text-decoration-color 0.12s linear; } .ds-kf:hover .ds-kf-cap, .ds-kf:focus-visible .ds-kf-cap { text-decoration-color: currentColor; } .ds-kf:focus-visible { outline: 3px solid var(--ink, #0b0b0b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Price chart rows",
+      "kind": "custom",
+      "refersTo": "price-bar",
+      "description": "The price list as bars on one euro axis. A solid bar is a whole project and carries its value inside when long; a hatched bar is a price that repeats and sets its value beside it. The arrow means \"from\". The row being read takes the wash on its plot side.",
+      "html": "<div class=\"ds-pc\"><div class=\"ds-pc-ticks\"><span>0</span><span>5,000</span><span>10,000 €</span></div><a class=\"ds-prow\" href=\"#\"><span class=\"ds-prow-label\"><b>Flagship report</b><small>Associations and companies</small></span><span class=\"ds-prow-plot\"><span class=\"ds-bar ds-bar-policy\" style=\"width:80%\"><span class=\"ds-val\"><i>from</i><b>8,000 €</b></span></span><svg class=\"ds-up\" viewBox=\"0 0 30 16\" aria-hidden=\"true\"><path d=\"M1 8h26M21 2l6 6-6 6\"/></svg></span></a><a class=\"ds-prow\" href=\"#\"><span class=\"ds-prow-label\"><b>EU project kit</b><small>Horizon Europe, LIFE and Interreg consortia</small></span><span class=\"ds-prow-plot\"><span class=\"ds-bar ds-bar-eu\" style=\"width:75%\"><span class=\"ds-val\"><i>from</i><b>7,500 €</b></span></span><svg class=\"ds-up\" viewBox=\"0 0 30 16\" aria-hidden=\"true\"><path d=\"M1 8h26M21 2l6 6-6 6\"/></svg></span></a><a class=\"ds-prow\" href=\"#\"><span class=\"ds-prow-label\"><b>Accessible PDF</b><small>Documents already designed, or new ones</small></span><span class=\"ds-prow-plot\"><span class=\"ds-bar ds-bar-policy ds-bar-repeats\" style=\"width:6%\"></span><svg class=\"ds-up\" viewBox=\"0 0 30 16\" aria-hidden=\"true\"><path d=\"M1 8h26M21 2l6 6-6 6\"/></svg><span class=\"ds-val ds-val-out\"><i>from</i><b>600 €</b><i>per document</i></span></span></a></div>",
+      "css": ".ds-pc { --lw: 11rem; font-family: var(--text, 'Epilogue Variable', 'Epilogue', system-ui, sans-serif); color: var(--ink, #0b0b0b); } .ds-pc-ticks { display: flex; justify-content: space-between; margin-left: calc(var(--lw) + 1rem); padding-bottom: 0.35rem; border-bottom: 1.5px solid var(--ink, #0b0b0b); color: var(--ink-2, #4b4b4b); font-size: 0.8rem; line-height: 1; font-variant-numeric: tabular-nums; } .ds-prow { display: grid; grid-template-columns: var(--lw) minmax(0, 1fr); column-gap: 1rem; align-items: center; padding-block: 1.05rem 0.95rem; color: inherit; text-decoration: none; transition: background-color 0.1s linear; } .ds-prow + .ds-prow { border-top: 1px solid var(--grid, #d2d2d2); } .ds-prow:hover, .ds-prow:focus-visible { background: linear-gradient(to right, transparent var(--lw), var(--wash, #f1f1f1) var(--lw)); } .ds-prow:focus-visible { outline: 3px solid var(--ink, #0b0b0b); outline-offset: 2px; } .ds-prow-label { display: grid; gap: 0.15rem; } .ds-prow-label b { font-size: 1.12rem; font-weight: 780; line-height: 1.15; letter-spacing: -0.015em; } .ds-prow-label small { color: var(--ink-2, #4b4b4b); font-size: 0.85rem; line-height: 1.3; } .ds-prow-plot { display: flex; align-items: center; height: clamp(2.25rem, 1.6rem + 1.5vw, 3rem); border-left: 1.5px solid var(--ink, #0b0b0b); } .ds-bar { flex: none; display: flex; align-items: center; justify-content: flex-end; height: 100%; border: 1.5px solid var(--ink, #0b0b0b); border-left: 0; } .ds-bar-policy { --c: var(--teal, #3f8287); background: var(--c); color: #fff; } .ds-bar-eu { --c: var(--aqua, #8ecfd3); background: var(--c); color: var(--ink, #0b0b0b); } .ds-bar-repeats { background: repeating-linear-gradient(-45deg, var(--c) 0 5px, var(--paper, #fff) 5px 8px); } .ds-val { display: inline-flex; align-items: baseline; gap: 0.4rem; padding-inline: 0.75rem; white-space: nowrap; font-family: var(--figure, 'Anton', 'Epilogue Variable', sans-serif); font-weight: 400; text-transform: uppercase; line-height: 1; } .ds-val b { font-weight: 400; font-size: clamp(1.7rem, 1.4rem + 1vw, 2.35rem); letter-spacing: 0.005em; } .ds-val i { font-style: normal; font-size: 1.5rem; letter-spacing: 0.03em; } .ds-val-out { padding-inline: 0; color: var(--ink, #0b0b0b); } .ds-val-out i { font-size: 0.95rem; } .ds-up { flex: none; width: 1.9rem; height: 1rem; margin-inline: 0.5rem 0.6rem; fill: none; stroke: var(--ink, #0b0b0b); stroke-width: 1.5; }"
+    },
+    {
+      "name": "Unit chart row",
+      "kind": "custom",
+      "refersTo": "unit-square",
+      "description": "One square per client or project, in the colour of its series, each a link with its plate number in Anton at 24px. Hover and focus take a 3px ink outline. The row closes with its count.",
+      "html": "<div class=\"ds-urow\"><b class=\"ds-urow-name\">Energy, climate and housing</b><span class=\"ds-urow-units\"><a class=\"ds-umark\" href=\"#\">1</a><a class=\"ds-umark\" href=\"#\">2</a><a class=\"ds-umark\" href=\"#\">3</a><a class=\"ds-umark\" href=\"#\">4</a><a class=\"ds-umark\" href=\"#\">5</a></span><span class=\"ds-urow-count\">5</span></div>",
+      "css": ".ds-urow { display: grid; grid-template-columns: 11rem auto minmax(0, 1fr); column-gap: 1rem; align-items: center; padding-block: 0.7rem; border-top: 1.5px solid var(--ink, #0b0b0b); border-bottom: 1px solid var(--grid, #d2d2d2); font-family: var(--text, 'Epilogue Variable', 'Epilogue', system-ui, sans-serif); color: var(--ink, #0b0b0b); } .ds-urow-name { font-size: 1.12rem; font-weight: 780; line-height: 1.15; letter-spacing: -0.015em; } .ds-urow-units { display: flex; flex-wrap: wrap; gap: 5px; } .ds-umark { display: grid; place-items: center; width: clamp(2.6rem, 1.9rem + 2vw, 3.6rem); aspect-ratio: 1; border: 1.5px solid var(--ink, #0b0b0b); background: var(--teal, #3f8287); color: #fff; font-family: var(--figure, 'Anton', 'Epilogue Variable', sans-serif); font-size: 1.5rem; line-height: 1; text-decoration: none; } .ds-umark:hover, .ds-umark:focus-visible { outline: 3px solid var(--ink, #0b0b0b); outline-offset: 2px; } .ds-urow-count { font-family: var(--figure, 'Anton', 'Epilogue Variable', sans-serif); font-size: clamp(3.25rem, 2rem + 4vw, 5.5rem); line-height: 0.9; }"
+    },
+    {
+      "name": "Reading flag",
+      "kind": "custom",
+      "refersTo": "reading-flag",
+      "description": "The reading of a mark: a 1.5px ink guide from the end of the mark to the axis and an ink flag with the exact value. Appears at once on hover and focus; never the only place the value is given.",
+      "html": "<div class=\"ds-guide\"><span class=\"ds-guide-flag\">1,500 to 3,000 € per month</span></div>",
+      "css": ".ds-guide { position: relative; width: 0; height: 3.5rem; margin: 1.75rem 0 0 7rem; border-left: 1.5px solid var(--ink, #0b0b0b); } .ds-guide-flag { position: absolute; left: 0; bottom: 100%; translate: -50% 0; padding: 0.2rem 0.45rem 0.15rem; background: var(--ink, #0b0b0b); color: var(--paper, #fff); font-family: var(--text, 'Epilogue Variable', 'Epilogue', system-ui, sans-serif); font-size: 0.8rem; font-weight: 700; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Flow stations",
+      "kind": "custom",
+      "refersTo": "flow-node",
+      "description": "A process as numbered stations on one ink line that ends in an arrowhead. An ordered list, so it reads the same without the drawing. Stations take a series fill when the flow belongs to one.",
+      "html": "<ol class=\"ds-flow\"><li><span class=\"ds-flow-track\"><b>1</b><i></i></span><strong>Tagging</strong><p>Every heading, list and table is tagged for what it is.</p></li><li><span class=\"ds-flow-track\"><b>2</b><i></i></span><strong>Reading order</strong><p>The order a screen reader follows matches the page.</p></li><li class=\"ds-flow-last\"><span class=\"ds-flow-track\"><b>3</b><i></i></span><strong>PDF/UA check</strong><p>The file is checked against the standard.</p></li></ol>",
+      "css": ".ds-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; font-family: var(--text, 'Epilogue Variable', 'Epilogue', system-ui, sans-serif); color: var(--ink, #0b0b0b); } .ds-flow li { display: grid; align-content: start; gap: 0.6rem; padding-right: 1rem; } .ds-flow-track { display: flex; align-items: center; margin-right: -1rem; } .ds-flow-track b { flex: none; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border: 1.5px solid var(--ink, #0b0b0b); border-radius: 50%; background: var(--teal, #3f8287); color: #fff; font-family: var(--figure, 'Anton', 'Epilogue Variable', sans-serif); font-weight: 400; font-size: 1.7rem; line-height: 1; } .ds-flow-track i { flex: 1; height: 1.5px; background: var(--ink, #0b0b0b); } .ds-flow-last .ds-flow-track i { position: relative; flex: 0 0 2.5rem; } .ds-flow-last .ds-flow-track i::after { content: ''; position: absolute; right: 0; top: 50%; width: 0.6rem; height: 0.6rem; border-top: 1.5px solid var(--ink, #0b0b0b); border-right: 1.5px solid var(--ink, #0b0b0b); translate: 0 -50%; rotate: 45deg; } .ds-flow strong { font-size: 1.18rem; font-weight: 780; line-height: 1.15; letter-spacing: -0.015em; } .ds-flow p { margin: 0; max-width: 30ch; font-size: 0.95rem; line-height: 1.45; }"
+    },
+    {
+      "name": "Fact table",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Dense facts as label and value: an ink rule above the first row, grid-grey hairlines above the rest, and the series named with its swatch.",
+      "html": "<table class=\"ds-facts\"><tbody><tr><th scope=\"row\">Client</th><td>Hydrogen Europe</td></tr><tr><th scope=\"row\">Since</th><td>2018</td></tr><tr><th scope=\"row\">Group</th><td><i class=\"ds-facts-sw\"></i> Energy, climate and housing</td></tr></tbody></table>",
+      "css": ".ds-facts { width: 100%; border-collapse: collapse; font-family: var(--text, 'Epilogue Variable', 'Epilogue', system-ui, sans-serif); font-size: 0.98rem; line-height: 1.4; color: var(--ink, #0b0b0b); } .ds-facts th, .ds-facts td { padding: 0.65rem 0; border-top: 1px solid var(--grid, #d2d2d2); text-align: left; vertical-align: top; } .ds-facts tr:first-child th, .ds-facts tr:first-child td { border-top: 1.5px solid var(--ink, #0b0b0b); } .ds-facts th { width: 38%; padding-right: 1rem; font-weight: 700; } .ds-facts-sw { display: inline-block; width: 0.8em; height: 0.8em; background: var(--teal, #3f8287); border: 1.5px solid var(--ink, #0b0b0b); vertical-align: -0.04em; }"
+    },
+    {
+      "name": "Questionnaire field and choices",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A numbered question answered on a line (no box, an ink bottom border), and the first question as the key at the size of a form: ruled rows with a drawn radio, the swatch and the price. The chosen row is ink.",
+      "html": "<div class=\"ds-q\"><span class=\"ds-q-n\">2</span><div class=\"ds-q-body\"><label class=\"ds-q-ask\" for=\"ds-q-org\">Which organisation is it for?</label><input id=\"ds-q-org\" type=\"text\" /></div><span class=\"ds-q-n\">1</span><div class=\"ds-q-body\"><span class=\"ds-q-ask\">What do you need?</span><div class=\"ds-choices\"><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-need\" checked /><span class=\"ds-choice-mark\"></span><i class=\"ds-choice-sw\" style=\"background:#3f8287\"></i><b>Flagship report</b><span>from 8,000 €</span></label><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-need\" /><span class=\"ds-choice-mark\"></span><i class=\"ds-choice-sw\" style=\"background:#8ecfd3\"></i><b>EU project kit</b><span>from 7,500 € plus annual fee</span></label></div></div></div>",
+      "css": ".ds-q { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 2rem 0.75rem; align-items: start; font-family: var(--text, 'Epilogue Variable', 'Epilogue', system-ui, sans-serif); color: var(--ink, #0b0b0b); } .ds-q-n { font-family: var(--figure, 'Anton', 'Epilogue Variable', sans-serif); font-size: clamp(3.25rem, 2rem + 4vw, 5.5rem); line-height: 0.8; } .ds-q-body { display: grid; gap: 0.6rem; } .ds-q-ask { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); font-weight: 780; line-height: 1.15; letter-spacing: -0.018em; } .ds-q input[type='text'] { width: 100%; padding: 0.55rem 0 0.5rem; border: 0; border-bottom: 1.5px solid var(--ink, #0b0b0b); border-radius: 0; background: none; color: var(--ink, #0b0b0b); font: inherit; font-size: 1.15rem; line-height: 1.35; } .ds-q input[type='text']:hover { background: var(--wash, #f1f1f1); } .ds-q input[type='text']:focus-visible { outline: 3px solid var(--ink, #0b0b0b); outline-offset: 3px; background: none; } .ds-choices { border-top: 1.5px solid var(--ink, #0b0b0b); } .ds-choice { position: relative; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; column-gap: 0.75rem; min-height: 3.25rem; padding: 0.55rem 0.75rem 0.5rem 0.6rem; border-bottom: 1px solid var(--grid, #d2d2d2); cursor: pointer; } .ds-choice:hover { background: var(--wash, #f1f1f1); } .ds-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .ds-choice-mark { width: 1.15rem; height: 1.15rem; border: 1.5px solid currentColor; border-radius: 50%; } .ds-choice-sw { width: 0.8em; height: 0.8em; border: 1.5px solid var(--ink, #0b0b0b); } .ds-choice b { font-size: 1.1rem; font-weight: 750; letter-spacing: -0.012em; line-height: 1.2; } .ds-choice span:last-child { font-size: 0.95rem; text-align: right; } .ds-choice:has(input:checked) { background: var(--ink, #0b0b0b); color: var(--paper, #fff); } .ds-choice:has(input:checked) .ds-choice-mark { background: radial-gradient(circle, currentColor 0 42%, transparent 46%); } .ds-choice:has(input:checked) .ds-choice-sw { border-color: var(--paper, #fff); } .ds-choice:has(input:focus-visible) { outline: 3px solid var(--ink, #0b0b0b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Header navigation",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Plain Epilogue links. The current page and a hovered link are marked as a chart marks a reading: a 3px ink tick under the label, drawn from the left.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">Report design</a><a href=\"#\">EU project kit</a><a href=\"#\">Studio</a></nav>",
+      "css": ".ds-nav { display: flex; gap: clamp(1.1rem, 2.2vw, 2.1rem); font-family: var(--text, 'Epilogue Variable', 'Epilogue', system-ui, sans-serif); } .ds-nav a { position: relative; display: inline-block; padding-block: 0.55rem; color: var(--ink, #0b0b0b); font-weight: 650; font-size: 1rem; text-decoration: none; } .ds-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.15rem; height: 3px; background: var(--ink, #0b0b0b); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav a:hover::after, .ds-nav a[aria-current='page']::after { transform: scaleX(1); } .ds-nav a:focus-visible { outline: 3px solid var(--ink, #0b0b0b); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Key Figures",
+    "overview": "The studio's trade is making dense figures clear, so this version does it to the studio itself. The site reads as the facts-and-figures spread of a printed report about Think Things: white paper, black ink, a heavy sentence-case heading, then numbers drawn at scale. The price list is a bar chart on one euro axis. The portfolio is a unit chart of numbered squares. Long client relationships are a timeline, a process is a flow of numbered stations, the scope of a package is a row of drawn pictograms, and a case is a fact sheet with numbered plates. Every number is counted at build time from the shared price list and portfolio; none is typed in.\n\nColour is never decoration here. The three brand colours and ink are a key of four series, declared in a bar that stays at the top of the page, and each means one thing on every page. Because two of the colours are too light to stand on white by themselves, every mark carries a fine ink outline, a text label, and a list or table that says the same thing. The page holds no cards, no shadows and no tinted panels: structure comes from axes, hairline gridlines, ruled rows and white space. Controls are ink: a black rectangle for the action, links written as annotations with a leader line.\n\nMovement is plotted, not animated. A figure draws itself once as it enters the view (axis, then marks growing from the axis, then labels) on one ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)), and never again. Nothing counts up, bounces or loops. Readings on hover and focus appear at once. Under reduced motion, without scripts, or if the script is late by 2.5 seconds, every figure is simply there.",
+    "keyCharacteristics": [
+      "White paper and near-black ink; the only tints are two greys for rules and for the row being read.",
+      "Teal, aqua, orange and ink are a data key of four series, the same on every page, and nothing else.",
+      "Every mark has a 1.5px ink outline, a text label and a list or table equivalent.",
+      "Headings in heavy sentence-case Epilogue; Anton only for numerals, their units and a few chart labels.",
+      "Everything is a figure with a numbered caption underneath; photographs are numbered plates.",
+      "A pressable key lights one series on every figure and filters the portfolio; marks can be read off on hover and focus.",
+      "Flat and square: no shadows, no cards, no radius except the circle used as a mark."
+    ],
+    "rules": [
+      {
+        "name": "The Key Rule",
+        "body": "Teal, aqua and orange are data colours and nothing else. Teal is energy, climate and housing; aqua is EU-funded projects; orange is brands and campaigns; ink is identities and handmade. A colour never appears on a button, a heading, a background or an ornament, and never stands for a second meaning. A mark takes its fill from its series and the colour of the text set on it from the same series.",
+        "section": "colors"
+      },
+      {
+        "name": "The Outline Rule",
+        "body": "No meaning is carried by colour alone. Every mark, swatch and pictogram has a 1.5px ink outline, so aqua (1.75:1 on paper) and orange (2.8:1) still hold 3:1 by their edge; every mark has its name beside it; and every chart is also an ordered list, a table or a row of links that reads the same without the drawing.",
+        "section": "colors"
+      },
+      {
+        "name": "The Teal Text Rule",
+        "body": "No text under 24px on teal. White on teal is 4.4:1 and ink on teal is 4.5:1, so only large text holds there: numerals, and units set at 1.5rem (24px) in Anton. A word that would be smaller goes beside the mark, on paper, in ink. A review enforced this; it applies to any filled mark that might take the teal series.",
+        "section": "colors"
+      },
+      {
+        "name": "The Put-out Rule",
+        "body": "When a key entry is pressed, every other series keeps its outline and gives up its fill: the mark turns paper, its labels turn Put-out Ink, and the portfolio hides the groups that are not lit. The squares in the key itself never dim; they are the reference.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hatch Rule",
+        "body": "A price that repeats (per document, per month) is drawn in its series colour hatched at 45 degrees against paper, so it never reads as a smaller project. The hatch is a second channel, with its own legend mark and caption. In the build no hatched bar is long enough to carry its value inside; values on a hatched bar sit beside it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Numerals Rule",
+        "body": "Anton is kept for figures: a numeral, the unit that belongs to it, and the label a chart takes its unit from. It never sets a heading, a button, a link or a sentence. If it is not a number or the name of what the number is measured in, it is Epilogue.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Headings are heavy Epilogue in sentence case with tight tracking (-0.03em and tighter), balanced over their lines. Capitals come only with Anton. There are no tracked uppercase labels in Epilogue anywhere.",
+        "section": "typography"
+      },
+      {
+        "name": "The Counted Rule",
+        "body": "Every numeral on the site is computed from the shared data when the site is built, or is a fact the studio already publishes. A figure that cannot be counted is not drawn; the timeline says in its caption which client it leaves out and why.",
+        "section": "typography"
+      },
+      {
+        "name": "The Figure Rule",
+        "body": "Whatever can be said as a number is drawn as a figure, and every figure carries its caption underneath: \"Figure n.\" in ink, what it shows, how to read it, and its source. Figures are numbered per page; photographs are plates, numbered by case (\"Plate 4.2\").",
+        "section": "layout"
+      },
+      {
+        "name": "The Shared Axis Rule",
+        "body": "Marks that are compared share one scale. All prices sit on one euro axis from zero, grouped by what one price buys (a project, a document, a month); a range is a bar with two ends on a stem from zero; \"from\" is an arrow past the end of the bar. A mark's length is never scaled for effect.",
+        "section": "layout"
+      },
+      {
+        "name": "The One Sheet Rule",
+        "body": "Nothing casts a shadow and nothing is boxed. If two things need separating, use white space, a 1px grid-grey hairline between rows, or a 1.5px ink rule at the head of a list or the foot of the key. A filled or bordered container around content is not part of this system.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Ink Line Rule",
+        "body": "Every drawn thing is outlined in ink at one weight (1.5px), and that same weight is the axis. Emphasis is a heavier line of the same ink (3px for the current page, a focus ring, a hovered link), never a colour, a glow or a fill.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do give every series its one colour from the key and use that colour only for data of that series.",
+      "Do outline every mark, swatch and pictogram in ink at 1.5px, name it in text, and give every chart a list or table that reads the same.",
+      "Do keep text on teal at 24px or larger (numerals, or Anton units at 1.5rem); put anything smaller beside the mark, on paper.",
+      "Do set numerals and their units in Anton capitals and everything else in Epilogue, headings at 800 in sentence case.",
+      "Do put a numbered caption under every figure, with how to read it and its source, and number photographs as plates.",
+      "Do compare marks on one axis from zero, hatch a price that repeats, and draw \"from\" as an arrow past the bar.",
+      "Do draw each figure once as it enters (axis, marks, labels) and show it complete under reduced motion or without scripts.",
+      "Do show state in ink: a swap of ink and paper, the grey wash on the row being read, a 3px line or outline.",
+      "Do count every number from the shared data at build time, and say in the caption what a figure leaves out."
+    ],
+    "donts": [
+      "Don't use teal, aqua or orange for a button, a link, a heading, a background, a border or an ornament.",
+      "Don't let colour carry a meaning by itself, or place aqua or orange on paper without the ink outline.",
+      "Don't set small text on teal, in white or in ink.",
+      "Don't set headings, buttons or sentences in Anton, or track Epilogue out in capitals.",
+      "Don't add shadows, cards, boxed panels, tinted sections, rounded corners or gradients; the only fills are data marks, the ink of a control, and the grey wash of a reading.",
+      "Don't draw a chart whose data is not in the shared data, or type a number in by hand.",
+      "Don't count numerals up, loop, bounce or replay a figure; a figure plots once.",
+      "Don't dim the squares of the key, or let a put-out series lose its outline.",
+      "Don't make a reading the only place a value appears; it is always in the row's text too."
+    ]
+  }
+}

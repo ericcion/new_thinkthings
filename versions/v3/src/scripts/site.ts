@@ -52,6 +52,7 @@ function initKey() {
     if (announce && status) status.textContent = text;
     for (const el of local) el.textContent = on ? `Showing ${on.dataset.count} of ${total}: ${on.dataset.name}.` : '';
     for (const el of document.querySelectorAll<HTMLElement>('[data-key-reset]')) el.hidden = !on;
+    document.dispatchEvent(new CustomEvent('tt:key', { detail: id }));
   };
 
   const set = (id: string) => {
@@ -130,6 +131,7 @@ function initGuides() {
     guide.append(flag);
     chart.style.position = 'relative';
     chart.append(guide);
+    const ticks = Array.from(chart.querySelectorAll<HTMLElement>('[data-ticks] > *'));
 
     const read = (mark: HTMLElement) => {
       const at = Number(mark.dataset.at);
@@ -146,9 +148,17 @@ function initGuides() {
       guide.style.height = `${Math.max(0, bottom - top)}px`;
       flag.textContent = mark.dataset.flag ?? '';
       guide.hidden = false;
+      /* The flag takes the place of any axis label it would otherwise half cover. */
+      const over = flag.getBoundingClientRect();
+      for (const tick of ticks) {
+        const label = tick.getBoundingClientRect();
+        const under = label.right > over.left - 4 && label.left < over.right + 4 && label.bottom > over.top && label.top < over.bottom;
+        tick.style.visibility = under ? 'hidden' : '';
+      }
     };
     const clear = () => {
       guide.hidden = true;
+      for (const tick of ticks) tick.style.visibility = '';
     };
 
     for (const mark of chart.querySelectorAll<HTMLElement>('[data-mark][data-at]')) {
@@ -198,6 +208,15 @@ function initUnits() {
       });
       unit.addEventListener('focus', () => read(unit));
     }
+
+    /* The panel never reads a square the key has put out: it moves to the first one still lit. */
+    const follow = (id: string) => {
+      if (!id || current?.closest<HTMLElement>('[data-series]')?.dataset.series === id) return;
+      const first = chart.querySelector<HTMLElement>(`[data-series="${CSS.escape(id)}"] [data-unit]`);
+      if (first) read(first);
+    };
+    follow(root.dataset.key ?? '');
+    document.addEventListener('tt:key', (event) => follow((event as CustomEvent<string>).detail));
   }
 }
 

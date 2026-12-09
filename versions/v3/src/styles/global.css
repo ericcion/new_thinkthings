@@ -241,10 +241,6 @@ textarea {
   padding-block: var(--section) 0;
 }
 
-.section:last-of-type {
-  padding-bottom: var(--section);
-}
-
 /* A section opens with its heading on the left and one paragraph beside it. */
 .head {
   row-gap: 0.9rem;
@@ -523,6 +519,13 @@ textarea {
   width: 0;
   border-left: var(--line) solid var(--ink);
   pointer-events: none;
+}
+
+/* The guide is read like a gridline: it runs behind every mark, and every word in a chart stands on its own
+   ground above it, so it never strikes through lettering. */
+[data-chart] [data-mark-fill] {
+  position: relative;
+  z-index: 4;
 }
 
 .guide__flag {
