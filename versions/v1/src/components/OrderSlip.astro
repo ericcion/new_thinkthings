@@ -27,10 +27,10 @@ const { heading = 'Start a brief', as: Tag = 'h2' } = Astro.props;
         <legend class="label">What do you need?</legend>
         <ul role="list" class="needs">
           {
-            packs.map((p, i) => (
+            packs.map((p) => (
               <li>
                 <label>
-                  <input type="radio" name="need" value={p.id} data-label={p.name} checked={i === 0} />
+                  <input type="radio" name="need" value={p.id} data-label={p.name} />
                   <span class="needs__name">{p.name}</span>
                   <span class="needs__price nums">
                     {p.price}
@@ -67,10 +67,11 @@ const { heading = 'Start a brief', as: Tag = 'h2' } = Astro.props;
       </div>
 
       <div class="field field--half">
-        <label class="label" for="slip-when">Published</label>
+        <label class="label" for="slip-when">Published <span class="optional">optional</span></label>
         <span class="selectwrap">
           <select id="slip-when" name="when">
-            {timings.map((t) => <option value={t.id} selected={t.id === '3-6'}>{t.label}</option>)}
+            <option value="" selected></option>
+            {timings.map((t) => <option value={t.id}>{t.label}</option>)}
           </select>
         </span>
       </div>
