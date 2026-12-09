@@ -106,7 +106,7 @@
       },
       "price": {
         "displayName": "Price",
-        "purpose": "A price set large on an offer sheet."
+        "purpose": "A price set large on an offer sheet, always on one line: at its own size where its column is wide enough, and measured to the column where it is not."
       },
       "go": {
         "displayName": "Way on",
@@ -131,6 +131,10 @@
       "lead": {
         "displayName": "Lead",
         "purpose": "The one paragraph beside a headline."
+      },
+      "say": {
+        "displayName": "Say",
+        "purpose": "The lead set at the scale of the sheet, from 900px, where it stands under a headline with a list or a price beside it."
       },
       "statement": {
         "displayName": "Statement",

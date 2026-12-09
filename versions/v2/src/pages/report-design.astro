@@ -8,6 +8,7 @@ import Poster, { posterInks } from '../components/Poster.astro';
 import type { Ink } from '../components/Sheet.astro';
 import { cases } from '@shared/data/cases';
 import { measure, ratio } from '../data/anton';
+import { checks } from '../data/checks';
 import { to } from '@shared/data/paths';
 import { packs } from '@shared/data/site';
 
@@ -34,24 +35,40 @@ const steps = [
 
 const uses = ['Print it', 'Share it by email', 'Upload it to your website', 'Turn it into a flipbook', 'Share it on social media'];
 
-const lines: { id: string; ink: Ink; head: string[]; body: string }[] = [
+/* Each package has a sheet: its name as tall as the sheet allows, and what is in it in the column the name
+   leaves (`span` is how many of the twelve columns the name may take). */
+const lines: { id: string; ink: Ink; head: string[]; span: number; body: string; rows: [string, string][] }[] = [
   {
     id: 'templates',
     ink: 'white',
     head: ['Template', 'system'],
+    span: 8,
     body: 'For the documents your own team produces between flagships. We build the templates, write the guide and hand them over. Your briefings, position papers and slides keep looking like yours without a designer on each one.',
+    rows: [
+      ['Programs', 'InDesign, Word and PowerPoint.'],
+      ['Documents', 'Briefings, position papers and presentations.'],
+      ['Usage guide', 'Written by us and handed over with the templates.'],
+    ],
   },
   {
     id: 'accessible-pdf',
     ink: 'black',
     head: ['Accessible', 'PDF'],
+    span: 6,
     body: 'We make the PDF work with screen readers and keyboards, whether we designed the document or someone else did. The European Accessibility Act has applied since 28 June 2025. Whether or not it covers what you publish, some of your readers need it.',
+    rows: checks,
   },
   {
     id: 'retainer',
     ink: 'aqua',
     head: ['Annual', 'retainer'],
+    span: 8,
     body: 'For organisations with a publication calendar. Send us the year’s plan and we agree a monthly pool of work. You get priority and a price that does not move with each job.',
+    rows: [
+      ['Monthly pool', 'An amount of work each month, agreed from your plan for the year.'],
+      ['Priority', 'Your publications come first in our schedule.'],
+      ['Fixed price', 'The same each month, whatever the job.'],
+    ],
   },
 ];
 
@@ -143,14 +160,25 @@ const span = across - (reports.length % across);
     lines.map((l) => {
       const p = pack(l.id);
       return (
-        <section class:list={['sheet', `sheet--${l.ink}`, 'offer']} id={l.id} data-sheet aria-labelledby={`h-${l.id}`}>
-          <FitStack as="h2" id={`h-${l.id}`} class="offer__h" lines={l.head} fill least={0.45} />
-          <div class="offer__text">
-            <p class="lead">{l.body}</p>
-            <p class="small">{p.includes}</p>
-          </div>
+        <section
+          class:list={['sheet', `sheet--${l.ink}`, 'offer', { 'offer--wide': l.span < 8 }]}
+          id={l.id}
+          style={`--span:${l.span};--from:${l.span + 1}`}
+          data-sheet
+          aria-labelledby={`h-${l.id}`}
+        >
+          <FitStack as="h2" id={`h-${l.id}`} class="offer__h" lines={l.head} fill least={l.span < 8 ? 0.4 : 0.45} />
+          <p class="lead offer__text">{l.body}</p>
+          <dl class="rows offer__rows">
+            {l.rows.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
           <div class="offer__buy">
-            <p class="offer__price">
+            <p class="offer__price" style={`--w:${(measure(p.price).w * 1.04).toFixed(3)}`}>
               <span class="price nums">{p.price}</span>
               {p.unit && <span class="credit">{p.unit}</span>}
             </p>
@@ -202,22 +230,65 @@ const span = across - (reports.length % across);
     align-self: start;
   }
 
+  /* A package: its name takes the height the foot leaves, as wide as that height lets it be, and what the
+     package holds is listed in the column beside it, over the price. */
   .offer {
     grid-template-rows: 1fr auto;
     align-content: stretch;
     row-gap: var(--edge);
   }
 
-  .sheet--black.offer :global(.offer__h .fit) {
+  .offer :global(.offer__h) {
+    grid-column: 1 / span var(--span);
+    grid-row: 1;
+  }
+
+  .sheet--black.offer :global(.offer__h .fit),
+  .sheet--black.offer .offer__rows dt {
     color: var(--aqua);
   }
 
+  .offer__rows {
+    grid-column: var(--from) / -1;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  @media (min-width: 900px) {
+    /* In the column over the price, each name stands over what it means. */
+    .offer__rows > div {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.3rem;
+    }
+
+    /* A short name leaves half the sheet: the list keeps the sheet's own columns, names in the first two
+       and what they mean over the price. */
+    .offer--wide .offer__rows {
+      grid-template-columns: subgrid;
+      column-gap: var(--gut);
+    }
+
+    .offer--wide .offer__rows > div {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+
+    .offer--wide .offer__rows dt {
+      grid-column: span 2;
+    }
+
+    .offer--wide .offer__rows dd {
+      grid-column: span 4;
+    }
+  }
+
+  /* What the package is for, said at the size of the sheet. */
   .offer__text {
-    grid-column: 1 / span 6;
+    grid-column: 1 / span 8;
     grid-row: 2;
-    display: grid;
-    gap: 0.9rem;
-    align-content: end;
+    align-self: end;
+    font-size: var(--say);
+    line-height: 1.16;
   }
 
   .offer__buy {
@@ -229,9 +300,20 @@ const span = across - (reports.length % across);
     justify-items: start;
   }
 
+  /* The price stands on one line: at its own size where the column is wide enough, and measured to the
+     column where it is not (--w is its width in em, from the same table the headlines are fitted with). */
+  .offer__buy {
+    container-type: inline-size;
+  }
+
   .offer__price {
     display: grid;
     gap: 0.4rem;
+  }
+
+  .offer__price .price {
+    font-size: min(var(--price), calc(100cqi / var(--w)));
+    white-space: nowrap;
   }
 
   .reports {
@@ -260,6 +342,7 @@ const span = across - (reports.length % across);
     .uses__h,
     .offer :global(.offer__h),
     .offer__text,
+    .offer__rows,
     .offer__buy {
       grid-column: 1 / -1;
       grid-row: auto;
@@ -280,8 +363,13 @@ const span = across - (reports.length % across);
     }
 
     .offer {
-      grid-template-rows: auto auto auto;
+      grid-template-rows: auto;
       row-gap: 1.5rem;
+    }
+
+    .offer__text {
+      font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
+      line-height: 1.3;
     }
 
     .reports {

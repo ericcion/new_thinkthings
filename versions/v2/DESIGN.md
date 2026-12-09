@@ -61,6 +61,12 @@ typography:
     fontWeight: 600
     lineHeight: 1.26
     letterSpacing: "-0.012em"
+  say:
+    fontFamily: "'Epilogue Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+    fontSize: "clamp(1.35rem, 0.3rem + 2.3vw, 2.6rem)"
+    fontWeight: 600
+    lineHeight: 1.16
+    letterSpacing: "-0.012em"
   statement:
     fontFamily: "'Epilogue Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif"
     fontSize: "1.125rem"
@@ -282,13 +288,14 @@ Measured from the token values. Small text needs 4.5:1; large type and non-text 
 ### Hierarchy
 - **Fitted stack** (`display`, Anton 400, line box 0.859em, tracking 0, kerning and ligatures off): every h1 and h2, client names on posters and told cases, the bill of clients, the destinations of the index, the line in the imprint. It has no fixed size: each line is 100cqi divided by its own ink width in em, lines are 2% of the stack's width apart, and the stack is sized by its box in one of three ways (see The Fitted Stack Rule).
 - **Numeral** (`numeral`, Anton, line-height 0.8): the numbers of steps; where a row of steps takes the height a sheet has left they grow to fill it.
-- **Price** (`price`, Anton, 0.95): a price set large on an offer sheet. The price list on the home page sets name and price on one line at clamp(1.9rem, 1.1rem + 2.6vw, 3.6rem).
+- **Price** (`price`, Anton, 0.95): a price set large on an offer sheet, always on one line: at its own size where its column is wide enough, and measured to the column where it is not. The price list on the home page sets name and price on one line at clamp(1.9rem, 1.1rem + 2.6vw, 3.6rem).
 - **Way on** (`go`, Anton, 1.1, 0.01em): a link that leads on, with a 0.12em rule and the arrow.
 - **Button** (`press`, Anton, 1, 0.01em): the label of a block-of-ink button; 1.15rem when small.
 - **Row name** (`row-name`, Anton, 1.02, 0.005em): the name of a specification row or a step. Other Anton labels use the same line (0.95 to 1.02, 0.005em) at sizes local to their sheet.
 - **Tab** (`tab-name`, Anton, 1): the name on a tear-off tab, upright; 1.35rem when the tabs lie down below 900px.
 - **Corner label** (`corner-label`, Anton, 0.02em): "INDEX" and "CLOSE".
 - **Lead** (`lead`, Epilogue 600, 1.26, -0.012em): the one paragraph beside a headline.
+- **Say** (`say`, Epilogue 600, 1.16, -0.012em): the lead set at the scale of the sheet, from 900px, where it stands under a headline with a list or a price beside it: what a flagship report includes, and the three package sheets.
 - **Statement** (`statement`, Epilogue 600, 1.36): the lead of a told case and the text of a numbered step.
 - **Body** (`body`, Epilogue 500, 1.45): running text. Prose is held to 62ch.
 - **Small** (`small`, 1.45): the second line of a row, facts, the imprint, notes under a button.
@@ -355,7 +362,7 @@ Printed matter. Each control looks like something a printer could make: a rule, 
 The bubble logo unaltered at the left (7rem to 8.75rem wide, 5.75rem under 360px), the four links and "Start a brief" at the right in Epilogue 700, all in the sheet's ink with the link rule; the current page has a 0.3em rule. It is part of a page's first sheet and scrolls away with it. Below 860px the links are replaced by the corner label; without scripts they wrap under the logo. A skip link, white on black, lands on the first sheet.
 
 ### Index label and index (signature)
-The script hangs a label reading "INDEX" in the top right corner of every sheet: a block of the sheet's ink, `corner-w` by `corner-h`, flush with the paper's corner, moving with its sheet. Only the first is offered to the keyboard and to assistive technology; the rest repeat it for the eye and the hand. From 860px, where the top line shows its links, the first sheet's label is not shown. Pressing a label drops the index: a black sheet fixed over the whole window, a modal dialog with the wall behind it held still. The four destinations and "Start a brief" are one fitted stack of links in the left eight columns (white, the current page aqua, "Start a brief" orange; hover overprints in white or orange; focus is a 0.25rem orange outline), with the front page, the email address, the cities and the social links as small print at the lower right. "CLOSE" stands in white where the label stood. Focus is kept on the sheet, Escape closes it, and focus returns to the label that opened it.
+The script hangs a label reading "INDEX" in the top right corner of every sheet: a block of the sheet's ink, `corner-w` by `corner-h`, flush with the paper's corner, moving with its sheet. Only the first is in the tab order; the rest repeat it for the eye and the hand, and keep their name because focus returns to them. From 860px, where the top line shows its links, the first sheet's label is not shown. Pressing a label drops the index: a black sheet fixed over the whole window, a modal dialog with the wall behind it held still. The four destinations and "Start a brief" are one fitted stack of links in the left eight columns (white, the current page aqua, "Start a brief" orange; hover overprints in white or orange; focus is a 0.25rem orange outline), with the front page, the email address, the cities and the social links as small print at the lower right. "CLOSE" stands in white where the label stood. Focus is kept on the sheet, Escape closes it, and focus returns to the label that opened it.
 
 ### Tear-off tabs (signature)
 Along the bottom edge of the home page's front sheet and of every closing sheet, bleeding off three sides: "TAKE ONE" in Anton in the first two columns, then six upright tabs, one per package plus "not sure yet", each `tab` tall with its name in Anton and its price in Epilogue 700 at 0.8125rem, reading from the bottom edge up. A dashed perforation runs above the strip and between tabs. A hovered tab is printed solid in the sheet's ink and hangs 0.4rem lower; the tab for the package a page has been about is already inked. Each leads to the brief with that need chosen. Below 900px the tabs lie down as rows at least 3rem tall, name left and price right, and a hovered row moves 0.4rem right.
@@ -369,6 +376,7 @@ Along the bottom edge of the home page's front sheet and of every closing sheet,
 ### Facts, rows and steps
 - **Facts:** label over value in columns at least 9.5rem wide: the label a credit at 800, the value small.
 - **Rows:** a specification as name and meaning side by side (5 and 7 parts), the name in Anton; stacked below 560px. On a list sheet the names share one column as wide as the longest.
+- **Package sheet:** one sheet for one package: its name as a fitted stack that takes the height the foot leaves, in the left eight columns (six when the name is short), what the package holds as rows in the column that is left, and at the foot what it is for, said at sheet scale, with the price and the way on in the last four columns.
 - **Steps:** an ordered list in equal columns: an Anton numeral in the sheet's accent (the ink; orange on black; teal on the white "What happens next" sheet), then a name or a statement. From 900px a row of steps can take the height the sheet has left, the numerals growing to fill it.
 
 ### Inputs / Fields (the brief)

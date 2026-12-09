@@ -1,5 +1,6 @@
 ---
-/* The brief: a sheet with a form on it. Its behaviour is shared by every version (shared/scripts/brief.ts). */
+/* The brief: a sheet with a form on it. Its behaviour is shared by every version (shared/scripts/brief.ts).
+   Nothing is answered for the visitor: a need or a date left open stays open in the email. */
 import FitStack from './FitStack.astro';
 import Go from './Go.astro';
 import type { Ink } from './Sheet.astro';
@@ -26,10 +27,10 @@ const { as = 'h2', ink = 'teal' } = Astro.props;
       <legend class="credit">What do you need?</legend>
       <ul role="list">
         {
-          packs.map((p, i) => (
+          packs.map((p) => (
             <li>
               <label class="need">
-                <input type="radio" name="need" value={p.id} data-label={p.name} checked={i === 0} />
+                <input type="radio" name="need" value={p.id} data-label={p.name} />
                 <span class="need__box">
                   <span class="need__name anton">{p.name}</span>
                   <span class="need__price nums">
@@ -70,9 +71,10 @@ const { as = 'h2', ink = 'teal' } = Astro.props;
     </div>
 
     <div class="field field--half">
-      <label class="credit" for="brief-when">Published</label>
+      <label class="credit" for="brief-when">Published <span class="optional">optional</span></label>
       <select id="brief-when" name="when">
-        {timings.map((t) => <option value={t.id} selected={t.id === '3-6'}>{t.label}</option>)}
+        <option value="" selected></option>
+        {timings.map((t) => <option value={t.id}>{t.label}</option>)}
       </select>
     </div>
 

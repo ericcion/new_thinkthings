@@ -9,6 +9,7 @@ import Told from '../components/Told.astro';
 import BriefForm from '../components/BriefForm.astro';
 import Go from '../components/Go.astro';
 import { GAP, measure, ratio } from '../data/anton';
+import { checks } from '../data/checks';
 import { to } from '@shared/data/paths';
 import { packs, site } from '@shared/data/site';
 
@@ -63,12 +64,6 @@ const told = [
   { slug: 'carolina-herrera', image: 'ch-interactive', rows: ['Sector', 'Working together since', 'Work'], ink: 'teal' },
 ] as const;
 
-const checks = [
-  ['Tagging', 'Headings, lists, tables and figures marked up, so assistive technology knows what each thing is.'],
-  ['Reading order', 'The sequence a screen reader follows, checked page by page.'],
-  ['Alternative text', 'Written descriptions for charts, infographics and photographs.'],
-  ['PDF/UA check', 'A final check against the standard before the file leaves the studio.'],
-];
 ---
 
 <Base title={site.name}>
@@ -200,7 +195,7 @@ const checks = [
         it afterwards costs more.
       </p>
       <p>
-        Accessibility is part of every flagship report we design. You can also send us a document that already
+        An accessible PDF is part of the flagship report package. You can also send us a document that already
         exists.
       </p>
       <p class="access__buy">

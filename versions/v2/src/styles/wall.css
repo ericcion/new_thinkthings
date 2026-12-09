@@ -28,10 +28,15 @@
      the width standing over a blank. A sheet with more on it than that is as long as it needs. */
   --sheet: 100svh;
 
+  /* What a sheet says in a sentence, when that sentence stands at poster scale beside a list or a price. */
+  --say: clamp(1.35rem, 0.3rem + 2.3vw, 2.6rem);
+
+  /* A price set large. */
+  --price: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+
   /* The rule under a link. */
   --rule: 0.14em;
   /* Ink changes at once; paper moves fast and lands square. */
-  --ink-time: 70ms;
   --paper: cubic-bezier(0.16, 0.84, 0.24, 1);
 }
 
@@ -766,7 +771,7 @@ a.bare.print:active {
 }
 
 .split--list .split__lead {
-  font-size: clamp(1.35rem, 0.3rem + 2.3vw, 2.6rem);
+  font-size: var(--say);
   line-height: 1.16;
 }
 
@@ -943,7 +948,7 @@ a.bare.print:active {
 /* A price set large. */
 .price {
   font-family: var(--display);
-  font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+  font-size: var(--price);
   line-height: 0.95;
   text-transform: uppercase;
 }

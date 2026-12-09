@@ -120,12 +120,9 @@ function initIndex() {
     label.setAttribute('aria-expanded', 'false');
     label.setAttribute('aria-controls', 'index');
     label.setAttribute('data-index-toggle', '');
-    /* One label is enough for a keyboard or a screen reader: the first. The rest are the same control
-       repeated for the eye and the hand, sheet after sheet. */
-    if (i > 0) {
-      label.tabIndex = -1;
-      label.setAttribute('aria-hidden', 'true');
-    }
+    /* One label is enough for the tab order: the first. The rest are the same control repeated for the eye
+       and the hand, sheet after sheet; they keep their name, because focus comes back to them on closing. */
+    if (i > 0) label.tabIndex = -1;
     sheet.append(label);
     return label;
   });
