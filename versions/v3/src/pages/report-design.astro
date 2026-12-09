@@ -1,0 +1,677 @@
+---
+import { to } from '@shared/data/paths';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import PriceChart from '../components/PriceChart.astro';
+import Flow from '../components/Flow.astro';
+import Multiple from '../components/Multiple.astro';
+import Picto from '../components/Picto.astro';
+import StartStrip from '../components/StartStrip.astro';
+import Arrow from '../components/Arrow.astro';
+import { pages, portfolio, pricedById } from '../data/figures';
+
+const flagship = pricedById('flagship');
+
+const included = [
+  { picto: 'concept', name: 'Concept', text: 'A cover and sample spreads that set the tone before the full layout starts.' },
+  { picto: 'system', name: 'Editorial system', text: 'Grid, type, colour and chart styles that hold from the first page to the annexes.' },
+  { picto: 'pages', name: `${pages.low} to ${pages.high} pages`, text: 'Layout of the whole manuscript, with its tables, notes and annexes.' },
+  { picto: 'infographic', name: 'Infographics and icons', text: 'Your data and processes, drawn for this report.' },
+  { picto: 'accessible', name: 'Accessible PDF', text: 'Tagged, ordered and described, then checked against PDF/UA.' },
+  { picto: 'screen', name: 'Web version', text: 'A lighter file for screens, with links and bookmarks that work.' },
+  { picto: 'rounds', name: 'Revisions', text: 'Two rounds. Further rounds are priced in the proposal.' },
+];
+
+const steps = [
+  { picto: 'mail', title: 'Brief', text: 'You send the manuscript, or the outline if it is still being written, the data, and the date it has to be out.' },
+  { picto: 'concept', title: 'Concept', text: 'We design the cover and a few sample spreads. You see how the report will look and read before the layout starts.' },
+  { picto: 'pages', title: 'Layout', text: 'We lay out every page and draw the charts, infographics and icons.' },
+  { picto: 'rounds', title: 'Revisions', text: 'Two rounds. You gather your organisation’s comments, we apply them.' },
+  { picto: 'handover', title: 'Final files', text: 'Print file, accessible PDF and web version, checked and delivered.' },
+];
+
+const uses = [
+  { picto: 'print', text: 'Print it' },
+  { picto: 'mail', text: 'Share it by email' },
+  { picto: 'upload', text: 'Upload it to your website' },
+  { picto: 'flipbook', text: 'Turn it into a flipbook' },
+  { picto: 'share', text: 'Share it on social media' },
+];
+
+const lines = [
+  {
+    ...pricedById('templates'),
+    body: 'For the documents your own team produces between flagships. We build the templates, write the guide and hand them over. Your briefings, position papers and slides keep looking like yours without a designer on each one.',
+  },
+  {
+    ...pricedById('accessible-pdf'),
+    body: 'We make the PDF work with screen readers and keyboards, whether we designed the document or someone else did. The European Accessibility Act has applied since 28 June 2025. Whether or not it covers what you publish, some of your readers need it.',
+  },
+  {
+    ...pricedById('retainer'),
+    body: 'For organisations with a publication calendar. Send us the year’s plan and we agree a monthly pool of work. You get priority and a price that does not move with each job.',
+  },
+];
+
+const reports = portfolio.filter((c) => c.group === 'policy');
+
+/* The page range, drawn in sheets of ten pages on an axis that ends where the range ends. */
+const sheet = 10;
+if (pages.low % sheet || pages.high % sheet) throw new Error('The page range no longer divides into sheets of ten.');
+const sheets = Array.from({ length: pages.high / sheet }, (_, i) => ({ upTo: (i + 1) * sheet, base: (i + 1) * sheet <= pages.low }));
+const amount = flagship.price.replace(/^from\s+/i, '');
+---
+
+<Base
+  title="Report design"
+  description="Report design for European associations and companies: annual reports, position papers, magazines and books, with infographics and an accessible PDF. Flagship reports from 8,000 €."
+>
+  <PageHead
+    title="Report design"
+    lead="Annual reports, position papers, magazines and books for organisations whose content is long, technical and full of data. We design them so the argument is easy to find and the evidence is easy to read."
+    image="he-clean-ammonia"
+    alt="Cover and introduction spread of the report Clean Ammonia in the Future Energy System, designed for Hydrogen Europe."
+  >
+    <div class="buy">
+      <p class="buy__price">
+        <span class="unit">from</span>
+        <span class="num">{amount}</span>
+        <span class="buy__unit">for a flagship report</span>
+      </p>
+      <a class="btn" href={to('/start/?need=flagship')}>Start a brief <Arrow /></a>
+    </div>
+  </PageHead>
+
+  <section class="section" aria-labelledby="h-includes" data-series="policy">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="h-includes">What a flagship report includes</h2>
+        <p class="lead">
+          A closed scope, so the price in the proposal is the price on the invoice. The exact figure depends
+          on the length of the report and how much of it is infographics.
+        </p>
+      </div>
+
+      <figure class="fig range" data-figure>
+        <div class="range__frame">
+          <p class="range__read">
+            <span class="num">{pages.low}</span>
+            <span class="unit">to</span>
+            <span class="num">{pages.high}</span>
+            <span class="unit">pages</span>
+          </p>
+          <div class="range__plot">
+            <ol role="list" class="range__sheets" aria-hidden="true" style={`--n:${sheets.length}`}>
+              {
+                sheets.map((s, i) => (
+                  <li class:list={['range__sheet', { 'is-base': s.base }]} style={`--i:${i}`} data-draw="rise">
+                    <svg viewBox="0 0 40 52" preserveAspectRatio="none" focusable="false">
+                      <path class="range__paper" d="M1 1h27l11 11v39H1z" />
+                      <path class="range__fold" d="M28 1v11h11" />
+                    </svg>
+                  </li>
+                ))
+              }
+            </ol>
+            <div class="range__rule" data-draw="axis" aria-hidden="true"></div>
+            <ol role="list" class="range__ticks tnum" aria-hidden="true" style={`--n:${sheets.length}`} data-draw="label">
+              <li class="range__zero">0</li>
+              {sheets.map((s) => <li class:list={{ 'is-end': s.upTo === pages.low || s.upTo === pages.high }}>{s.upTo}</li>)}
+            </ol>
+          </div>
+        </div>
+        <figcaption class="cap">
+          <b>Figure 1.</b>{' '}
+          The length a flagship report covers: {pages.low} to {pages.high} pages. One sheet stands for {sheet} pages.
+          The filled sheets are the first {pages.low}; the open ones are the pages up to {pages.high}.
+          <span class="src">Source: the price list of Think Things.</span>
+        </figcaption>
+      </figure>
+
+      <table class="facts scope">
+        <caption class="cap">
+          <b>Table 1.</b>{' '}
+          The {included.length} parts of a flagship report.
+        </caption>
+        <tbody>
+          {
+            included.map((row) => (
+              <tr>
+                <td class="scope__picto"><Picto name={row.picto} size="2.75rem" /></td>
+                <th scope="row">{row.name}</th>
+                <td>{row.text}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-steps">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="h-steps">From manuscript to final files</h2>
+      </div>
+      <Flow
+        n={2}
+        series="policy"
+        steps={steps}
+        caption={`The ${steps.length} steps of a flagship report, in the order they happen.`}
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-uses" data-series="policy">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="h-uses">One file does not end at the PDF</h2>
+        <p class="lead">With the same report you can:</p>
+      </div>
+      <figure class="fig fan" data-figure>
+        <div class="fan__frame">
+          <p class="fan__source" data-draw="rise">
+            <Picto name="file" size="clamp(4.5rem, 3rem + 6vw, 8rem)" />
+            <span>One report</span>
+          </p>
+          <span class="fan__stem" data-draw="mark" aria-hidden="true"></span>
+          <ul role="list" class="fan__uses">
+            {
+              uses.map((u, i) => (
+                <li style={`--i:${i}`}>
+                  <span class="fan__branch" data-draw="mark" aria-hidden="true" />
+                  <span class="fan__use">
+                    <span class="fan__picto" data-draw="rise"><Picto name={u.picto} size="clamp(2.5rem, 2rem + 1.6vw, 3.5rem)" /></span>
+                    <span>{u.text}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <figcaption class="cap">
+          <b>Figure 3.</b>{' '}
+          One report and the {uses.length} things you can do with it once it is finished.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-beyond">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="h-beyond">Beyond the flagship</h2>
+        <p class="lead">
+          Three more ways to work with us on what you publish, on the same euro axis as the flagship report.
+        </p>
+      </div>
+
+      <PriceChart
+        n={4}
+        id="lines"
+        only={['flagship', ...lines.map((l) => l.id)]}
+        caption="The four packages for organisations that publish, in euros, on one axis."
+      />
+
+      <div class="lines">
+        {
+          lines.map((l) => (
+            <article class="grid line" id={l.id} data-series={l.series}>
+              <div class="line__head">
+                <h3><span class="sw" aria-hidden="true" /> {l.name}</h3>
+                <p class="line__price">
+                  <span class="num">{l.price}</span>
+                  {l.unit && <span class="line__unit">{l.unit}</span>}
+                </p>
+              </div>
+              <div class="line__body">
+                <p class="lead">{l.body}</p>
+                <p class="line__includes">{l.includes}</p>
+              </div>
+              <a class="note line__go" href={to(`/start/?need=${l.id}`)}>
+                Start a brief<span class="visually-hidden">: {l.name}</span>
+                <Arrow />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-reports">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="h-reports">Reports in the portfolio</h2>
+        <p class="lead">Associations in Brussels that have published with us, some of them for years.</p>
+      </div>
+      <ul role="list" class="reports">
+        {
+          reports.map((item) => (
+            <li>
+              <Multiple item={item} level="h3" sizes="(min-width: 1000px) 18vw, (min-width: 560px) 46vw, 92vw" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <StartStrip need="flagship" />
+</Base>
+
+<style>
+  .buy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2rem;
+    margin-top: 0.5rem;
+  }
+
+  .buy__price {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: start;
+    justify-content: start;
+    column-gap: 0.5rem;
+  }
+
+  .buy__price .unit {
+    padding-top: 0.3em;
+    font-size: 1.25rem;
+  }
+
+  .buy__price .num {
+    font-size: var(--num-l);
+    line-height: 0.9;
+  }
+
+  .buy__unit {
+    grid-column: 1 / -1;
+    margin-top: 0.4rem;
+    font-weight: 650;
+  }
+
+  /* Figure 1. The page range, in sheets of ten on an axis. */
+  .range__frame {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: end;
+  }
+
+  .range__read {
+    grid-column: 1 / span 4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .range__read .num {
+    font-size: var(--num-xl);
+    line-height: 0.84;
+  }
+
+  .range__read .unit {
+    font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem);
+  }
+
+  .range__plot {
+    grid-column: 5 / -1;
+  }
+
+  .range__sheets,
+  .range__ticks {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .range__sheets {
+    align-items: end;
+    padding-inline: 0.25rem;
+  }
+
+  .range__sheet {
+    padding-inline: clamp(0.15rem, 0.6vw, 0.5rem);
+    transform-origin: 50% 100%;
+  }
+
+  .range__sheet svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 40 / 52;
+    overflow: visible;
+  }
+
+  .range__paper {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: miter;
+  }
+
+  .range__sheet.is-base .range__paper {
+    fill: var(--c);
+  }
+
+  .range__fold {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .range__rule {
+    height: var(--line);
+    margin-top: 0.6rem;
+    background: var(--ink);
+    transform-origin: 0 50%;
+  }
+
+  .range__ticks {
+    padding-top: 0.45rem;
+    color: var(--ink-2);
+    font-size: 0.8rem;
+  }
+
+  .range__ticks li {
+    position: relative;
+    text-align: right;
+    padding-right: 0.1rem;
+  }
+
+  .range__ticks li::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -0.45rem;
+    width: 1px;
+    height: 0.35rem;
+    background: var(--ink);
+  }
+
+  .range__ticks {
+    position: relative;
+  }
+
+  .range__ticks .range__zero {
+    position: absolute;
+    left: 0;
+    top: 0.45rem;
+    padding: 0 0 0 0.1rem;
+    text-align: left;
+  }
+
+  .range__ticks .range__zero::before {
+    left: 0;
+    right: auto;
+  }
+
+  .range__ticks li.is-end {
+    color: var(--ink);
+    font-weight: 750;
+  }
+
+  /* Table 1. The scope, one pictogram a row. */
+  .scope {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .scope td,
+  .scope th {
+    vertical-align: middle;
+    padding-block: 0.8rem;
+  }
+
+  .scope .scope__picto {
+    width: 4.25rem;
+    padding-right: 1rem;
+  }
+
+  .scope th {
+    width: 26%;
+    font-size: var(--h3);
+    font-weight: 780;
+    letter-spacing: -0.018em;
+    line-height: 1.15;
+  }
+
+  .scope td:last-child {
+    font-size: 1.05rem;
+  }
+
+  /* Figure 3. One file, fanned out into its uses. */
+  .fan__frame {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(2.5rem, 1fr) minmax(0, 7fr);
+    align-items: center;
+  }
+
+  .fan__source {
+    display: grid;
+    justify-items: start;
+    gap: 0.9rem;
+    font-size: var(--h2);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+
+  .fan__stem {
+    height: var(--line);
+    background: var(--ink);
+    transform-origin: 0 50%;
+  }
+
+  .fan__uses {
+    margin: 0;
+  }
+
+  .fan__uses li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(4rem, 3.2rem + 2.4vw, 5.5rem);
+  }
+
+  /* The trunk of the tree: from the middle of the first use to the middle of the last. */
+  .fan__uses li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--line);
+    background: var(--ink);
+  }
+
+  .fan__uses li:first-child::before {
+    top: 50%;
+  }
+
+  .fan__uses li:last-child::before {
+    bottom: calc(50% - var(--line));
+  }
+
+  .fan__branch {
+    flex: none;
+    width: clamp(1.5rem, 4vw, 3.5rem);
+    height: var(--line);
+    background: var(--ink);
+    transform-origin: 0 50%;
+  }
+
+  .fan__picto {
+    display: flex;
+    transform-origin: 50% 100%;
+  }
+
+  .fan__use {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 1.6vw, 1.25rem);
+    padding-left: 0.9rem;
+    font-size: clamp(1.25rem, 1rem + 1.5vw, 2.2rem);
+    font-weight: 780;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  /* The other lines of work. */
+  .lines {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: var(--line) solid var(--ink);
+  }
+
+  .line {
+    row-gap: 1.25rem;
+    align-items: start;
+    padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-bottom: 1px solid var(--grid);
+  }
+
+  .line__head {
+    grid-column: 1 / span 4;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .line__head h3 {
+    font-size: var(--h3);
+  }
+
+  .line__price {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .line__price .num {
+    font-size: var(--num-m);
+    line-height: 1;
+  }
+
+  .line__unit {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+
+  .line__body {
+    grid-column: 5 / span 6;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .line__includes {
+    max-width: 52ch;
+    color: var(--ink-2);
+  }
+
+  .line__go {
+    grid-column: 11 / -1;
+    justify-self: end;
+    white-space: nowrap;
+  }
+
+  /* An anchor that was followed marks its line with a thicker rule. */
+  .line:target {
+    box-shadow: inset 0 3px 0 var(--ink);
+  }
+
+  .reports {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2rem var(--gap);
+    margin: 0;
+  }
+
+  @media (max-width: 1000px) {
+    .range__read,
+    .range__plot,
+    .line__head,
+    .line__body,
+    .line__go {
+      grid-column: 1 / -1;
+    }
+
+    .line__go {
+      justify-self: start;
+    }
+
+    .reports {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .scope th {
+      width: 34%;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .fan__frame {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+    }
+
+    .fan__source {
+      grid-auto-flow: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Turned on its side, the stem runs down from the file to the uses. */
+    .fan__stem {
+      width: var(--line);
+      height: 1.75rem;
+      margin-left: 1.5rem;
+      transform-origin: 50% 0;
+    }
+
+    .fan__uses {
+      margin-left: 1.5rem;
+    }
+
+    .fan__uses li:first-child::before {
+      top: 0;
+    }
+
+    /* The table becomes a list: pictogram and name on one line, the description under them. */
+    .scope tr {
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+      align-items: center;
+      padding-block: 0.8rem;
+      border-top: 1px solid var(--grid);
+    }
+
+    .scope tr:first-child {
+      border-top: var(--line) solid var(--ink);
+    }
+
+    .scope td,
+    .scope th,
+    .scope tr:first-child td,
+    .scope tr:first-child th {
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+
+    .scope td:last-child,
+    .scope tr:first-child td:last-child {
+      grid-column: 1 / -1;
+      padding-top: 0.5rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .reports {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

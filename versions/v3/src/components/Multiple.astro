@@ -1,0 +1,108 @@
+---
+/* One of the small multiples: a project as a numbered plate, the same size as every other. */
+import { to } from '@shared/data/paths';
+import { Image } from 'astro:assets';
+import { img } from '@shared/data/images';
+import type { Case } from '@shared/data/cases';
+import { plateOf } from '../data/figures';
+
+interface Props {
+  item: Case;
+  level?: 'h2' | 'h3' | 'h4';
+  sizes?: string;
+  eager?: boolean;
+}
+
+const { item, level: Tag = 'h3', sizes = '(min-width: 900px) 24vw, (min-width: 560px) 46vw, 92vw', eager = false } = Astro.props;
+const plate = item.images[0];
+const figure = plateOf(item.slug);
+---
+
+<a class="multi" href={to(`/work/${item.slug}/`)} data-series={item.group}>
+  <span class="multi__plate">
+    <Image
+      src={img(plate.file)}
+      alt=""
+      width={720}
+      height={540}
+      fit="cover"
+      widths={[360, 540, 720]}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+    />
+  </span>
+  <span class="multi__cap">
+    <span class="multi__n tnum"><span class="sw" aria-hidden="true"></span> Plate {figure}</span>
+    <Tag class="multi__client">{item.client}</Tag>
+    <span class="multi__kind">{item.kind}</span>
+  </span>
+</a>
+
+<style>
+  .multi {
+    display: grid;
+    gap: 0.7rem;
+    align-content: start;
+    text-decoration: none;
+  }
+
+  .multi__plate {
+    display: block;
+    overflow: hidden;
+    background: var(--wash);
+  }
+
+  .multi__plate :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: scale 0.6s var(--ease);
+  }
+
+  .multi:hover .multi__plate :global(img) {
+    scale: 1.03;
+  }
+
+  .multi__cap {
+    display: grid;
+    gap: 0.12rem;
+  }
+
+  .multi__n {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--ink-2);
+    font-size: 0.8rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .multi__client {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-decoration: underline transparent;
+    text-decoration-thickness: var(--line);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.12s linear;
+  }
+
+  .multi:hover .multi__client,
+  .multi:focus-visible .multi__client {
+    text-decoration-color: currentColor;
+  }
+
+  .multi__kind {
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .multi:hover .multi__plate :global(img) {
+      scale: 1;
+    }
+  }
+</style>

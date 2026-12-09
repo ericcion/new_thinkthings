@@ -1,0 +1,251 @@
+---
+/* How long the long relationships are. Only clients whose case states the year it began are drawn;
+   each bar starts in that year and is still open today. */
+import { to } from '@shared/data/paths';
+import { forSome, since } from '../data/figures';
+
+interface Props {
+  n: number;
+}
+
+const { n } = Astro.props;
+const now = new Date().getFullYear();
+const first = Math.min(...since.map((s) => s.year)) - 1;
+const span = now - first;
+const ticks: number[] = [];
+for (let y = first + 1; y <= now; y += 1) ticks.push(y);
+const at = (year: number) => (year - first) / span;
+---
+
+<figure class="fig tline" data-figure data-chart>
+  <div class="tline__frame">
+    <div class="tline__plotarea">
+      <div class="tline__grid" aria-hidden="true" style={`--steps:${span}`} data-plot></div>
+      <ol role="list" class="tline__rows">
+        {
+          since.map((s, i) => (
+            <li class="trow" data-series={s.item.group}>
+              <a
+                class="trow__link"
+                href={to(`/work/${s.item.slug}/`)}
+                data-mark
+                data-at={at(s.year)}
+                data-flag={String(s.year)}
+              >
+                <span class="trow__label">
+                  <span class="trow__name">{s.item.client}</span>
+                  <span class="trow__kind">{s.item.kind}</span>
+                </span>
+                <span class="trow__plot" style={`--from:${at(s.year)}; --i:${i}`}>
+                  <span class="trow__bar" data-draw="mark" data-mark-fill>
+                    <span class="trow__since" data-draw="label">
+                      <span class="unit">since</span> <span class="num">{s.year}</span>
+                    </span>
+                  </span>
+                  <svg class="trow__on" viewBox="0 0 30 16" aria-hidden="true" focusable="false" data-draw="label">
+                    <path d="M1 8h26M21 2l6 6-6 6" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="tline__axis" aria-hidden="true">
+      <div class="tline__rule" data-axis="bottom" data-draw="axis"></div>
+      <div class="tline__ticks" data-draw="label">
+        {
+          ticks.map((y) => (
+            <span class:list={['tnum', { 'is-minor': (now - y) % 2 === 1 }]} style={`left:${at(y) * 100}%`}>
+              {y === now ? 'today' : y}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <figcaption class="cap">
+    <b>Figure {n}.</b>{' '}
+    Clients whose case states the year we started working together. Each bar begins in that year and is
+    still open.
+    {
+      forSome.map((f) => (
+        <>
+          {' '}
+          <a href={to(`/work/${f.item.slug}/`)}>{f.item.client}</a> has worked with us for{' '}
+          {f.length.toLowerCase()}; its case gives no first year, so it is not drawn.
+        </>
+      ))
+    }
+    <span class="src">Source: the case records on this site.</span>
+  </figcaption>
+</figure>
+
+<style>
+  .tline {
+    --bar-h: clamp(2.25rem, 1.6rem + 1.5vw, 3rem);
+  }
+
+  .tline__plotarea {
+    position: relative;
+  }
+
+  .tline__grid {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--label-w) + var(--gap));
+    right: 1.9rem;
+    background: linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / calc(100% / var(--steps)) 100%;
+    border-right: 1px solid var(--grid);
+    pointer-events: none;
+  }
+
+  .tline__rows {
+    position: relative;
+    margin: 0;
+  }
+
+  .trow__link {
+    display: grid;
+    grid-template-columns: var(--label-w) minmax(0, 1fr);
+    column-gap: var(--gap);
+    align-items: center;
+    padding-block: 0.8rem;
+    text-decoration: none;
+  }
+
+  .trow__link:hover,
+  .trow__link:focus-visible {
+    background: linear-gradient(to right, transparent var(--label-w), var(--wash) var(--label-w));
+  }
+
+  .trow__label {
+    display: grid;
+    gap: 0.1rem;
+    color: var(--label, var(--ink));
+  }
+
+  .trow__name {
+    font-size: 1.12rem;
+    font-weight: 780;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .trow__kind {
+    color: var(--label, var(--ink-2));
+    font-size: 0.85rem;
+    line-height: 1.3;
+  }
+
+  .trow__plot {
+    display: flex;
+    align-items: center;
+    height: var(--bar-h);
+  }
+
+  .trow__bar {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    margin-left: calc(var(--from) * (100% - 1.9rem));
+    padding-inline: 0.7rem;
+    border: var(--line) solid var(--ink);
+    background: var(--c);
+    color: var(--on-c);
+    white-space: nowrap;
+  }
+
+  .trow__since {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .trow__since .unit {
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+
+  .trow__since .num {
+    font-size: var(--num-m);
+    line-height: 1;
+  }
+
+  .trow__on {
+    flex: none;
+    width: 1.9rem;
+    height: 1rem;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+
+  .tline__axis {
+    margin-left: calc(var(--label-w) + var(--gap));
+    margin-right: 1.9rem;
+  }
+
+  .tline__rule {
+    height: var(--line);
+    background: var(--ink);
+  }
+
+  .tline__ticks {
+    position: relative;
+    height: 1.5rem;
+  }
+
+  .tline__ticks span {
+    position: absolute;
+    top: 0.4rem;
+    translate: -50% 0;
+    color: var(--ink-2);
+    font-size: 0.8rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .tline__ticks span:last-child {
+    translate: -100% 0;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  @media (max-width: 1100px) {
+    .tline__ticks .is-minor {
+      display: none;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .tline {
+      --label-w: 0px;
+      --gap: 0px;
+    }
+
+    .trow__link {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.4rem;
+    }
+
+    .trow__link:hover,
+    .trow__link:focus-visible {
+      background: none;
+    }
+
+    .trow__label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.1rem 0.6rem;
+      padding-bottom: 0.3rem;
+      background: var(--paper);
+    }
+  }
+</style>

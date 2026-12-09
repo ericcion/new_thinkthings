@@ -1,0 +1,232 @@
+---
+import { to } from '@shared/data/paths';
+import { Image } from 'astro:assets';
+import logo from '@shared/assets/brand/logo-think-things.png';
+import Arrow from './Arrow.astro';
+import { nav } from '@shared/data/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href={to('/')} aria-label="Think Things, home">
+      <Image src={logo} alt="" width={242} height={104} loading="eager" />
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path class="menu-toggle__open" d="M1 4h14M1 8h14M1 12h14"></path>
+        <path class="menu-toggle__close" d="M2.5 2.5l11 11M13.5 2.5l-11 11"></path>
+      </svg>
+      <span>Menu</span>
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="Main" data-menu>
+      <ul role="list">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a class="btn btn--small cta" href={to('/start/')} data-action="start">
+      Start a brief <Arrow />
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 30;
+    background: var(--paper);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.4vw, 2.25rem);
+    padding-block: clamp(0.8rem, 1.5svh, 1.15rem) clamp(0.6rem, 1.2svh, 0.9rem);
+  }
+
+  .logo {
+    flex: none;
+    display: block;
+    width: clamp(6.4rem, 8vw, 7.4rem);
+  }
+
+  .logo img {
+    width: 100%;
+    height: auto;
+  }
+
+  .nav {
+    margin-left: auto;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: clamp(1.1rem, 2.2vw, 2.1rem);
+    margin: 0;
+  }
+
+  /* The page you are on is marked the way a chart marks a reading: a tick under the label. */
+  .nav a {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.55rem;
+    font-weight: 650;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  .nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.15rem;
+    height: 3px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .nav a:hover::after,
+  .nav a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .cta {
+    flex: none;
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    margin-left: auto;
+    padding: 0.4rem 0.7rem;
+    border: var(--line) solid var(--ink);
+    background: var(--paper);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  .menu-toggle svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+  }
+
+  .menu-toggle__close,
+  .menu-toggle[aria-expanded='true'] .menu-toggle__open {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle__close {
+    display: inline;
+  }
+
+  .menu-toggle[aria-expanded='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  @media (max-width: 860px) {
+    :global(.js) .menu-toggle {
+      display: inline-flex;
+    }
+
+    .bar {
+      flex-wrap: wrap;
+      row-gap: 0;
+    }
+
+    .nav {
+      order: 5;
+      flex: 0 0 100%;
+      margin: 0;
+    }
+
+    :global(.js) .nav:not([data-open]) {
+      display: none;
+    }
+
+    .nav ul {
+      flex-direction: column;
+      gap: 0;
+      padding-block: 0.6rem 0.4rem;
+    }
+
+    .nav li + li {
+      border-top: 1px solid var(--grid);
+    }
+
+    .nav a {
+      display: flex;
+      align-items: center;
+      min-height: 3rem;
+      font-size: 1.15rem;
+      font-weight: 750;
+    }
+
+    .nav a::after {
+      display: none;
+    }
+
+    .nav a[aria-current='page'] {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+    }
+
+    /* Without scripts the links simply stay in view. */
+    :global(html:not(.js)) .cta {
+      margin-left: auto;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .bar {
+      gap: 0.6rem;
+    }
+
+    .cta :global(svg) {
+      display: none;
+    }
+  }
+
+  /* The narrowest phones: the menu button keeps its drawing, and its word goes to screen readers only. */
+  @media (max-width: 360px) {
+    .menu-toggle span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .menu-toggle {
+      gap: 0;
+    }
+
+    .cta {
+      padding-inline: 0.6rem;
+      font-size: 0.9rem;
+    }
+  }
+</style>

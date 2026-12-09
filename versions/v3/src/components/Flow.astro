@@ -1,0 +1,169 @@
+---
+/* A process as a flow diagram: numbered stations on one line, read left to right.
+   It is an ordered list, so it reads the same without the drawing. */
+import Picto from './Picto.astro';
+
+interface Props {
+  n: number;
+  caption: string;
+  steps: { title?: string; text: string; picto?: string }[];
+  /** The colour of the key these steps belong to, if any. */
+  series?: string;
+  /** Heading level of a step's title. */
+  level?: 'h3' | 'h4';
+}
+
+const { n, caption, steps, series, level: Tag = 'h3' } = Astro.props;
+---
+
+<figure class="fig flow" data-figure data-series={series}>
+  <ol role="list" class="flow__steps" style={`--n:${steps.length}`}>
+    {
+      steps.map((s, i) => (
+        <li class="flow__step" style={`--i:${i}`}>
+          <span class="flow__track" aria-hidden="true">
+            <span class="flow__node num" data-draw="rise">{i + 1}</span>
+            <span class="flow__line" data-draw="mark" />
+          </span>
+          <span class="flow__body">
+            {s.picto && <Picto name={s.picto} size="2.75rem" />}
+            {s.title && <Tag class="flow__title">{s.title}</Tag>}
+            <p>{s.text}</p>
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption class="cap">
+    <b>Figure {n}.</b>{' '}
+    {caption}
+  </figcaption>
+</figure>
+
+<style>
+  .flow__steps {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .flow__step {
+    display: grid;
+    align-content: start;
+    gap: 1.1rem;
+    min-width: 0;
+  }
+
+  .flow__track {
+    display: flex;
+    align-items: center;
+  }
+
+  .flow__node {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: var(--line) solid var(--ink);
+    border-radius: 50%;
+    background: var(--c, var(--paper));
+    color: var(--on-c, var(--ink));
+    font-size: 1.7rem;
+    line-height: 1;
+    padding-top: 0.08em;
+  }
+
+  .flow__line {
+    flex: 1;
+    height: var(--line);
+    background: var(--ink);
+  }
+
+  /* The last station ends the line with an arrowhead. */
+  .flow__step:last-child .flow__line {
+    position: relative;
+    flex: 0 0 2.5rem;
+  }
+
+  .flow__step:last-child .flow__line::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-top: var(--line) solid var(--ink);
+    border-right: var(--line) solid var(--ink);
+    translate: 0 -50%;
+    rotate: 45deg;
+  }
+
+  .flow__body {
+    display: grid;
+    justify-items: start;
+    gap: 0.45rem;
+    padding-right: clamp(0.9rem, 2vw, 1.75rem);
+  }
+
+  .flow__title {
+    font-size: 1.18rem;
+    font-weight: 780;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .flow__body p {
+    max-width: 30ch;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  /* Narrow: the line runs down the page instead of across it. */
+  @media (max-width: 860px) {
+    .flow__steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .flow__step {
+      grid-template-columns: 3.25rem minmax(0, 1fr);
+      column-gap: 1rem;
+      gap: 0 1rem;
+    }
+
+    .flow__track {
+      flex-direction: column;
+      align-self: stretch;
+    }
+
+    .flow__line {
+      width: var(--line);
+      height: auto;
+      min-height: 1.25rem;
+    }
+
+    .flow__step:last-child .flow__line {
+      flex: 0 0 1.5rem;
+    }
+
+    .flow__step:last-child .flow__line::after {
+      top: auto;
+      bottom: 0;
+      right: 50%;
+      translate: 50% 0;
+      rotate: 135deg;
+    }
+
+    .flow__body {
+      padding: 0.6rem 0 1.5rem;
+    }
+
+    .flow__body p {
+      max-width: 46ch;
+    }
+  }
+
+  :global(.plot) .flow:not([data-drawn]) .flow__line {
+    transform-origin: left top;
+  }
+</style>

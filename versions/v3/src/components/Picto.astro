@@ -1,0 +1,266 @@
+---
+/* Pictograms, drawn for this site on one 48 unit grid: an ink line of one weight, and one flat
+   fill that takes the colour of the series it belongs to. */
+interface Props {
+  name: string;
+  size?: string;
+}
+
+const { name, size = '3.5rem' } = Astro.props;
+---
+
+<svg
+  class="picto"
+  viewBox="0 0 48 48"
+  aria-hidden="true"
+  focusable="false"
+  style={`width:${size};height:${size}`}
+  data-picto={name}
+>
+  {
+    name === 'person' && (
+      <>
+        <path class="f" d="M10 44c0-10 5-17 14-17s14 7 14 17z" />
+        <circle class="p" cx="24" cy="14" r="8" />
+      </>
+    )
+  }
+  {
+    name === 'identity' && (
+      <>
+        <rect class="f" x="6" y="16" width="24" height="24" />
+        <circle class="p" cx="30" cy="18" r="12" />
+      </>
+    )
+  }
+  {
+    name === 'templates' && (
+      <>
+        <rect class="p" x="10" y="5" width="28" height="38" />
+        <rect class="f" x="10" y="5" width="28" height="10" />
+        <path class="l" d="M15 23h18M15 29h18M15 35h11" />
+      </>
+    )
+  }
+  {
+    name === 'poster' && (
+      <>
+        <rect class="p" x="9" y="4" width="30" height="40" />
+        <circle class="f" cx="24" cy="19" r="9" />
+        <path class="l" d="M15 34h18M15 39h10" />
+      </>
+    )
+  }
+  {
+    name === 'rollup' && (
+      <>
+        <rect class="f" x="15" y="4" width="18" height="34" />
+        <path class="l" d="M20 12h8M20 17h8" />
+        <path class="l" d="M24 38v5M10 43h28" />
+      </>
+    )
+  }
+  {
+    name === 'brochure' && (
+      <>
+        <path class="p" d="M5 11l13-5v31L5 42z" />
+        <path class="f" d="M18 6l12 5v31l-12-5z" />
+        <path class="p" d="M30 11l13-5v31l-13 5z" />
+      </>
+    )
+  }
+  {
+    name === 'website' && (
+      <>
+        <rect class="p" x="4" y="8" width="40" height="32" />
+        <path class="l" d="M4 16h40" />
+        <rect class="f" x="9" y="21" width="16" height="14" />
+        <path class="l" d="M30 23h9M30 28h9M30 33h5" />
+      </>
+    )
+  }
+  {
+    name === 'concept' && (
+      <>
+        <rect class="p" x="20" y="6" width="22" height="30" />
+        <rect class="f" x="6" y="12" width="22" height="30" />
+        <path class="l" d="M11 19h12M11 24h7" />
+      </>
+    )
+  }
+  {
+    name === 'system' && (
+      <>
+        <rect class="p" x="6" y="6" width="36" height="36" />
+        <rect class="f" x="6" y="6" width="12" height="36" />
+        <path class="l" d="M18 6v36M30 6v36M6 18h36M6 30h36" />
+      </>
+    )
+  }
+  {
+    name === 'pages' && (
+      <>
+        <rect class="p" x="16" y="5" width="26" height="32" />
+        <rect class="p" x="11" y="9" width="26" height="32" />
+        <rect class="f" x="6" y="13" width="26" height="32" />
+      </>
+    )
+  }
+  {
+    name === 'infographic' && (
+      <>
+        <rect class="p" x="8" y="24" width="8" height="18" />
+        <rect class="f" x="20" y="10" width="8" height="32" />
+        <rect class="p" x="32" y="18" width="8" height="24" />
+        <path class="l" d="M4 42h40" />
+      </>
+    )
+  }
+  {
+    name === 'accessible' && (
+      <>
+        <path class="p" d="M9 4h20l10 10v30H9z" />
+        <path class="l" d="M29 4v10h10" />
+        <circle class="f" cx="24" cy="29" r="9" />
+        <path class="k" d="M19.5 29.5l3.3 3.3 6-7" />
+      </>
+    )
+  }
+  {
+    name === 'screen' && (
+      <>
+        <rect class="p" x="4" y="7" width="40" height="27" />
+        <rect class="f" x="17" y="12" width="14" height="17" />
+        <path class="l" d="M24 34v7M14 41h20" />
+      </>
+    )
+  }
+  {
+    name === 'rounds' && (
+      <>
+        <circle class="f" cx="24" cy="24" r="8" />
+        <path class="l" d="M8 21a16.5 16.5 0 0 1 30-6" />
+        <path class="l" d="M38 6v9h-9" />
+        <path class="l" d="M40 27a16.5 16.5 0 0 1-30 6" />
+        <path class="l" d="M10 42v-9h9" />
+      </>
+    )
+  }
+  {
+    name === 'calendar' && (
+      <>
+        <rect class="p" x="6" y="9" width="36" height="33" />
+        <rect class="f" x="6" y="9" width="36" height="10" />
+        <path class="l" d="M15 4v9M33 4v9" />
+        <path class="l" d="M13 27h5M22 27h5M31 27h5M13 34h5M22 34h5" />
+      </>
+    )
+  }
+  {
+    name === 'file' && (
+      <>
+        <path class="f" d="M9 4h20l10 10v30H9z" />
+        <path class="p" d="M29 4l10 10H29z" />
+        <path class="k" d="M15 24h18M15 30h18M15 36h10" />
+      </>
+    )
+  }
+  {
+    name === 'print' && (
+      <>
+        <rect class="p" x="13" y="4" width="22" height="12" />
+        <rect class="f" x="5" y="16" width="38" height="18" />
+        <rect class="p" x="13" y="28" width="22" height="16" />
+        <path class="l" d="M18 34h12M18 39h8" />
+      </>
+    )
+  }
+  {
+    name === 'mail' && (
+      <>
+        <rect class="f" x="5" y="10" width="38" height="28" />
+        <path class="k" d="M5 11l19 15 19-15" />
+      </>
+    )
+  }
+  {
+    name === 'upload' && (
+      <>
+        <rect class="p" x="4" y="8" width="40" height="32" />
+        <path class="l" d="M4 16h40" />
+        <circle class="f" cx="24" cy="28" r="8" />
+        <path class="k" d="M24 32v-8M20.5 27l3.5-3.5 3.5 3.5" />
+      </>
+    )
+  }
+  {
+    name === 'flipbook' && (
+      <>
+        <path class="p" d="M4 10h20v30H4z" />
+        <path class="f" d="M24 10c6-5 14-5 20 0v30c-6-5-14-5-20 0z" />
+        <path class="l" d="M9 18h10M9 24h10M9 30h6" />
+      </>
+    )
+  }
+  {
+    name === 'share' && (
+      <>
+        <path class="l" d="M13 24l22-12M13 24l22 12" />
+        <circle class="f" cx="12" cy="24" r="7" />
+        <circle class="p" cx="36" cy="11" r="6" />
+        <circle class="p" cx="36" cy="37" r="6" />
+      </>
+    )
+  }
+  {
+    name === 'handover' && (
+      <>
+        <rect class="f" x="6" y="14" width="36" height="26" />
+        <path class="p" d="M6 14l6-8h24l6 8z" />
+        <path class="k" d="M19 24h10" />
+      </>
+    )
+  }
+  {
+    name === 'call' && (
+      <>
+        <rect class="p" x="4" y="9" width="30" height="30" />
+        <path class="f" d="M34 20l10-6v20l-10-6z" />
+        <circle class="l" cx="19" cy="20" r="5" />
+        <path class="l" d="M10 34c1-5 5-8 9-8s8 3 9 8" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .picto {
+    flex: none;
+    overflow: visible;
+  }
+
+  .picto :global(*) {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    stroke-linejoin: miter;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* f: the filled shape. p: paper. l: line only. k: a line drawn on the fill. */
+  .picto :global(.f) {
+    fill: var(--c, var(--paper));
+  }
+
+  .picto :global(.p) {
+    fill: var(--paper);
+  }
+
+  .picto :global(.l) {
+    fill: none;
+  }
+
+  .picto :global(.k) {
+    fill: none;
+    stroke: var(--on-c, var(--ink));
+  }
+</style>

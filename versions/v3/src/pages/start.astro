@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import Questionnaire from '../components/Questionnaire.astro';
+import Flow from '../components/Flow.astro';
+import { site } from '@shared/data/site';
+
+const next = [
+  { picto: 'mail', text: 'Eric or Noelia reads your brief and answers you in person, by email.' },
+  { picto: 'call', text: 'We have a video call to look at the manuscript, the data and the date.' },
+  { picto: 'file', text: 'You receive a proposal with a closed scope, a price and two rounds of revisions.' },
+];
+---
+
+<Base
+  title="Start a brief"
+  description="Tell Think Things what you are publishing and when. Flagship reports, template systems, EU project kits, accessible PDFs and annual retainers."
+>
+  <section class="start">
+    <div class="wrap grid start__grid">
+      <div class="start__intro">
+        <h1>Start a brief</h1>
+        <p class="lead">
+          Tell us what you are publishing and when. One of us two, Eric or Noelia, answers you in person.
+        </p>
+        <p class="start__count">
+          <span class="num">7</span>
+          <span>questions, three of them optional</span>
+        </p>
+        <p class="small start__direct">
+          Or skip the questions: <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+      <div class="start__form">
+        <Questionnaire />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-next">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="h-next">What happens next</h2>
+      </div>
+      <Flow n={1} steps={next} caption={`The ${next.length} things that happen after you send the brief, in order.`} />
+      <p class="start__write">
+        Prefer to write directly? <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .start {
+    padding-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  .start__grid {
+    row-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .start__intro {
+    grid-column: 1 / span 4;
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    position: sticky;
+    top: 5rem;
+  }
+
+  .start__intro .lead {
+    max-width: 30ch;
+  }
+
+  .start__count {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.8rem;
+    max-width: 16rem;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  .start__count .num {
+    font-size: var(--num-xl);
+    line-height: 0.8;
+  }
+
+  .start__direct {
+    color: var(--ink-2);
+  }
+
+  .start__direct a,
+  .start__write a {
+    color: var(--ink);
+    font-weight: 650;
+  }
+
+  .start__form {
+    grid-column: 6 / -1;
+  }
+
+  .start__write {
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 1000px) {
+    .start__intro,
+    .start__form {
+      grid-column: 1 / -1;
+    }
+
+    .start__intro {
+      position: static;
+    }
+  }
+</style>

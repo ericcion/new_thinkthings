@@ -1,0 +1,204 @@
+---
+import { series, counts } from '../data/figures';
+---
+
+<div class="key" data-key-bar data-total={counts.cases}>
+  <div class="wrap key__row">
+    <p class="key__name" id="key-name">Key</p>
+    <ul role="list" class="key__chips" aria-labelledby="key-name">
+      {
+        series.map((s) => (
+          <li>
+            <button
+              class="chip"
+              type="button"
+              aria-pressed="false"
+              disabled
+              data-key-chip={s.id}
+              data-name={s.name}
+              data-count={s.count}
+            >
+              <span class={`sw sw--${s.id}`} aria-hidden="true" />
+              <span>
+                {s.head}<span class="chip__tail">{s.tail}</span>
+              </span>
+            </button>
+          </li>
+        ))
+      }
+      <li>
+        <button class="chip chip--all" type="button" aria-pressed="true" disabled data-key-chip="">All</button>
+      </li>
+    </ul>
+    <p class="key__status" role="status" data-key-status>Press a colour to light it on every figure.</p>
+  </div>
+</div>
+
+<style>
+  .key {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--paper);
+  }
+
+  /* The rule under the key is the top axis of the page: everything below is read against it. */
+  .key__row {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+    min-height: 3rem;
+    padding-block: 0.35rem;
+    border-bottom: var(--line) solid var(--ink);
+  }
+
+  .key__name {
+    flex: none;
+    font-family: var(--figure);
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .key__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.3rem;
+    margin: 0;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.25rem;
+    padding: 0.3rem 0.6rem 0.25rem;
+    border: var(--line) solid transparent;
+    background: none;
+    font-size: 0.92rem;
+    font-weight: 620;
+    line-height: 1.1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.1s linear;
+  }
+
+  .chip:hover:not(:disabled) {
+    background: var(--wash);
+  }
+
+  /* Until the script wakes them, the entries are a plain legend: they read the same and press nothing. */
+  .chip:disabled {
+    color: inherit;
+    cursor: default;
+  }
+
+  :global(html:not(.js)) .chip--all,
+  :global(html:not(.js)) .key__status {
+    display: none;
+  }
+
+  .chip[aria-pressed='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .chip[aria-pressed='true']:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .chip[aria-pressed='true'] .sw {
+    border-color: var(--paper);
+  }
+
+  /* The key's own squares never dim: they are the reference. */
+  .sw--policy {
+    background: var(--teal);
+  }
+  .sw--eu {
+    background: var(--aqua);
+  }
+  .sw--brand {
+    background: var(--orange);
+  }
+  .sw--local {
+    background: var(--ink);
+  }
+
+  .key__status {
+    margin-left: auto;
+    color: var(--ink-2);
+    font-size: 0.85rem;
+    line-height: 1.25;
+    text-align: right;
+  }
+
+  @media (max-width: 1180px) {
+    .key__status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* Less room: one line, the first word of each name. The rest of the name stays for screen readers. */
+  @media (max-width: 1040px) {
+    .chip__tail {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .key__row {
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      padding-block: 0.2rem;
+    }
+
+    .key__chips {
+      flex-wrap: nowrap;
+      gap: 0;
+      margin-right: -0.4rem;
+    }
+
+    .chip {
+      gap: 0.35em;
+      min-height: 2.25rem;
+      padding-inline: 0.4rem;
+      font-size: 0.82rem;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .key__name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .chip {
+      padding-inline: 0.3rem;
+      font-size: 0.78rem;
+    }
+  }
+
+  /* The narrowest phones: the key takes two lines rather than run off the page. */
+  @media (max-width: 360px) {
+    .key__chips {
+      flex-wrap: wrap;
+      margin-right: 0;
+    }
+  }
+</style>

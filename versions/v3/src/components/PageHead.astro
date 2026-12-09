@@ -1,0 +1,84 @@
+---
+/* The opening of a page: its title, one paragraph, and the photograph that stands for it. */
+import { Image } from 'astro:assets';
+import { to } from '@shared/data/paths';
+import { img } from '@shared/data/images';
+import { plateFor } from '../data/figures';
+
+interface Props {
+  title: string;
+  lead: string;
+  image?: string;
+  alt?: string;
+  /** What the photograph is, for its caption. */
+  caption?: string;
+}
+
+const { title, lead, image, alt = '', caption } = Astro.props;
+/* A photograph taken from a case carries that case's plate number, and leads to it. */
+const plate = image ? plateFor(image) : undefined;
+---
+
+<header class="pagehead">
+  <div class="wrap grid pagehead__grid">
+    <div class="pagehead__text">
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <slot />
+    </div>
+    {
+      image && (
+        <figure class="pagehead__plate plate">
+          <Image
+            src={img(image)}
+            alt={alt}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 900px) 44vw, 92vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+          {plate && (
+            <figcaption>
+              <b>Plate {plate.no}.</b>{' '}
+              From the case of <a href={to(`/work/${plate.item.slug}/`)}>{plate.item.client}</a>.
+            </figcaption>
+          )}
+          {!plate && caption && <figcaption>{caption}</figcaption>}
+        </figure>
+      )
+    }
+  </div>
+</header>
+
+<style>
+  .pagehead {
+    padding-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  .pagehead__grid {
+    row-gap: 2.5rem;
+    align-items: center;
+  }
+
+  .pagehead__text {
+    grid-column: 1 / span 6;
+    display: grid;
+    justify-items: start;
+    gap: 1.4rem;
+  }
+
+  .pagehead__text .lead {
+    max-width: 40ch;
+  }
+
+  .pagehead__plate {
+    grid-column: 8 / -1;
+  }
+
+  @media (max-width: 900px) {
+    .pagehead__text,
+    .pagehead__plate {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

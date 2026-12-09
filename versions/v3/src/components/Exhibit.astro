@@ -1,0 +1,154 @@
+---
+/* A case told at some length: its plate, what it is, and the rows of its record that matter here. */
+import { to } from '@shared/data/paths';
+import { Image } from 'astro:assets';
+import Arrow from './Arrow.astro';
+import { caseBySlug } from '@shared/data/cases';
+import { img } from '@shared/data/images';
+import { plateOf, seriesById } from '../data/figures';
+
+interface Props {
+  slug: string;
+  /** Which photograph to show. Defaults to the case's first. */
+  image?: string;
+  /** Record rows to show, by label. */
+  rows?: string[];
+  /** Columns the plate takes, out of 12. */
+  span?: number;
+  flip?: boolean;
+  level?: 'h2' | 'h3';
+}
+
+const { slug, image, rows = [], span = 7, flip = false, level: Tag = 'h3' } = Astro.props;
+const item = caseBySlug(slug);
+if (!item) throw new Error(`No case called "${slug}"`);
+const plate = item.images.find((i) => i.file === image) ?? item.images[0];
+const plateNo = `${plateOf(item.slug)}.${item.images.indexOf(plate) + 1}`;
+const record = item.record.filter(([k]) => rows.includes(k));
+const group = seriesById(item.group);
+---
+
+<article class:list={['exhibit grid', { 'exhibit--flip': flip }]} style={`--span:${span}`} data-series={item.group}>
+  <figure class="exhibit__plate plate">
+    <a href={to(`/work/${item.slug}/`)} tabindex="-1" aria-hidden="true">
+      <Image
+        src={img(plate.file)}
+        alt=""
+        widths={[480, 800, 1200, 1600]}
+        sizes={`(min-width: 900px) ${Math.round((span / 12) * 92)}vw, 92vw`}
+      />
+    </a>
+    <figcaption>
+      <b>Plate {plateNo}.</b>{' '}
+      {plate.alt}
+    </figcaption>
+  </figure>
+  <div class="exhibit__text">
+    <Tag class="exhibit__client">
+      <a href={to(`/work/${item.slug}/`)}>{item.client}</a>
+    </Tag>
+    <p class="exhibit__kind">
+      <span class="sw" aria-hidden="true"></span>
+      {item.kind}<span class="visually-hidden">. {group.name}</span>
+    </p>
+    <p class="exhibit__lead">{item.lead}</p>
+    {
+      record.length > 0 && (
+        <table class="facts">
+          <tbody>
+            {record.map(([k, v]) => (
+              <tr>
+                <th scope="row">{k}</th>
+                <td>{v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
+    }
+    <a class="note" href={to(`/work/${item.slug}/`)}>
+      Read the case<span class="visually-hidden">: {item.client}</span>
+      <Arrow />
+    </a>
+  </div>
+</article>
+
+<style>
+  .exhibit {
+    row-gap: 1.5rem;
+    align-items: start;
+  }
+
+  .exhibit + .exhibit {
+    margin-top: clamp(3.5rem, 7vw, 6.5rem);
+  }
+
+  .exhibit__plate {
+    grid-column: 1 / span var(--span);
+  }
+
+  .exhibit__plate a {
+    display: block;
+  }
+
+  .exhibit__text {
+    grid-column: calc(var(--span) + 2) / -1;
+    display: grid;
+    justify-items: start;
+    gap: 0.9rem;
+  }
+
+  .exhibit--flip .exhibit__plate {
+    grid-column: calc(13 - var(--span)) / -1;
+    grid-row: 1;
+  }
+
+  .exhibit--flip .exhibit__text {
+    grid-column: 1 / calc(12 - var(--span));
+    grid-row: 1;
+  }
+
+  .exhibit__client {
+    font-size: var(--h2);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  .exhibit__client a {
+    text-decoration: none;
+  }
+
+  .exhibit__client a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.14em;
+  }
+
+  .exhibit__kind {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55em;
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .exhibit__lead {
+    max-width: 46ch;
+  }
+
+  .exhibit .facts {
+    margin-block: 0.4rem;
+  }
+
+  @media (max-width: 900px) {
+    .exhibit__plate,
+    .exhibit--flip .exhibit__plate,
+    .exhibit__text,
+    .exhibit--flip .exhibit__text {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+  }
+</style>

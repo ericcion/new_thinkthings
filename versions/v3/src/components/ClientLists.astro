@@ -1,0 +1,98 @@
+---
+/* The clients the studio names, counted in two lists that carry the colours of the key. */
+import { clients } from '@shared/data/site';
+import { counts } from '../data/figures';
+
+interface Props {
+  level?: 'h2' | 'h3';
+}
+
+const { level: Tag = 'h3' } = Astro.props;
+---
+
+<div class="grid clientlists">
+  <div class="clientlist" data-series="policy">
+    <Tag class="clientlist__h">
+      <span class="num">{counts.associations}</span>
+      <span><span class="sw" aria-hidden="true"></span> Associations and institutes</span>
+    </Tag>
+    <ul role="list">
+      {clients.policy.map((name) => <li>{name}</li>)}
+    </ul>
+  </div>
+  <div class="clientlist" data-series="brand">
+    <Tag class="clientlist__h">
+      <span class="num">{counts.brands}</span>
+      <span><span class="sw" aria-hidden="true"></span> Brands</span>
+    </Tag>
+    <ul role="list">
+      {clients.brands.map((name) => <li>{name}</li>)}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .clientlists {
+    row-gap: 2.5rem;
+  }
+
+  .clientlist:first-child {
+    grid-column: 1 / span 7;
+  }
+
+  .clientlist:last-child {
+    grid-column: 8 / -1;
+  }
+
+  .clientlist__h {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.9rem;
+    padding-bottom: 0.9rem;
+    border-bottom: var(--line) solid var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--label, var(--ink));
+  }
+
+  .clientlist__h .num {
+    font-size: var(--num-l);
+    line-height: 0.8;
+  }
+
+  .clientlist ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+    margin: 0;
+  }
+
+  .clientlist:last-child ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .clientlist li {
+    padding-block: 0.55rem 0.45rem;
+    border-bottom: 1px solid var(--grid);
+    font-size: clamp(1.15rem, 1rem + 0.7vw, 1.55rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--label, var(--ink));
+  }
+
+  @media (max-width: 760px) {
+    .clientlist:first-child,
+    .clientlist:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .clientlist ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,336 @@
+---
+/* The brief: a sheet with a form on it. Its behaviour is shared by every version (shared/scripts/brief.ts). */
+import FitStack from './FitStack.astro';
+import Go from './Go.astro';
+import type { Ink } from './Sheet.astro';
+import { packs, site, timings } from '@shared/data/site';
+
+interface Props {
+  as?: 'h1' | 'h2';
+  ink?: Ink;
+}
+
+const { as = 'h2', ink = 'teal' } = Astro.props;
+---
+
+<section class:list={['sheet', `sheet--${ink}`, 'brief']} id="start" data-sheet data-loose aria-labelledby="brief-h">
+  <slot />
+  <div class="brief__intro">
+    <FitStack as={as} id="brief-h" lines={['Start', 'a brief']} />
+    <p class="lead">Tell us what you are publishing and when. One of us two, Eric or Noelia, answers you in person.</p>
+    <p>Or skip the form: <a class="roomy" href={`mailto:${site.email}`}>{site.email}</a></p>
+  </div>
+
+  <form class="brief__form" data-slip action={`mailto:${site.email}`} method="post" enctype="text/plain" novalidate>
+    <fieldset class="brief__needs">
+      <legend class="credit">What do you need?</legend>
+      <ul role="list">
+        {
+          packs.map((p, i) => (
+            <li>
+              <label class="need">
+                <input type="radio" name="need" value={p.id} data-label={p.name} checked={i === 0} />
+                <span class="need__box">
+                  <span class="need__name anton">{p.name}</span>
+                  <span class="need__price nums">
+                    {p.price}
+                    {p.unit ? ` ${p.unit}` : ''}
+                  </span>
+                </span>
+              </label>
+            </li>
+          ))
+        }
+        <li>
+          <label class="need">
+            <input type="radio" name="need" value="other" data-label="Something else" />
+            <span class="need__box">
+              <span class="need__name anton">Something else</span>
+              <span class="need__price">we will work it out</span>
+            </span>
+          </label>
+        </li>
+      </ul>
+    </fieldset>
+
+    <div class="field">
+      <label class="credit" for="brief-organisation">Organisation</label>
+      <input id="brief-organisation" name="organisation" type="text" autocomplete="organization" required aria-describedby="err-organisation" />
+      <p class="field__error" id="err-organisation" data-error-for="organisation" aria-live="polite"></p>
+    </div>
+
+    <div class="field">
+      <label class="credit" for="brief-document">Document or project <span class="optional">optional</span></label>
+      <input id="brief-document" name="document" type="text" />
+    </div>
+
+    <div class="field field--half">
+      <label class="credit" for="brief-pages">Pages, roughly <span class="optional">optional</span></label>
+      <input id="brief-pages" name="pages" type="text" inputmode="numeric" />
+    </div>
+
+    <div class="field field--half">
+      <label class="credit" for="brief-when">Published</label>
+      <select id="brief-when" name="when">
+        {timings.map((t) => <option value={t.id} selected={t.id === '3-6'}>{t.label}</option>)}
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="credit" for="brief-notes">Anything we should know <span class="optional">optional</span></label>
+      <textarea id="brief-notes" name="notes" rows="3"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="credit" for="brief-name">Your name</label>
+      <input id="brief-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name" />
+      <p class="field__error" id="err-name" data-error-for="name" aria-live="polite"></p>
+    </div>
+
+    <div class="brief__send">
+      <button class="press" type="submit">
+        Write the email <Go />
+      </button>
+      <p class="small">This writes your brief into an email in your own mail app. Nothing is stored on this site.</p>
+    </div>
+    <p class="brief__status" data-slip-status role="status"></p>
+    <div class="brief__written" data-slip-brief hidden>
+      <p class="credit" id="brief-written-label">Your brief, as written</p>
+      <pre class="brief__sheet" data-slip-sheet tabindex="0" aria-labelledby="brief-written-label"></pre>
+      <div class="brief__copy">
+        <button class="press press--small" type="button" data-slip-copy>Copy the brief</button>
+        <p class="small" data-slip-copied role="status"></p>
+      </div>
+    </div>
+  </form>
+</section>
+
+<style>
+  .brief {
+    row-gap: clamp(1.5rem, 4vh, 3rem);
+  }
+
+  .brief__intro {
+    grid-column: 1 / span 4;
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+  }
+
+  .brief__intro :global(.fit) {
+    margin-bottom: 0.4rem;
+  }
+
+  .brief__form {
+    grid-column: 6 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem var(--gut);
+    align-content: start;
+  }
+
+  .brief__form > * {
+    grid-column: 1 / -1;
+  }
+
+  .brief__needs legend {
+    margin-bottom: 0.6rem;
+  }
+
+  .brief__needs ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .need {
+    display: block;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .need input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  /* A choice is a slip of white paper. The chosen one is printed solid. */
+  .need__box {
+    display: grid;
+    gap: 0.2rem;
+    height: 100%;
+    min-height: 4rem;
+    align-content: center;
+    padding: 0.7rem 0.9rem 0.6rem;
+    color: var(--black);
+    background: var(--white);
+  }
+
+  .need__name {
+    font-size: 1.3rem;
+  }
+
+  .need__price {
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .need:hover .need__box {
+    background: var(--aqua);
+  }
+
+  .need input:checked + .need__box {
+    color: var(--white);
+    background: var(--black);
+  }
+
+  .need input:focus-visible + .need__box {
+    outline: 0.2rem solid var(--black);
+    outline-offset: 0.2rem;
+  }
+
+  .need input:checked:focus-visible + .need__box {
+    outline-color: var(--white);
+    outline-offset: -0.45rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .brief__form > .field--half {
+    grid-column: span 1;
+  }
+
+  .optional {
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 3.1rem;
+    padding: 0.7rem 0.9rem;
+    border: 0;
+    border-radius: 0;
+    font: inherit;
+    font-weight: 600;
+    color: var(--black);
+    background: var(--white);
+    caret-color: var(--orange);
+    appearance: none;
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .field select {
+    padding-right: 2.6rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3.5 7l6.5 6.5L16.5 7' fill='none' stroke='%230b0b0b' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+    background-size: 1.05rem;
+    cursor: pointer;
+  }
+
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    outline: 0.2rem solid var(--black);
+    outline-offset: 0.2rem;
+  }
+
+  /* A field to fix carries a bar of ink under it, and says what is missing. */
+  .field [aria-invalid='true'] {
+    box-shadow: 0 0.4rem 0 var(--black);
+  }
+
+  .field__error {
+    font-size: 0.9375rem;
+    font-weight: 800;
+  }
+
+  .field__error:not(:empty) {
+    margin-top: 0.45rem;
+  }
+
+  .brief__send {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.4rem;
+    margin-top: 0.4rem;
+  }
+
+  .brief__send .small {
+    flex: 1 1 16rem;
+    max-width: 30rem;
+  }
+
+  .brief__status {
+    font-weight: 800;
+  }
+
+  .brief__status:empty {
+    display: none;
+  }
+
+  .brief__written {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .brief__written[hidden] {
+    display: none;
+  }
+
+  .brief__sheet {
+    padding: 1rem 1.1rem;
+    font: inherit;
+    font-size: 0.9375rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--black);
+    background: var(--white);
+  }
+
+  .brief__sheet:focus-visible {
+    outline: 0.2rem solid var(--black);
+    outline-offset: 0.2rem;
+  }
+
+  .brief__copy {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+
+  @media (max-width: 899px) {
+    .brief__intro,
+    .brief__form {
+      grid-column: 1 / -1;
+    }
+
+    .brief__intro :global(.fit) {
+      max-width: 22rem;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .brief__needs ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .brief__form > .field--half {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

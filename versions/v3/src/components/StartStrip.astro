@@ -1,0 +1,193 @@
+---
+/* The short way into a brief: the first question of the questionnaire, asked where the page ends.
+   Each answer opens the start page with that answer already given. */
+import { to } from '@shared/data/paths';
+import Arrow from './Arrow.astro';
+import { site } from '@shared/data/site';
+import { priced } from '../data/figures';
+
+interface Props {
+  /** Package the page is about; its answer is listed first. */
+  need?: string;
+  heading?: string;
+  as?: 'h1' | 'h2';
+}
+
+const { need, heading = 'Start a brief', as: Tag = 'h2' } = Astro.props;
+const answers = need ? [...priced.filter((p) => p.id === need), ...priced.filter((p) => p.id !== need)] : priced;
+---
+
+<section class="section startstrip" id="start">
+  <div class="wrap grid">
+    <div class="startstrip__intro">
+      <Tag class="startstrip__h">{heading}</Tag>
+      <p class="lead">
+        Tell us what you are publishing and when. One of us two, Eric or Noelia, answers you in person.
+      </p>
+      <a class="btn" href={to(need ? `/start/?need=${need}` : '/start/')}>
+        Open the questionnaire <Arrow />
+      </a>
+      <p class="small startstrip__direct">
+        Or write directly: <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+
+    <div class="startstrip__q">
+      <p class="startstrip__ask" id="startstrip-ask">
+        <span class="num">1</span>
+        <span>What do you need?</span>
+      </p>
+      <ul role="list" class="startstrip__answers" aria-labelledby="startstrip-ask">
+        {
+          answers.map((p) => (
+            <li data-series={p.series}>
+              <a href={to(`/start/?need=${p.id}`)}>
+                <span class="sw" aria-hidden="true" />
+                <span class="startstrip__name">{p.name}</span>
+                <span class="startstrip__price tnum">
+                  {p.price}
+                  {p.unit ? ` ${p.unit}` : ''}
+                </span>
+                <Arrow />
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href={to('/start/?need=other')}>
+            <span class="sw" aria-hidden="true" />
+            <span class="startstrip__name">Something else</span>
+            <span class="startstrip__price">we will work it out</span>
+            <Arrow />
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .startstrip .grid {
+    row-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .startstrip__intro {
+    grid-column: 1 / span 5;
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+
+  .startstrip__h {
+    font-size: var(--h1);
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+  }
+
+  .startstrip__intro .lead {
+    max-width: 30ch;
+  }
+
+  .startstrip__direct {
+    color: var(--ink-2);
+  }
+
+  .startstrip__direct a {
+    color: var(--ink);
+    font-weight: 650;
+  }
+
+  .startstrip__q {
+    grid-column: 7 / -1;
+  }
+
+  .startstrip__ask {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding-bottom: 0.9rem;
+    font-size: var(--h3);
+    font-weight: 780;
+    letter-spacing: -0.018em;
+    line-height: 1.15;
+  }
+
+  .startstrip__ask .num {
+    font-size: var(--num-l);
+    line-height: 0.8;
+  }
+
+  .startstrip__answers {
+    margin: 0;
+    border-top: var(--line) solid var(--ink);
+  }
+
+  .startstrip__answers li + li {
+    border-top: 1px solid var(--grid);
+  }
+
+  .startstrip__answers a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    column-gap: 0.8rem;
+    min-height: 3.25rem;
+    padding-block: 0.85rem 0.75rem;
+    text-decoration: none;
+    transition: background-color 0.1s linear;
+  }
+
+  .startstrip__answers a:hover,
+  .startstrip__answers a:focus-visible {
+    background: var(--wash);
+  }
+
+  .startstrip__name {
+    font-size: 1.1rem;
+    font-weight: 750;
+    letter-spacing: -0.012em;
+    line-height: 1.2;
+  }
+
+  .startstrip__price {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    text-align: right;
+  }
+
+  .startstrip__answers :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    align-self: center;
+    transition: translate 0.3s var(--ease);
+  }
+
+  .startstrip__answers a:hover :global(svg) {
+    translate: 0.25rem 0;
+  }
+
+  @media (max-width: 900px) {
+    .startstrip__intro,
+    .startstrip__q {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .startstrip__answers a {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .startstrip__price {
+      grid-column: 2;
+      grid-row: 2;
+      text-align: left;
+    }
+
+    .startstrip__answers :global(svg) {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+    }
+  }
+</style>

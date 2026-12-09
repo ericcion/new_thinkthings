@@ -1,0 +1,311 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import FitStack from '../components/FitStack.astro';
+import Front from '../components/Front.astro';
+import Go from '../components/Go.astro';
+import Poster, { posterInks } from '../components/Poster.astro';
+import type { Ink } from '../components/Sheet.astro';
+import { cases } from '@shared/data/cases';
+import { measure, ratio } from '../data/anton';
+import { to } from '@shared/data/paths';
+import { packs } from '@shared/data/site';
+
+const pack = (id: string) => packs.find((p) => p.id === id)!;
+const flagship = pack('flagship');
+
+const included = [
+  ['Concept', 'A cover and sample spreads that set the tone before the full layout starts.'],
+  ['Editorial system', 'Grid, type, colour and chart styles that hold from the first page to the annexes.'],
+  ['40 to 80 pages', 'Layout of the whole manuscript, with its tables, notes and annexes.'],
+  ['Infographics and icons', 'Your data and processes, drawn for this report.'],
+  ['Accessible PDF', 'Tagged, ordered and described, then checked against PDF/UA.'],
+  ['Web version', 'A lighter file for screens, with links and bookmarks that work.'],
+  ['Revisions', 'Two rounds. Further rounds are priced in the proposal.'],
+];
+
+const steps = [
+  ['Brief', 'You send the manuscript, or the outline if it is still being written, the data, and the date it has to be out.'],
+  ['Concept', 'We design the cover and a few sample spreads. You see how the report will look and read before the layout starts.'],
+  ['Layout', 'We lay out every page and draw the charts, infographics and icons.'],
+  ['Revisions', 'Two rounds. You gather your organisation’s comments, we apply them.'],
+  ['Final files', 'Print file, accessible PDF and web version, checked and delivered.'],
+];
+
+const uses = ['Print it', 'Share it by email', 'Upload it to your website', 'Turn it into a flipbook', 'Share it on social media'];
+
+const lines: { id: string; ink: Ink; head: string[]; body: string }[] = [
+  {
+    id: 'templates',
+    ink: 'white',
+    head: ['Template', 'system'],
+    body: 'For the documents your own team produces between flagships. We build the templates, write the guide and hand them over. Your briefings, position papers and slides keep looking like yours without a designer on each one.',
+  },
+  {
+    id: 'accessible-pdf',
+    ink: 'black',
+    head: ['Accessible', 'PDF'],
+    body: 'We make the PDF work with screen readers and keyboards, whether we designed the document or someone else did. The European Accessibility Act has applied since 28 June 2025. Whether or not it covers what you publish, some of your readers need it.',
+  },
+  {
+    id: 'retainer',
+    ink: 'aqua',
+    head: ['Annual', 'retainer'],
+    body: 'For organisations with a publication calendar. Send us the year’s plan and we agree a monthly pool of work. You get priority and a price that does not move with each job.',
+  },
+];
+
+const usesLines = uses.map(measure);
+const usesRatio = ratio(usesLines);
+
+const reports = cases.filter((c) => c.group === 'policy');
+const across = 4;
+const span = across - (reports.length % across);
+---
+
+<Base
+  title="Report design"
+  description="Report design for European associations and companies: annual reports, position papers, magazines and books, with infographics and an accessible PDF. Flagship reports from 8,000 €."
+>
+  <Front
+    ink="aqua"
+    lines={['Report', 'design']}
+    image="he-clean-ammonia"
+    alt="Cover and introduction spread of the report Clean Ammonia in the Future Energy System, designed for Hydrogen Europe."
+  >
+    <p class="lead">
+      Annual reports, position papers, magazines and books for organisations whose content is long, technical and full of
+      data. We design them so the argument is easy to find and the evidence is easy to read.
+    </p>
+    <div class="acts">
+      <a class="press" href={to('/start/?need=flagship')}>Start a brief <Go /></a>
+      <p class="small"><strong class="nums">{flagship.price}</strong> for a flagship report</p>
+    </div>
+  </Front>
+
+  <section class="sheet sheet--white split" data-sheet aria-labelledby="included-h">
+    <FitStack as="h2" id="included-h" class="split__h" lines={['What a flagship', 'report includes']} cap />
+    <p class="lead split__lead">
+      A closed scope, so the price in the proposal is the price on the invoice. The exact figure depends on the length of
+      the report and how much of it is infographics.
+    </p>
+    <dl class="rows split__body">
+      {
+        included.map(([k, v]) => (
+          <div>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="sheet sheet--black path" data-sheet aria-labelledby="path-h">
+    <FitStack as="h2" id="path-h" class="path__h" lines={['From manuscript', 'to final files']} />
+    <ol class="steps path__steps" role="list">
+      {
+        steps.map(([k, v], i) => (
+          <li>
+            <span class="steps__n nums" aria-hidden="true">{i + 1}</span>
+            <h3>{k}</h3>
+            <p>{v}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="sheet sheet--orange uses" data-sheet aria-labelledby="uses-h">
+    <h2 class="lead uses__h" id="uses-h">One file does not end at the PDF. With the same report you can:</h2>
+    <ul role="list" class="fit fit--cap uses__list" style={`--r:${usesRatio};--g:0.02`}>
+      {
+        usesLines.map((l) => (
+          <li class="fit__line" style={`--w:${l.w};--l:${l.l}`}>
+            {l.text}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    lines.map((l) => {
+      const p = pack(l.id);
+      return (
+        <section class:list={['sheet', `sheet--${l.ink}`, 'offer']} id={l.id} data-sheet aria-labelledby={`h-${l.id}`}>
+          <FitStack as="h2" id={`h-${l.id}`} class="offer__h" lines={l.head} cap />
+          <div class="offer__text">
+            <p class="lead">{l.body}</p>
+            <p class="small">{p.includes}</p>
+          </div>
+          <div class="offer__buy">
+            <p class="offer__price">
+              <span class="price nums">{p.price}</span>
+              {p.unit && <span class="credit">{p.unit}</span>}
+            </p>
+            <a class="go" href={to(`/start/?need=${p.id}`)}>
+              Start a brief<span class="visually-hidden">: {p.name}</span>
+              <Go />
+            </a>
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <section class="sheet sheet--white sheet--wall reports" data-sheet aria-labelledby="reports-h">
+    <div class="tile reports__head" style={`--span:${span}`}>
+      <FitStack as="h2" id="reports-h" lines={['Reports in', 'the portfolio']} cap />
+      <p class="lead reports__note">Associations in Brussels that have published with us, some of them for years.</p>
+    </div>
+    {reports.map((item, i) => <Poster item={item} ink={posterInks[(span + i) % 3]} />)}
+  </section>
+
+  <Closing need="flagship" />
+</Base>
+
+<style>
+  .path {
+    grid-template-rows: 1fr auto;
+    align-content: stretch;
+    row-gap: calc(var(--edge) * 1.5);
+  }
+
+  .path :global(.path__h) {
+    grid-column: 1 / span 7;
+    align-self: start;
+  }
+
+  .path__steps {
+    align-self: end;
+  }
+
+  .uses {
+    --avail: calc(100svh - var(--edge) * 2);
+    grid-template-rows: 1fr;
+    align-content: stretch;
+    align-items: start;
+  }
+
+  .uses__list {
+    grid-column: 1 / span 8;
+    grid-row: 1;
+  }
+
+  .uses__h {
+    grid-column: 10 / -1;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .offer {
+    --avail: calc(100svh - var(--edge) * 3 - 16.5rem);
+    grid-template-rows: 1fr auto;
+    align-content: stretch;
+    row-gap: var(--edge);
+  }
+
+  .offer :global(.offer__h) {
+    grid-column: 1 / span 8;
+    align-self: start;
+  }
+
+  .sheet--black.offer :global(.offer__h) {
+    color: var(--aqua);
+  }
+
+  .offer__text {
+    grid-column: 1 / span 6;
+    grid-row: 2;
+    display: grid;
+    gap: 0.9rem;
+    align-content: end;
+  }
+
+  .offer__buy {
+    grid-column: 9 / -1;
+    grid-row: 2;
+    display: grid;
+    gap: 1.25rem;
+    align-content: end;
+    justify-items: start;
+  }
+
+  .offer__price {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .reports {
+    --across: 4;
+    --avail: calc(35.355vw - var(--edge) * 2 - 8rem);
+    min-height: 0;
+    grid-template-rows: auto;
+  }
+
+  .reports__head {
+    grid-column: span var(--span);
+    align-content: space-between;
+  }
+
+  .reports__note {
+    max-width: 26ch;
+  }
+
+  @media (max-width: 899px) {
+    .path {
+      grid-template-rows: auto auto;
+    }
+
+    .path :global(.path__h),
+    .uses__list,
+    .uses__h,
+    .offer :global(.offer__h),
+    .offer__text,
+    .offer__buy {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+
+    .uses {
+      --avail: 200svh;
+      grid-template-rows: auto 1fr;
+      row-gap: 1.5rem;
+    }
+
+    .uses__h {
+      order: -1;
+      align-self: start;
+    }
+
+    .uses__list {
+      align-self: end;
+    }
+
+    .offer {
+      --avail: 200svh;
+      grid-template-rows: auto auto auto;
+      row-gap: 1.5rem;
+    }
+
+    .reports {
+      --across: 2;
+      --avail: 200svh;
+    }
+
+    .reports__head {
+      grid-column: 1 / -1;
+      align-content: start;
+    }
+
+    .reports > :global(.poster:first-of-type) {
+      grid-column: 1 / -1;
+      aspect-ratio: 1.4142 / 1;
+    }
+
+    .reports > :global(.poster:first-of-type .fit) {
+      max-inline-size: 58%;
+    }
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import { to } from '@shared/data/paths';
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { counts } from '../data/figures';
+---
+
+<Base title="Page not found" description="This page is not on the Think Things website." key={false}>
+  <section class="lost">
+    <div class="wrap grid lost__grid">
+      <p class="lost__figure" aria-hidden="true">
+        <span class="num">0</span>
+        <span class="unit">pages at this address</span>
+      </p>
+      <div class="lost__text">
+        <h1>This page is not in the portfolio</h1>
+        <p class="lead">The page you asked for was moved, renamed or never printed.</p>
+        <div class="lost__go">
+          <a class="btn" href={to('/work/')}>See the whole portfolio <Arrow /></a>
+          <a class="note" href={to('/')}>Back to the front page <Arrow /></a>
+        </div>
+        <p class="cap">
+          <b>Figure 1.</b>{' '}
+          Pages found at this address: 0. The portfolio has {counts.cases} clients and projects, each on a page of its own.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    padding-block: clamp(2.5rem, 7vw, 6rem) var(--section);
+  }
+
+  .lost__grid {
+    row-gap: 2rem;
+    align-items: end;
+  }
+
+  .lost__figure {
+    grid-column: 1 / span 5;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .lost__figure .num {
+    font-size: clamp(11rem, 4rem + 26vw, 26rem);
+    line-height: 0.8;
+  }
+
+  .lost__figure .unit {
+    font-size: clamp(1.1rem, 0.9rem + 0.9vw, 1.7rem);
+  }
+
+  .lost__text {
+    grid-column: 7 / -1;
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+
+  .lost__go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .lost__figure,
+    .lost__text {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

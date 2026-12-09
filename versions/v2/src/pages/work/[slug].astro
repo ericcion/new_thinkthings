@@ -1,0 +1,152 @@
+---
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+import FitStack from '../../components/FitStack.astro';
+import Front from '../../components/Front.astro';
+import Go from '../../components/Go.astro';
+import Hung from '../../components/Hung.astro';
+import Poster from '../../components/Poster.astro';
+import type { Ink } from '../../components/Sheet.astro';
+import { cases, groups, type Case } from '@shared/data/cases';
+import { groupInk } from '../../data/ink';
+import { img } from '@shared/data/images';
+import { to } from '@shared/data/paths';
+
+export function getStaticPaths() {
+  return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+interface Props {
+  item: Case;
+}
+
+const { item } = Astro.props;
+const at = cases.findIndex((c) => c.slug === item.slug);
+const next = cases[(at + 1) % cases.length];
+const group = groups.find((g) => g.id === item.group)!;
+const first = groupInk[item.group];
+
+/* The plates are shared out among the sections in the order they were photographed. */
+const per = Math.ceil(item.images.length / item.sections.length);
+const walls = item.sections.map((section, i) => {
+  const plates = item.images.slice(i * per, (i + 1) * per);
+  /* White and black in turn, starting with whichever the first sheet is not. */
+  const ink: Ink = (i % 2 === 0) === (first !== 'white') ? 'white' : 'black';
+  return { section, plates, ink, lone: plates.length === 1, row: plates.length % 2 === 0 };
+});
+const after: Ink = item.group === 'eu' ? 'teal' : 'aqua';
+---
+
+<Base title={`${item.client}: ${item.kind}`} description={item.lead} image={img(item.images[0].file)}>
+    <Front ink={first} text={item.title} shape={0.6} foot="8.5rem">
+      <p class="lead">{item.lead}</p>
+      <dl slot="foot" class="facts">
+        {
+          item.record.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))
+        }
+        <div>
+          <dt>Category</dt>
+          <dd><a href={to(`/work/#${group.id}`)}>{group.name}</a></dd>
+        </div>
+      </dl>
+    </Front>
+
+    {
+      walls.map(({ section, plates, ink, lone, row }, i) => (
+        <section
+          class:list={['sheet', `sheet--${ink}`, 'sheet--wall', { 'wall--lone': lone }]}
+          data-sheet
+          aria-labelledby={`s-${i}`}
+        >
+          <div class:list={['tile', 'told', { 'tile--row': row }]}>
+            <FitStack as="h2" id={`s-${i}`} text={section.heading} shape={0.3} class="told__h" />
+            <div class="prose">
+              {section.body.map((p) => <p>{p}</p>)}
+              {section.list && <ul>{section.list.map((li) => <li>{li}</li>)}</ul>}
+            </div>
+          </div>
+          {plates.map((image, k) => <Hung image={image} eager={i === 0 && k === 0} sizes={lone ? '(min-width: 900px) 66vw, 100vw' : undefined} />)}
+        </section>
+      ))
+    }
+
+    <section class:list={['sheet', `sheet--${after}`, 'more']} data-sheet aria-labelledby="more-h">
+      <div class="more__text">
+        <FitStack as="h2" id="more-h" lines={['More', 'work']} />
+        <a class="go" href={to('/work/')}>The whole portfolio <Go /></a>
+      </div>
+      <Poster item={next} ink={after === 'aqua' ? 'teal' : 'aqua'} class="more__poster" sizes="(min-width: 900px) 45vw, 100vw" />
+    </section>
+  <Closing />
+</Base>
+
+<style>
+  /* A section's words take one tile of the wall; the heading is kept to part of the tile's width. */
+  .told :global(.told__h) {
+    max-inline-size: min(100%, 26rem);
+  }
+
+  /* One plate only: it is hung large in the corner, and the words keep the column beside it. */
+  @media (min-width: 900px) {
+    .wall--lone {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+
+    .wall--lone > :global(.hung) {
+      align-self: end;
+    }
+
+    .wall--lone > .told {
+      align-content: space-between;
+    }
+  }
+
+  .more {
+    grid-template-rows: 1fr;
+    align-content: stretch;
+  }
+
+  .more__text {
+    grid-column: 1 / span 5;
+    align-self: end;
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+
+  .more__text :global(.fit) {
+    justify-self: stretch;
+  }
+
+  /* The next case hangs the full height of the sheet, off its right edge. */
+  .more :global(.more__poster) {
+    grid-column: 7 / -1;
+    justify-self: end;
+    height: 100svh;
+    margin: calc(var(--edge) * -1) calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
+  }
+
+  @media (max-width: 899px) {
+    .more {
+      grid-template-rows: auto auto;
+      row-gap: 1.5rem;
+    }
+
+    .more__text {
+      grid-column: 1 / -1;
+      align-self: start;
+    }
+
+    .more :global(.more__poster) {
+      grid-column: 1 / -1;
+      justify-self: stretch;
+      height: auto;
+      margin: 0 calc(var(--edge) * -1) calc(var(--edge) * -1);
+    }
+  }
+</style>

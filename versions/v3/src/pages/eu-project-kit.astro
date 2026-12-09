@@ -1,0 +1,321 @@
+---
+import { to } from '@shared/data/paths';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Exhibit from '../components/Exhibit.astro';
+import Picto from '../components/Picto.astro';
+import StartStrip from '../components/StartStrip.astro';
+import Arrow from '../components/Arrow.astro';
+import { site } from '@shared/data/site';
+import { listed, pricedById } from '../data/figures';
+
+const kit = pricedById('eu-kit');
+
+/* The pieces of the kit are read from its own description, so the figure draws what the price list says. */
+const drawn = ['identity', 'templates', 'poster', 'rollup', 'brochure', 'website'];
+const names = listed(kit.includes);
+if (names.length !== drawn.length) throw new Error('The EU project kit no longer lists the pieces this figure draws.');
+const pieces = names.map((name, i) => ({ name: name.charAt(0).toUpperCase() + name.slice(1), picto: drawn[i] }));
+
+const contents = [
+  ['Identity', 'Logo, palette, typography, icon set and a photographic style, with a short guide for the partners.'],
+  ['Deliverable templates', 'Word and PowerPoint templates for deliverables, reports and presentations, ready for every partner to use.'],
+  ['Poster and roll-up', 'For kick-off meetings, conferences and stands.'],
+  ['Brochure', 'The project in one fold, for print and PDF.'],
+  ['Basic website', 'The project, its partners, news and downloads.'],
+  ['Annual fee', 'Updates through the life of the project: new covers, event material, infographics of results.'],
+  ['Revisions', 'Two rounds on each piece. Further rounds are priced in the proposal.'],
+];
+
+const subject = encodeURIComponent('Design subcontractor for an EU proposal');
+const amount = kit.price.replace(/^from\s+/i, '');
+---
+
+<Base
+  title="EU project communication kit"
+  description="Identity, deliverable templates, poster, roll-up, brochure and a basic website for Horizon Europe, LIFE and Interreg consortia. From 7,500 € plus an annual fee."
+>
+  <PageHead
+    title="EU project communication kit"
+    lead="What a Horizon Europe, LIFE or Interreg project needs to look like one project from its first deliverable: an identity, templates, print material and a basic website. One studio, and one price you can write into the budget."
+    image="ce-poster-held"
+    alt="A person holding the CELINE project poster in front of their face, beside a plant."
+  >
+    <div class="buy">
+      <p class="buy__price">
+        <span class="unit">from</span>
+        <span class="num">{amount}</span>
+        <span class="buy__unit">{kit.unit}</span>
+      </p>
+      <a class="btn" href={to('/start/?need=eu-kit')}>Start a brief <Arrow /></a>
+    </div>
+  </PageHead>
+
+  <section class="section" aria-labelledby="h-kit" data-series="eu">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="h-kit">What is in the kit</h2>
+        <p class="lead">
+          The communication work package asks for the same things in almost every project. We make them as one
+          system, so the poster, the deliverable and the website belong together.
+        </p>
+      </div>
+
+      <figure class="fig pieces" data-figure>
+        <div class="pieces__frame">
+          <p class="pieces__read">
+            <span class="num">{pieces.length}</span>
+            <span class="unit">pieces, one system</span>
+          </p>
+          <ol role="list" class="pieces__row" style={`--n:${pieces.length}`}>
+            {
+              pieces.map((p, i) => (
+                <li style={`--i:${i}`}>
+                  <span class="pieces__picto" data-draw="rise"><Picto name={p.picto} size="100%" /></span>
+                  <span class="pieces__name">
+                    <span class="tnum pieces__n">{i + 1}</span> {p.name}
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+        <figcaption class="cap">
+          <b>Figure 1.</b>{' '}
+          The {pieces.length} pieces of an EU project kit, drawn in the order the price list names them.
+          <span class="src">Source: the price list of Think Things.</span>
+        </figcaption>
+      </figure>
+
+      <table class="facts kit">
+        <caption class="cap">
+          <b>Table 1.</b>{' '}
+          What each part of the kit is, with the annual fee and the revisions that come with it.
+        </caption>
+        <tbody>
+          {
+            contents.map(([k, v]) => (
+              <tr>
+                <th scope="row">{k}</th>
+                <td>{v}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-proposal">
+    <div class="wrap grid proposal">
+      <h2 id="h-proposal">Still writing the proposal?</h2>
+      <div class="proposal__text">
+        <p class="lead">
+          Name us as your design subcontractor. Tell us the call and the deadline, and we send you a scope and
+          a price to put in the budget.
+        </p>
+        <p>
+          Communication and dissemination are scored in the evaluation. A kit with a name and a figure behind
+          it is easier to defend than a line that says “design, to be decided”.
+        </p>
+        <a class="btn btn--line" href={`mailto:${site.email}?subject=${subject}`}>Write to us <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-proof">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="h-proof">Two projects from the portfolio</h2>
+      </div>
+      <Exhibit slug="celine" image="ce-posters-street" rows={['Through', 'Sector', 'Kit']} span={7} level="h3" />
+      <Exhibit slug="v2market" image="v2-branding" rows={['Sector', 'Kit']} span={6} flip level="h3" />
+    </div>
+  </section>
+
+  <StartStrip need="eu-kit" />
+</Base>
+
+<style>
+  .buy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2rem;
+    margin-top: 0.5rem;
+  }
+
+  .buy__price {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: start;
+    justify-content: start;
+    column-gap: 0.5rem;
+  }
+
+  .buy__price .unit {
+    padding-top: 0.3em;
+    font-size: 1.25rem;
+  }
+
+  .buy__price .num {
+    font-size: var(--num-l);
+    line-height: 0.9;
+  }
+
+  .buy__unit {
+    grid-column: 1 / -1;
+    margin-top: 0.4rem;
+    font-weight: 650;
+  }
+
+  /* Figure 1. The kit, piece by piece. */
+  .pieces__frame {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: end;
+    padding-bottom: 1.25rem;
+    border-bottom: var(--line) solid var(--ink);
+  }
+
+  .pieces__read {
+    grid-column: 1 / span 3;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .pieces__read .num {
+    font-size: var(--num-xl);
+    line-height: 0.84;
+  }
+
+  .pieces__read .unit {
+    font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.4rem);
+  }
+
+  .pieces__row {
+    grid-column: 4 / -1;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    column-gap: clamp(0.75rem, 2vw, 2rem);
+    align-items: start;
+    margin: 0;
+  }
+
+  .pieces__row li {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .pieces__picto {
+    display: block;
+    aspect-ratio: 1;
+    max-width: 8.5rem;
+    transform-origin: 50% 100%;
+  }
+
+  .pieces__name {
+    font-weight: 750;
+    font-size: 1rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .pieces__n {
+    color: var(--ink-2);
+    font-weight: 500;
+    margin-right: 0.15em;
+  }
+
+  .kit {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .kit th {
+    width: 26%;
+    font-size: var(--h3);
+    font-weight: 780;
+    letter-spacing: -0.018em;
+    line-height: 1.15;
+  }
+
+  .kit td {
+    font-size: 1.05rem;
+    vertical-align: middle;
+  }
+
+  .proposal {
+    row-gap: 1.5rem;
+    align-items: start;
+  }
+
+  .proposal h2 {
+    grid-column: 1 / span 6;
+    font-size: var(--h1);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .proposal__text {
+    grid-column: 7 / -1;
+    display: grid;
+    justify-items: start;
+    gap: 1.1rem;
+    max-width: 52ch;
+    padding-top: 0.5rem;
+  }
+
+  @media (max-width: 1000px) {
+    .pieces__read,
+    .pieces__row,
+    .proposal h2,
+    .proposal__text {
+      grid-column: 1 / -1;
+    }
+
+    .pieces__read {
+      grid-auto-flow: column;
+      justify-content: start;
+      align-items: end;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kit th {
+      width: 36%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pieces__row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 1.75rem;
+    }
+
+    .kit tr {
+      display: grid;
+      padding-block: 0.8rem;
+      border-top: 1px solid var(--grid);
+    }
+
+    .kit tr:first-child {
+      border-top: var(--line) solid var(--ink);
+    }
+
+    .kit th,
+    .kit td,
+    .kit tr:first-child th,
+    .kit tr:first-child td {
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+
+    .kit td,
+    .kit tr:first-child td {
+      padding-top: 0.35rem;
+    }
+  }
+</style>

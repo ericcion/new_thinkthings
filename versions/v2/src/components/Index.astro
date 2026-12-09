@@ -1,0 +1,206 @@
+---
+/* The index: a fixed label that drops one more sheet over the page, with the destinations as a fitted stack.
+   On a wide sheet it appears once the top line has been pasted over; on a narrow one it is the menu. */
+import { GAP, measure, ratio } from '../data/anton';
+import { to } from '@shared/data/paths';
+import { nav, site } from '@shared/data/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== to('/') && path.startsWith(href));
+const items = [...nav, { href: to('/start/'), label: 'Start a brief' }].map((item) => ({ ...item, fit: measure(item.label) }));
+const r = ratio(items.map((i) => i.fit), GAP);
+---
+
+<button class="index-btn" type="button" aria-expanded="false" aria-controls="index" data-index-toggle>
+  <span data-index-label>Index</span>
+</button>
+
+<div class="index sheet sheet--black" id="index" role="dialog" aria-modal="true" aria-label="Index" data-index hidden>
+  <nav class="index__nav" aria-label="Index">
+    <ul role="list" class="fit fit--cap index__stack" style={`--r:${r};--g:${GAP}`}>
+      {
+        items.map((item) => (
+          <li>
+            <a
+              class:list={['fit__line', { 'index__start': item.href === to('/start/') }]}
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+              style={`--w:${item.fit.w};--l:${item.fit.l}`}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="index__print">
+    <p><a href={to('/')} aria-current={path === to('/') ? 'page' : undefined}>Front page</a></p>
+    <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <p>{site.cities.join(' and ')}</p>
+    <p>
+      <a href={site.instagram} rel="noopener">Instagram</a>
+      <a href={site.youtube} rel="noopener">YouTube</a>
+    </p>
+  </div>
+</div>
+
+<style>
+  /* Without script there is nothing to open: the top line shows its links instead. */
+  .index-btn {
+    display: none;
+  }
+
+  :global(.js) .index-btn {
+    position: fixed;
+    top: var(--edge);
+    right: var(--edge);
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    min-width: 4.5rem;
+    min-height: 2.75rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.8rem 0.42rem;
+    justify-content: center;
+    border: 0;
+    border-radius: 0;
+    font-family: var(--display);
+    font-size: 1.15rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--black);
+    cursor: pointer;
+  }
+
+  .index-btn:hover {
+    color: var(--black);
+    background: var(--white);
+  }
+
+  .index-btn:focus-visible {
+    outline: 0.2rem solid var(--white);
+    outline-offset: 0;
+    box-shadow: 0 0 0 0.4rem var(--black);
+  }
+
+  .index-btn[aria-expanded='true'] {
+    color: var(--black);
+    background: var(--white);
+  }
+
+  .index-btn[aria-expanded='true']:hover {
+    color: var(--black);
+    background: var(--orange);
+  }
+
+  /* On a wide sheet the label waits until the top line is covered. */
+  @media (min-width: 860px) {
+    :global(html:not([data-index-due])) .index-btn[aria-expanded='false'] {
+      visibility: hidden;
+    }
+  }
+
+  .index {
+    --avail: calc(100svh - var(--edge) * 2 - 1rem);
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    min-height: 0;
+    align-content: stretch;
+    grid-template-rows: 1fr;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    translate: 0 -100%;
+    transition: translate 0.36s var(--paper);
+  }
+
+  .index[hidden] {
+    display: none;
+  }
+
+  .index[data-open] {
+    translate: 0 0;
+  }
+
+  .index__nav {
+    grid-column: 1 / span 8;
+    align-self: center;
+  }
+
+  .index__stack li + li {
+    margin-top: calc(100cqi * var(--g));
+  }
+
+  .index__stack a {
+    display: block;
+    text-decoration: none;
+  }
+
+  .index__stack a:hover {
+    color: var(--black);
+    background: var(--white);
+    box-shadow: 0 0 0 calc(100cqi * 0.01) var(--white);
+  }
+
+  .index__stack a:focus-visible {
+    outline: 0.25rem solid var(--orange);
+    outline-offset: 0.25rem;
+  }
+
+  .index__stack a[aria-current='page'] {
+    color: var(--aqua);
+  }
+
+  .index__stack .index__start {
+    color: var(--orange);
+  }
+
+  .index__stack .index__start:hover {
+    background: var(--orange);
+    box-shadow: 0 0 0 calc(100cqi * 0.01) var(--orange);
+  }
+
+  .index__print {
+    grid-column: 10 / -1;
+    align-self: end;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .index__print p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .index__print a {
+    display: inline-block;
+    padding-block: 0.3rem;
+  }
+
+  @media (max-width: 859px) {
+    .index {
+      --avail: calc(100svh - var(--edge) * 2 - 14rem);
+      grid-template-rows: auto;
+      align-content: space-between;
+      row-gap: 2rem;
+      padding-top: calc(var(--edge) + 4.5rem);
+    }
+
+    .index__nav,
+    .index__print {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .index {
+      transition: none;
+    }
+  }
+</style>

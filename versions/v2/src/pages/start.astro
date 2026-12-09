@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import BriefForm from '../components/BriefForm.astro';
+import FitStack from '../components/FitStack.astro';
+import Top from '../components/Top.astro';
+import { site } from '@shared/data/site';
+
+const steps = [
+  'Eric or Noelia reads your brief and answers you in person, by email.',
+  'We have a video call to look at the manuscript, the data and the date.',
+  'You receive a proposal with a closed scope, a price and two rounds of revisions.',
+];
+---
+
+<Base
+  title="Start a brief"
+  description="Tell Think Things what you are publishing and when. Flagship reports, template systems, EU project kits, accessible PDFs and annual retainers."
+>
+  <BriefForm as="h1">
+    <Top />
+  </BriefForm>
+
+  <section class="sheet sheet--white next" data-sheet aria-labelledby="next-h">
+    <FitStack as="h2" id="next-h" class="next__h" lines={['What happens', 'next']} cap />
+    <ol class="steps next__steps" role="list" style="--n:3">
+      {
+        steps.map((s, i) => (
+          <li>
+            <span class="steps__n nums" aria-hidden="true">{i + 1}</span>
+            <p class="next__p">{s}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="lead next__direct">
+      Prefer to write directly? <a class="roomy" href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .next {
+    --accent: var(--teal);
+    --avail: calc(100svh - var(--edge) * 4.5 - 19rem);
+    grid-template-rows: 1fr auto auto;
+    align-content: stretch;
+    row-gap: calc(var(--edge) * 1.25);
+  }
+
+  .next :global(.next__h) {
+    grid-column: 1 / span 6;
+    align-self: start;
+  }
+
+  .next__p {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.36;
+    max-width: 30ch;
+  }
+
+  @media (max-width: 899px) {
+    .next {
+      --avail: 200svh;
+      grid-template-rows: auto;
+      row-gap: 1.75rem;
+    }
+
+    .next :global(.next__h) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

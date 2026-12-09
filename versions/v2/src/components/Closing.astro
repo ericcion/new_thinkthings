@@ -1,0 +1,62 @@
+---
+/* The sheet that closes a page: the way into a brief, with its tabs to tear off. */
+import FitStack from './FitStack.astro';
+import Tabs from './Tabs.astro';
+import type { Ink } from './Sheet.astro';
+import { site } from '@shared/data/site';
+
+interface Props {
+  ink?: Ink;
+  /** The pack the page has been about. */
+  need?: string;
+}
+
+const { ink = 'orange', need } = Astro.props;
+---
+
+<section class:list={['sheet', `sheet--${ink}`, 'closing']} data-sheet aria-labelledby="closing-h">
+  <FitStack as="h2" id="closing-h" cap class="closing__h" lines={['Start', 'a brief']} />
+  <div class="closing__text">
+    <p class="lead">Tell us what you are publishing and when. One of us two, Eric or Noelia, answers you in person.</p>
+    <p>Or write to us directly: <a class="roomy" href={`mailto:${site.email}`}>{site.email}</a></p>
+  </div>
+  <Tabs current={need} />
+</section>
+
+<style>
+  .closing {
+    --avail: calc(100svh - var(--edge) * 2 - 12.5rem);
+    grid-template-rows: 1fr auto;
+    align-content: stretch;
+    row-gap: var(--edge);
+  }
+
+  .closing :global(.closing__h) {
+    grid-column: 1 / span 8;
+    align-self: start;
+  }
+
+  .closing__text {
+    grid-column: 9 / -1;
+    align-self: start;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .closing :global(.tabs) {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 899px) {
+    .closing {
+      --avail: 46svh;
+      grid-template-rows: auto auto auto;
+      row-gap: 1.5rem;
+    }
+
+    .closing :global(.closing__h),
+    .closing__text {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

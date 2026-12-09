@@ -1,0 +1,37 @@
+---
+/* A fitted stack: lines of Anton capitals, each one scaled to fill the measure.
+   Give `lines` to cut by hand, or `text` to have the sentence cut into even lines. */
+import { GAP, cut, measure, ratio, shape as cutToShape } from '../data/anton';
+
+interface Props {
+  lines?: string[];
+  text?: string;
+  /** With `text`: how many lines, or the line width to aim for, in em. */
+  n?: number;
+  aim?: number;
+  /** With `text`: the shape to come close to, height over width. */
+  shape?: number;
+  as?: 'h1' | 'h2' | 'h3' | 'p' | 'span' | 'div';
+  id?: string;
+  class?: string;
+  /** Fit a height as well: the parent sets --avail. */
+  cap?: boolean;
+  gap?: number;
+}
+
+const { lines, text, n, aim, shape, as: Tag = 'p', id, class: className, cap = false, gap = GAP, ...rest } = Astro.props;
+const rows = (lines ?? (shape ? cutToShape(text ?? '', shape) : cut(text ?? '', { lines: n, aim }))).map(measure);
+const r = ratio(rows, gap);
+const vars = (row: (typeof rows)[number]) =>
+  `--w:${row.w};--l:${row.l}` + (row.a ? `;--a:${row.a}` : '') + (row.b ? `;--b:${row.b}` : '');
+---
+
+<Tag class:list={['fit', { 'fit--cap': cap }, className]} id={id} style={`--r:${r};--g:${gap}`} {...rest}>
+  {
+    rows.map((row) => (
+      <>
+        <span class="fit__line" style={vars(row)}>{row.text}</span>{' '}
+      </>
+    ))
+  }
+</Tag>

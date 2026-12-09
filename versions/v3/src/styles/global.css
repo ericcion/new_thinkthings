@@ -1,0 +1,567 @@
+/* Think Things, version 3: the key figures.
+   White paper, black ink. The three brand colours are data: each means one thing, declared in the key. */
+
+:root {
+  --paper: #fff;
+  --ink: #0b0b0b;
+  --ink-2: #4b4b4b; /* secondary text, 8.7:1 on paper */
+  --ink-3: #6b6b6b; /* text of a series the key has put out, 5.3:1 on paper */
+  --grid: #d2d2d2; /* gridlines and table rules */
+  --wash: #f1f1f1; /* the ground of a row being read */
+
+  /* Data colours. Never used for anything but data. */
+  --teal: #3f8287;
+  --aqua: #8ecfd3;
+  --orange: #f07b00;
+
+  --line: 1.5px; /* the ink outline every mark carries, and the weight of an axis */
+  --label-w: clamp(11rem, 19vw, 16rem); /* the column every chart keeps for its row labels */
+
+  --text: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
+  --figure: 'Anton', 'Epilogue Variable', sans-serif; /* numerals and their units, nothing else */
+
+  --margin: clamp(1.25rem, 4.5vw, 4rem);
+  --gap: clamp(1rem, 2vw, 1.75rem);
+  --section: clamp(4.5rem, 9vw, 8.5rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --h1: clamp(2.15rem, 1.15rem + 3.3vw, 3.8rem);
+  --h2: clamp(1.85rem, 1.2rem + 2.3vw, 3.1rem);
+  --h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --num-xl: clamp(4.75rem, 2rem + 8.6vw, 9.6rem);
+  --num-l: clamp(3.25rem, 2rem + 4vw, 5.5rem);
+  --num-m: clamp(1.7rem, 1.4rem + 1vw, 2.35rem);
+}
+
+/* What each colour means. A mark takes its fill from --c and the text set on it from --on-c. */
+[data-series='policy'] {
+  --c: var(--teal);
+  --on-c: #fff;
+}
+[data-series='eu'] {
+  --c: var(--aqua);
+  --on-c: var(--ink);
+}
+[data-series='brand'] {
+  --c: var(--orange);
+  --on-c: var(--ink);
+}
+[data-series='local'] {
+  --c: var(--ink);
+  --on-c: #fff;
+}
+
+/* A pressed key entry lights its series. Every other series keeps its outline and gives up its fill. */
+html[data-key='policy'] [data-series]:not([data-series='policy']),
+html[data-key='eu'] [data-series]:not([data-series='eu']),
+html[data-key='brand'] [data-series]:not([data-series='brand']),
+html[data-key='local'] [data-series]:not([data-series='local']) {
+  --c: var(--paper);
+  --on-c: var(--ink-3);
+  --label: var(--ink-3);
+}
+
+html[data-key='policy'] [data-filter]:not([data-filter='policy']),
+html[data-key='eu'] [data-filter]:not([data-filter='eu']),
+html[data-key='brand'] [data-filter]:not([data-filter='brand']),
+html[data-key='local'] [data-filter]:not([data-filter='local']) {
+  display: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+  scrollbar-color: var(--ink) var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  font-weight: 420;
+  line-height: 1.55;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  accent-color: var(--ink);
+  caret-color: var(--ink);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+table {
+  margin: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--h1);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: var(--h2);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+h3 {
+  font-size: var(--h3);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: var(--line);
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--margin);
+  top: 0.5rem;
+  z-index: 100;
+  padding: 0.6rem 0.9rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-300%);
+}
+
+.skip:focus {
+  transform: none;
+  outline-color: var(--paper);
+  outline-offset: -6px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The page grid: twelve columns between two margins. */
+.wrap {
+  width: min(100% - 2 * var(--margin), 84rem);
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.section {
+  padding-block: var(--section) 0;
+}
+
+.section:last-of-type {
+  padding-bottom: var(--section);
+}
+
+/* A section opens with its heading on the left and one paragraph beside it. */
+.head {
+  row-gap: 0.9rem;
+  align-items: first baseline;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.head > h2 {
+  grid-column: 1 / span 6;
+}
+
+.head > .lead {
+  grid-column: 7 / -1;
+  max-width: 50ch;
+}
+
+@media (max-width: 1000px) {
+  .head > h2,
+  .head > .lead {
+    grid-column: 1 / -1;
+  }
+}
+
+.lead {
+  font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+  font-weight: 460;
+  line-height: 1.42;
+}
+
+.prose {
+  display: grid;
+  gap: 0.9em;
+  max-width: 62ch;
+}
+
+.prose ul {
+  display: grid;
+  gap: 0.5em;
+  padding-left: 1.1em;
+}
+
+.small {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* Figures. Anton is kept for these: the numeral and its short unit. */
+.num {
+  font-family: var(--figure);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  font-variant-numeric: normal;
+}
+
+.unit {
+  font-family: var(--figure);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A square of the key beside a name. The outline keeps the lighter colours at 3:1 against the paper. */
+.sw {
+  flex: none;
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  background: var(--c, var(--paper));
+  border: var(--line) solid var(--ink);
+  vertical-align: -0.04em;
+}
+
+/* Every figure carries its number and caption underneath, as in a report. */
+.fig {
+  display: block;
+}
+
+.cap {
+  margin-top: 1.1rem;
+  max-width: 68ch;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.cap b {
+  color: var(--ink);
+  font-weight: 750;
+}
+
+.cap .src {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+/* Controls are ink. The primary action is a plain black rectangle. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  min-height: 3rem;
+  padding: 0.7rem 1.15rem 0.65rem;
+  border: var(--line) solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.12s linear, color 0.12s linear;
+}
+
+.btn:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn:active {
+  translate: 0 1px;
+}
+
+.btn svg {
+  width: 1.05em;
+  height: 1.05em;
+  transition: translate 0.3s var(--ease);
+}
+
+.btn:hover svg {
+  translate: 0.2em 0;
+}
+
+.btn--small {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.85rem 0.45rem;
+  font-size: 0.95rem;
+}
+
+.btn--line {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn--line:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* A link written as an annotation: a leader line, then the note. */
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 1.75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.note::before {
+  content: '';
+  width: 1.75rem;
+  height: var(--line);
+  background: currentColor;
+  transition: width 0.3s var(--ease);
+}
+
+.note:hover::before {
+  width: 2.75rem;
+}
+
+.note svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* A table of facts: a label, a value, and a rule that separates one row from the next. */
+.facts {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.facts caption {
+  caption-side: bottom;
+  text-align: left;
+}
+
+.facts th,
+.facts td {
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--grid);
+  text-align: left;
+  vertical-align: top;
+}
+
+.facts tr:first-child th,
+.facts tr:first-child td {
+  border-top: var(--line) solid var(--ink);
+}
+
+.facts th {
+  width: 38%;
+  padding-right: 1rem;
+  font-weight: 700;
+}
+
+/* A plate: a photograph of the work, in full colour, numbered underneath. */
+.plate img {
+  width: 100%;
+}
+
+.plate figcaption {
+  margin-top: 0.55rem;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.plate figcaption b {
+  color: var(--ink);
+  font-weight: 750;
+}
+
+/* Plotted, not animated. A figure draws itself once when it comes into view: its axis, then its marks,
+   then its labels. Without the "plot" class (no script, or reduced motion) everything is simply there. */
+.plot [data-figure] [data-draw='axis'] {
+  transform-origin: left center;
+  transition: transform 0.5s var(--ease), opacity 0.2s linear;
+}
+
+.plot [data-figure] [data-draw='mark'] {
+  transform-origin: left center;
+  transition: transform 0.7s var(--ease) calc(0.25s + var(--i, 0) * 0.06s);
+}
+
+.plot [data-figure] [data-draw='rise'] {
+  transform-origin: center bottom;
+  transition: transform 0.6s var(--ease) calc(0.2s + var(--i, 0) * 0.035s),
+    opacity 0.2s linear calc(0.2s + var(--i, 0) * 0.035s);
+}
+
+.plot [data-figure] [data-draw='label'] {
+  transition: opacity 0.35s linear calc(0.55s + var(--i, 0) * 0.06s);
+}
+
+.plot [data-figure]:not([data-drawn]) [data-draw='axis'] {
+  transform: scaleX(0);
+}
+
+.plot [data-figure]:not([data-drawn]) [data-draw='mark'] {
+  transform: scaleX(0);
+}
+
+.plot [data-figure]:not([data-drawn]) [data-draw='rise'] {
+  transform: scale(0.2);
+  opacity: 0;
+}
+
+.plot [data-figure]:not([data-drawn]) [data-draw='label'] {
+  opacity: 0;
+}
+
+/* The reading of a mark: a guide from the mark to its axis and a flag with the exact value. */
+.guide {
+  position: absolute;
+  z-index: 3;
+  width: 0;
+  border-left: var(--line) solid var(--ink);
+  pointer-events: none;
+}
+
+.guide__flag {
+  position: absolute;
+  left: 0;
+  translate: -50% 0;
+  padding: 0.2rem 0.45rem 0.15rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.guide[data-axis-at='top'] .guide__flag {
+  bottom: 100%;
+}
+
+.guide[data-axis-at='bottom'] .guide__flag {
+  top: 100%;
+}
+
+.guide[hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .sw,
+  [data-mark-fill] {
+    forced-color-adjust: none;
+  }
+}
+
+@media print {
+  .site-header,
+  .key,
+  .site-footer nav {
+    position: static;
+  }
+}

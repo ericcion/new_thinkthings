@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import FitStack from '../components/FitStack.astro';
+import Front from '../components/Front.astro';
+import Go from '../components/Go.astro';
+import Told from '../components/Told.astro';
+import { to } from '@shared/data/paths';
+import { packs, site } from '@shared/data/site';
+
+const kit = packs.find((p) => p.id === 'eu-kit')!;
+
+const contents = [
+  ['Identity', 'Logo, palette, typography, icon set and a photographic style, with a short guide for the partners.'],
+  ['Deliverable templates', 'Word and PowerPoint templates for deliverables, reports and presentations, ready for every partner to use.'],
+  ['Poster and roll-up', 'For kick-off meetings, conferences and stands.'],
+  ['Brochure', 'The project in one fold, for print and PDF.'],
+  ['Basic website', 'The project, its partners, news and downloads.'],
+  ['Annual fee', 'Updates through the life of the project: new covers, event material, infographics of results.'],
+  ['Revisions', 'Two rounds on each piece. Further rounds are priced in the proposal.'],
+];
+
+const subject = encodeURIComponent('Design subcontractor for an EU proposal');
+---
+
+<Base
+  title="EU project communication kit"
+  description="Identity, deliverable templates, poster, roll-up, brochure and a basic website for Horizon Europe, LIFE and Interreg consortia. From 7,500 € plus an annual fee."
+>
+  <Front
+    ink="teal"
+    lines={['EU project', 'communication', 'kit']}
+    image="ce-poster-held"
+    alt="A person holding the CELINE project poster in front of their face, beside a plant."
+  >
+    <p class="lead">
+      What a Horizon Europe, LIFE or Interreg project needs to look like one project from its first deliverable: an
+      identity, templates, print material and a basic website. One studio, and one price you can write into the budget.
+    </p>
+    <div class="acts">
+      <a class="press" href={to('/start/?need=eu-kit')}>Start a brief <Go /></a>
+      <p class="small"><strong class="nums">{kit.price}</strong> {kit.unit}</p>
+    </div>
+  </Front>
+
+  <section class="sheet sheet--white split" data-sheet aria-labelledby="kit-h">
+    <FitStack as="h2" id="kit-h" class="split__h" lines={['What is in the kit']} />
+    <p class="lead split__lead">
+      The communication work package asks for the same things in almost every project. We make them as one system, so the
+      poster, the deliverable and the website belong together.
+    </p>
+    <dl class="rows split__body">
+      {
+        contents.map(([k, v]) => (
+          <div>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="sheet sheet--orange proposal" data-sheet aria-labelledby="proposal-h">
+    <FitStack as="h2" id="proposal-h" class="proposal__h" lines={['Still writing', 'the proposal?']} cap />
+    <div class="proposal__text">
+      <p class="lead">
+        Name us as your design subcontractor. Tell us the call and the deadline, and we send you a scope and a price to
+        put in the budget.
+      </p>
+      <p>
+        Communication and dissemination are scored in the evaluation. A kit with a name and a figure behind it is easier
+        to defend than a line that says “design, to be decided”.
+      </p>
+      <a class="press" href={`mailto:${site.email}?subject=${subject}`}>Write to us <Go /></a>
+    </div>
+  </section>
+
+  <Told slug="celine" ink="black" image="ce-posters-street" rows={['Through', 'Sector', 'Kit']} level="h2" />
+  <Told slug="v2market" ink="aqua" image="v2-branding" rows={['Sector', 'Kit']} level="h2" flip />
+
+  <Closing need="eu-kit" />
+</Base>
+
+<style>
+  .proposal {
+    --avail: calc(100svh - var(--edge) * 2 - 15rem);
+    grid-template-rows: 1fr auto;
+    align-content: stretch;
+    row-gap: var(--edge);
+  }
+
+  .proposal :global(.proposal__h) {
+    align-self: start;
+  }
+
+  .proposal__text {
+    grid-column: 7 / -1;
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+  }
+
+  @media (max-width: 899px) {
+    .proposal {
+      --avail: 200svh;
+      grid-template-rows: auto auto;
+      row-gap: 1.5rem;
+    }
+
+    .proposal__text {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,252 @@
+---
+/* The key figures of the studio. Each numeral stands on a strip of marks that counts it out,
+   one mark per thing, in the colours of the key. */
+import { to } from '@shared/data/paths';
+import { clients, site } from '@shared/data/site';
+import Picto from './Picto.astro';
+import { people } from '../data/people';
+import { counts, fmt, lowest, portfolio, priced } from '../data/figures';
+
+const cities = site.cities.join(' and ');
+const tallest = Math.max(...priced.map((p) => p.high ?? p.low));
+const article = (short: string) => (/^[aeiou]/i.test(short) || short.startsWith('EU') ? 'an' : 'a');
+---
+
+<ul role="list" class="kf grid" data-thesis>
+  <li class="kf__item">
+    <a href={to('/studio/')}>
+      <span class="kf__num num">{people.length}</span>
+      <span class="kf__marks" aria-hidden="true">
+        {people.map(() => <Picto name="person" size="1.9rem" />)}
+      </span>
+      <span class="kf__cap">designers, in {cities}</span>
+    </a>
+  </li>
+
+  <li class="kf__item">
+    <a href={to('/work/')}>
+      <span class="kf__num num">{counts.cases}</span>
+      <span class="kf__marks kf__marks--units" aria-hidden="true">
+        {portfolio.map((c) => <i class="kf__unit" data-series={c.group} />)}
+      </span>
+      <span class="kf__cap">clients and projects in the portfolio</span>
+    </a>
+  </li>
+
+  <li class="kf__item">
+    <a href={to('/#clients')}>
+      <span class="kf__num num">{counts.clients}</span>
+      <span class="kf__marks kf__marks--dots" aria-hidden="true">
+        {clients.policy.map(() => <i class="kf__dot" data-series="policy" />)}
+        {clients.brands.map(() => <i class="kf__dot" data-series="brand" />)}
+      </span>
+      <span class="kf__cap">clients we can name: {counts.associations} associations and institutes, {counts.brands} brands</span>
+    </a>
+  </li>
+
+  <li class="kf__item">
+    <a href={to('/#prices')}>
+      <span class="kf__num num">{counts.packs}</span>
+      <span class="kf__marks kf__marks--cols" aria-hidden="true">
+        {
+          priced.map((p) => (
+            <i
+              class="kf__col"
+              data-series={p.series}
+              style={`--h:${(p.high ?? p.low) / tallest}; --b:${p.high ? p.low / tallest : 0}`}
+            />
+          ))
+        }
+      </span>
+      <span class="kf__cap">packages with a closed scope and a published price</span>
+    </a>
+  </li>
+
+  <li class="kf__item kf__item--wide" data-series={lowest.series}>
+    <a href={to(`/#prices-${lowest.id}`)}>
+      <span class="visually-hidden">from {fmt(lowest.low)} €</span>
+      <span class="kf__num num" aria-hidden="true">
+        <span class="kf__from unit">from</span>{fmt(lowest.low)}<span class="kf__eur">€</span>
+      </span>
+      <span class="kf__marks" aria-hidden="true">
+        <Picto name="file" size="1.9rem" />
+      </span>
+      <span class="kf__cap">
+        is the lowest price on the list: {article(lowest.short)} {lowest.short}, {lowest.unit}
+      </span>
+    </a>
+  </li>
+</ul>
+
+<style>
+  .kf {
+    row-gap: clamp(1.75rem, 4vw, 2.5rem);
+    margin: 0;
+  }
+
+  .kf__item {
+    grid-column: span 2;
+    min-width: 0;
+  }
+
+  .kf__item--wide {
+    grid-column: span 4;
+  }
+
+  .kf a {
+    display: grid;
+    justify-items: start;
+    gap: 0.7rem;
+    height: 100%;
+    align-content: start;
+    text-decoration: none;
+  }
+
+  .kf__num {
+    position: relative;
+    display: block;
+    font-size: var(--num-xl);
+    line-height: 0.84;
+    white-space: nowrap;
+  }
+
+  /* "From" rides at the head of the numeral, the way a unit does. */
+  .kf__from {
+    display: inline-block;
+    margin-right: 0.18em;
+    font-size: 0.17em;
+    line-height: 1;
+    vertical-align: top;
+    translate: 0 0.55em;
+  }
+
+  .kf__marks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 3px;
+    min-height: 1.9rem;
+    max-width: 100%;
+  }
+
+  .kf__unit,
+  .kf__dot {
+    width: 0.78rem;
+    height: 0.78rem;
+    background: var(--c);
+    border: var(--line) solid var(--ink);
+  }
+
+  .kf__marks--units {
+    display: grid;
+    grid-template-columns: repeat(11, 0.78rem);
+    align-content: end;
+  }
+
+  .kf__marks--dots {
+    display: grid;
+    grid-template-columns: repeat(7, 0.78rem);
+    align-content: end;
+  }
+
+  .kf__dot {
+    border-radius: 50%;
+  }
+
+  .kf__marks--cols {
+    align-items: flex-end;
+    height: 1.9rem;
+    gap: 4px;
+    border-bottom: var(--line) solid var(--ink);
+  }
+
+  .kf__col {
+    width: 0.78rem;
+    height: calc((var(--h) - var(--b)) * 100%);
+    margin-bottom: calc(var(--b) * 1.9rem);
+    min-height: 4px;
+    background: var(--c);
+    border: var(--line) solid var(--ink);
+    border-bottom: 0;
+  }
+
+  .kf__eur {
+    margin-left: 0.1em;
+  }
+
+  .kf__cap {
+    max-width: 19ch;
+    font-size: 0.95rem;
+    font-weight: 560;
+    line-height: 1.3;
+    text-wrap: pretty;
+    text-decoration: underline transparent;
+    text-decoration-thickness: var(--line);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.12s linear;
+  }
+
+  .kf__item--wide .kf__cap {
+    max-width: 30ch;
+  }
+
+  .kf a:hover .kf__cap,
+  .kf a:focus-visible .kf__cap {
+    text-decoration-color: currentColor;
+  }
+
+  @media (max-width: 1100px) {
+    .kf__item {
+      grid-column: span 3;
+    }
+
+    .kf__item--wide {
+      grid-column: 1 / -1;
+    }
+
+    /* On its own row, the price sets its mark and its caption beside it, on the line the numeral stands on. */
+    .kf__item--wide a {
+      grid-template-columns: auto auto minmax(0, 1fr);
+      align-items: end;
+      column-gap: 1rem;
+    }
+
+    .kf__item--wide .kf__marks {
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .kf__item--wide a {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .kf {
+      row-gap: 1.4rem;
+    }
+
+    .kf__item {
+      grid-column: span 6;
+    }
+
+    .kf__item--wide {
+      grid-column: 1 / -1;
+    }
+
+    .kf a {
+      gap: 0.5rem;
+    }
+
+    .kf__cap {
+      font-size: 0.88rem;
+    }
+  }
+
+  /* The narrowest phones: seven marks to a row, so the strip of 21 fits its column. */
+  @media (max-width: 360px) {
+    .kf__marks--units {
+      grid-template-columns: repeat(7, 0.78rem);
+    }
+  }
+</style>

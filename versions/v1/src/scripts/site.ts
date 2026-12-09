@@ -70,6 +70,8 @@ function initThoughts() {
     /* How far it may still be moved aside in this frame, so making room is a glide and never a jump. */
     give: 0,
     ducked: false,
+    /* Its two dots are hidden while they would lie under the open thought. */
+    bare: false,
   }));
   type Thought = (typeof all)[number];
 
@@ -161,14 +163,17 @@ function initThoughts() {
     const rest = b.r * (1 - shrink * recede * (1 - b.out));
     return roomy ? rest + (pillH / 2 - rest) * b.out : rest;
   };
-  const free = (b: Thought) => (b === hovered || b === current ? 0 : 1);
+  /* The open thought does not give way, nor the one under the pointer, nor one that is still shrinking shut:
+     it closes where it stood. */
+  const free = (b: Thought) => (b === hovered || b === current || b.out > 0.05 ? 0 : 1);
   const far = (b: Thought) => b.x + (roomy ? reach() * b.out * (b.flip ? -1 : 1) : 0);
   const nearest = (b: Thought, x: number) => clamp(x, Math.min(b.x, far(b)), Math.max(b.x, far(b)));
   const opened = (b: Thought) => roomy && !free(b) && b.out > 0.02;
 
   /* A thought the open one reaches steps aside by the shortest way that has room for it, and keeps to that way:
      pushed straight up or down it would often be pinned against the edge of the field, half covered.
-     One that would have to travel far, from right under the open thought, has no way out and ducks instead. */
+     One that would have to travel far, from right under the open thought, has no way out and ducks instead.
+     Only its round body has to get clear: dots left under the open thought are simply hidden. */
   const leave = (m: Thought, bar: Thought) => {
     const half = pillH / 2;
     const r = m.r * (1 - shrink);
@@ -183,15 +188,15 @@ function initThoughts() {
         cost = travel;
       }
     };
-    /* Above, its own two dots have to clear the open thought as well. */
-    const up = Math.min(bar.toY - need, bar.toY - half - 4 - r * (TAIL.y + TAIL.r));
-    offer(1, up >= top + m.r, m.y - up);
-    offer(2, bar.toY + need <= lowest(m.r, height, pillH), bar.toY + need - m.y);
-    offer(3, from - need >= edge + m.r, m.x - (from - need));
-    offer(4, from + reach() + need <= width - edge - m.r, from + reach() + need - m.x);
-    return cost > 110 ? -1 : way;
+    /* Room is judged with the thinnest of gaps, so a thought that only has to squeeze up a little may stay. */
+    const tight = need - FIELD.gap * 0.6 + 2;
+    offer(1, bar.toY - tight >= top + m.r, m.y - (bar.toY - need));
+    offer(2, bar.toY + tight <= lowest(m.r, height, pillH), bar.toY + need - m.y);
+    offer(3, from - tight >= edge + m.r, m.x - (from - need));
+    offer(4, from + reach() + tight <= width - edge - m.r, from + reach() + need - m.x);
+    return cost > 100 ? -1 : way;
   };
-  /* The direction it is sent in: always its chosen way, for its body and its dots alike, so the two never disagree. */
+  /* The direction it is sent in: always its chosen way. */
   const sent = (m: Thought, bar: Thought): [number, number] | null => {
     if (!m.exit) m.exit = leave(m, bar);
     if (m.exit < 1) return null;
@@ -211,7 +216,7 @@ function initThoughts() {
     if (distance >= least) return;
     let nx = dx / distance;
     let ny = dy / distance;
-    let push = (least - distance) * 0.6;
+    const push = (least - distance) * 0.6;
 
     const bar = opened(a) ? a : opened(b) ? b : null;
     if (bar) {
@@ -220,14 +225,16 @@ function initThoughts() {
       if (!way) return;
       nx = way[0] * (m === b ? 1 : -1);
       ny = way[1] * (m === b ? 1 : -1);
-      push = Math.min(push, m.give);
-      m.give -= push;
     }
-
-    a.x -= nx * push * (aFree / (aFree + bFree));
-    a.y -= ny * push * (aFree / (aFree + bFree));
-    b.x += nx * push * (bFree / (aFree + bFree));
-    b.y += ny * push * (bFree / (aFree + bFree));
+    /* Every push is paced, so making room is a glide and a thought coming back never shoves its neighbour. */
+    const forA = Math.min(push * (aFree / (aFree + bFree)), a.give);
+    const forB = Math.min(push * (bFree / (aFree + bFree)), b.give);
+    a.give -= forA;
+    b.give -= forB;
+    a.x -= nx * forA;
+    a.y -= ny * forA;
+    b.x += nx * forB;
+    b.y += ny * forB;
     /* Whatever speed carried them together is spent. */
     const closing = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
     if (closing < 0) {
@@ -251,27 +258,20 @@ function initThoughts() {
     if (distance >= least) return;
     let push = (least - distance) * 0.6;
     if (free(b)) {
-      if (opened(owner)) {
-        if (b.exit === -1) return;
-        push = Math.min(push, b.give);
-        b.give -= push;
-      }
+      if (opened(owner) && b.exit === -1) return;
+      push = Math.min(push, b.give);
+      b.give -= push;
       b.x += (dx / distance) * push;
       b.y += (dy / distance) * push;
       return;
     }
-    /* Its dots are under the open thought: it moves on, the way it was already leaving. */
-    let nx = -dx / distance;
-    let ny = -dy / distance;
-    if (opened(b)) {
-      const way = sent(owner, b);
-      if (!way) return;
-      [nx, ny] = way;
-      push = Math.min(push, owner.give);
-      owner.give -= push;
-    }
-    owner.x += nx * push;
-    owner.y += ny * push;
+    /* Under the open thought its dots are hidden instead (see duck), so only the thought under the pointer,
+       not yet open, is kept clear of here. */
+    if (opened(b)) return;
+    push = Math.min(push, owner.give);
+    owner.give -= push;
+    owner.x -= (dx / distance) * push;
+    owner.y -= (dy / distance) * push;
   };
 
   /* Everything is eased apart a few times over, and the walls have the last word, so nothing leaves the field. */
@@ -297,38 +297,63 @@ function initThoughts() {
     }
   };
 
-  /* A thought with no way to step aside (a narrow field, a corner, or a place right under the open one) ducks
-     out of sight instead of showing in pieces around it, and comes back where it was. So does one that is
-     still caught under it a moment after it has opened. */
   /* The two dots as they are drawn, in units of the thought's radius: across, down, radius. */
   const DOTS = [
     [-0.4, 1.288, 0.288],
     [-0.81, 1.688, 0.156],
   ];
-  const covered = (bar: Thought, b: Thought, slack: number) => {
+  /* How deep a circle reaches into the open thought, its own two dots included. Above zero, it is under it. */
+  const into = (bar: Thought, x: number, y: number, r: number) => {
     const half = pillH / 2;
     const left = (bar.flip ? bar.toX - reach() : bar.toX) - half;
-    const r = girth(b);
-    const hit = (x: number, y: number, size: number) =>
-      Math.hypot(x - clamp(x, left, left + pillW), y - clamp(y, bar.toY - half, bar.toY + half)) < size + slack;
-    const tail = Math.hypot(b.x - (bar.toX + TAIL_OPEN.x * half), b.y - (bar.toY + TAIL_OPEN.y * half));
-    return (
-      hit(b.x, b.y, r) ||
-      DOTS.some(([across, down, size]) => hit(b.x + across * r, b.y + down * r, size * r)) ||
-      tail < TAIL_OPEN.r * half + r + slack
-    );
+    const plate = r - Math.hypot(x - clamp(x, left, left + pillW), y - clamp(y, bar.toY - half, bar.toY + half));
+    const tail = TAIL_OPEN.r * half + r - Math.hypot(x - (bar.toX + TAIL_OPEN.x * half), y - (bar.toY + TAIL_OPEN.y * half));
+    return Math.max(plate, tail);
   };
+  const covered = (bar: Thought, b: Thought, slack: number) => into(bar, b.x, b.y, girth(b)) > -slack;
+  const dotted = (bar: Thought, b: Thought, slack: number) => {
+    const r = girth(b);
+    return DOTS.some(([across, down, size]) => into(bar, b.x + across * r, b.y + down * r, size * r) > -slack);
+  };
+  /* Pressed against another thought or its dots, with nowhere left to go. */
+  const crowded = (b: Thought) => {
+    const rb = girth(b);
+    const onDots = (p: Thought, rp: number, q: Thought, rq: number) =>
+      !p.bare && DOTS.some(([across, down, size]) => Math.hypot(p.x + across * rp - q.x, p.y + down * rp - q.y) < size * rp + rq - 3);
+    return bodies.some((o) => {
+      if (o === b || o === current || o.ducked) return false;
+      const ro = girth(o);
+      return Math.hypot(b.x - o.x, b.y - o.y) < rb + ro - 3 || onDots(b, rb, o, ro) || onDots(o, ro, b, rb);
+    });
+  };
+
+  /* A thought with no way to step aside (a narrow field, a corner, or a place right under the open one) ducks
+     out of sight instead of showing in pieces around it, and comes back where it was once the open one has
+     shut. So does one that, a moment after the opening, is still caught under it or pressed against another.
+     A thought that is clear but whose dots are not keeps its place and loses only its dots for the while. */
   const duck = (late = performance.now() - since > 700) => {
-    for (const b of bodies) {
-      const under =
-        !!current &&
-        b !== current &&
-        (b.ducked || !roomy || b.exit === -1
-          ? covered(current, b, b.ducked ? 14 : 6)
-          : late && covered(current, b, -4));
-      if (under === b.ducked) continue;
-      b.ducked = under;
-      b.el.toggleAttribute('data-ducked', under);
+    if (!current && bodies.some((b) => b.out > 0.1)) return;
+    const plate = current;
+    const set = (b: Thought, key: 'ducked' | 'bare', on: boolean) => {
+      if (b[key] === on) return;
+      b[key] = on;
+      b.el.toggleAttribute(`data-${key}`, on);
+    };
+    /* The ones pushed furthest from home are looked at first: they are the ones in the crush. */
+    const order = late ? [...bodies].sort((p, q) => Math.hypot(q.x - q.homeX, q.y - q.homeY) - Math.hypot(p.x - p.homeX, p.y - p.homeY)) : bodies;
+    for (const b of order) {
+      if (!plate || b === plate) {
+        set(b, 'ducked', false);
+        set(b, 'bare', false);
+        continue;
+      }
+      const stuck = !roomy || b.exit === -1;
+      set(
+        b,
+        'ducked',
+        b.ducked || (stuck ? covered(plate, b, 6) : late && (covered(plate, b, -4) || (b.exit > 0 && crowded(b)))),
+      );
+      set(b, 'bare', !b.ducked && dotted(plate, b, b.bare ? 10 : 3));
     }
   };
 
@@ -358,7 +383,7 @@ function initThoughts() {
         b.y += (b.toY - b.y) * ease(10);
         continue;
       }
-      if (b === hovered) {
+      if (b === hovered || b.out > 0.05) {
         b.vx = b.vy = 0;
         continue;
       }
@@ -471,7 +496,13 @@ function initThoughts() {
     current = b;
     aim(b);
     /* Each of the others learns its way out now, so the ones that must duck start as the thought starts to open. */
-    for (const other of bodies) other.exit = other === b || !roomy ? 0 : leave(other, b);
+    for (const other of bodies) {
+      other.exit = other === b || !roomy ? 0 : leave(other, b);
+      if (other.ducked) {
+        other.ducked = false;
+        other.el.removeAttribute('data-ducked');
+      }
+    }
     b.el.setAttribute('data-open', '');
     root.setAttribute('data-busy', '');
     if (reduce.matches) settle();

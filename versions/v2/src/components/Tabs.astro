@@ -1,0 +1,171 @@
+---
+/* The tear-off strip along the bottom edge of a sheet: one tab per kind of job. Tearing one off starts a brief. */
+import { to } from '@shared/data/paths';
+import { packs } from '@shared/data/site';
+
+interface Props {
+  /** The pack this sheet has been talking about: its tab is already inked. */
+  current?: string;
+}
+
+const { current } = Astro.props;
+const article = (short: string) => (/^[aeiou]/i.test(short) || short.startsWith('EU') ? 'an' : 'a');
+const tabs = [
+  ...packs.map((p) => ({ id: p.id, name: `${article(p.short)} ${p.short}`, price: `${p.price}${p.unit ? ' ' + p.unit : ''}` })),
+  { id: 'other', name: 'not sure yet', price: 'we will work it out' },
+];
+---
+
+<nav class="tabs" aria-label="Start a brief for">
+  <p class="tabs__say anton">We need</p>
+  <ul role="list" class="tabs__row">
+    {
+      tabs.map((t) => (
+        <li>
+          <a class:list={['tab', { 'tab--current': t.id === current }]} href={to(`/start/?need=${t.id}`)}>
+            <span class="tab__text">
+              <span class="tab__name anton">{t.name}</span>
+              <span class="tab__price nums">{t.price}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .tabs {
+    --tab: 10.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+    column-gap: var(--gut);
+    align-items: end;
+    margin: 0 calc(var(--edge) * -1) calc(var(--edge) * -1);
+    padding-left: var(--edge);
+    /* The perforation between the sheet and its tabs. */
+    border-top: 0.16rem dashed var(--ink);
+  }
+
+  .tabs__say {
+    align-self: center;
+    font-size: clamp(1.6rem, 1rem + 2.2vw, 3rem);
+  }
+
+  .tabs__row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .tabs__row li {
+    display: flex;
+  }
+
+  .tab {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    height: var(--tab);
+    padding: 0.9rem 0.75rem 1.1rem;
+    text-decoration: none;
+    /* The cut between two tabs. */
+    border-left: 0.16rem dashed var(--ink);
+  }
+
+  /* Upright, reading from the bottom edge up, as on a notice with its number to tear off. */
+  .tab__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    max-height: 100%;
+  }
+
+  .tab__name {
+    font-size: clamp(1.15rem, 0.8rem + 0.9vw, 1.6rem);
+    line-height: 1;
+  }
+
+  .tab__price {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .tab:hover,
+  .tab--current {
+    color: var(--over, var(--ground));
+    background: var(--ink);
+    box-shadow: none;
+  }
+
+  /* A tab being torn hangs a little lower. */
+  .tab:hover {
+    translate: 0 0.4rem;
+  }
+
+  .tab--current:hover {
+    color: var(--black);
+    background: var(--white);
+  }
+
+  :global(.sheet--white) .tab--current:hover {
+    color: var(--black);
+    background: var(--orange);
+  }
+
+  .tab:focus-visible {
+    outline-offset: -0.5rem;
+  }
+
+  .tab:hover:focus-visible,
+  .tab--current:focus-visible {
+    outline-color: var(--ground);
+  }
+
+  /* On a narrow sheet the tabs lie down, one under the other. */
+  @media (max-width: 899px) {
+    .tabs {
+      grid-template-columns: minmax(0, 1fr);
+      padding-left: 0;
+      border-top: 0;
+    }
+
+    .tabs__say {
+      padding: 0 var(--edge) 0.6rem;
+    }
+
+    .tabs__row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tab {
+      height: auto;
+      min-height: 3rem;
+      align-items: center;
+      padding: 0.7rem var(--edge) 0.6rem;
+      border-left: 0;
+      border-top: 0.16rem dashed var(--ink);
+    }
+
+    .tab__text {
+      flex: 1;
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+      flex-wrap: wrap;
+      writing-mode: horizontal-tb;
+      rotate: none;
+    }
+
+    .tab__name {
+      font-size: 1.35rem;
+    }
+
+    .tab:hover {
+      translate: 0.4rem 0;
+    }
+  }
+</style>

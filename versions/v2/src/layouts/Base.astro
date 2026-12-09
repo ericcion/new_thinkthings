@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/epilogue/wght.css';
+import '../styles/wall.css';
+import antonLatin from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
+import antonLatinExt from '@fontsource/anton/files/anton-latin-ext-400-normal.woff2?url';
+
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Index from '../components/Index.astro';
+import Imprint from '../components/Imprint.astro';
+import { img } from '@shared/data/images';
+import { to } from '@shared/data/paths';
+import { jsonLd } from '@shared/data/schema';
+import { site } from '@shared/data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: ImageMetadata;
+}
+
+const { title, description = site.description, image = img('he-quarterly-covers') } = Astro.props;
+const fullTitle = title === site.name ? `${site.name} | Report design studio, Barcelona` : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site);
+/* A build served anywhere but the studio's own domain is a preview, and stays out of search results. */
+const preview = Astro.site?.hostname !== new URL(site.url).hostname;
+
+/* Anton is declared here rather than through its package's stylesheet, so it can block for a moment
+   instead of swapping: every headline is fitted to Anton's own widths, and a fallback would not fit. */
+const faces = `
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:block;src:url(${antonLatin}) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:block;src:url(${antonLatinExt}) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {preview && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" href={to('/favicon.png')} />
+    <link rel="apple-touch-icon" href={to('/apple-touch-icon.png')} />
+    <meta name="theme-color" content="#f07b00" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href={to('/sitemap-index.xml')} />
+    <link rel="preload" href={antonLatin} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={faces}></style>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="wall" data-wall>
+      <main id="main">
+        <slot />
+      </main>
+      <Imprint />
+    </div>
+    <Index />
+    <script>
+      import '../scripts/wall.ts';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* The main element lends its sheets to the wall, so the last of them can be pasted over by the imprint. */
+  #main {
+    display: contents;
+  }
+</style>

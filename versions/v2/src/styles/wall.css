@@ -1,0 +1,761 @@
+/* Think Things, version 2. The poster wall.
+   One sheet per idea, each in a single ink of the brand: orange, teal, aqua, white, black.
+   Brand: Anton (capitals, fitted to the sheet) and Epilogue (small print). */
+
+:root {
+  --orange: #f07b00;
+  --teal: #3f8287;
+  --aqua: #8ecfd3;
+  --black: #0b0b0b;
+  --white: #fff;
+
+  /* The margin of a sheet and the gutter of its twelve columns. */
+  --edge: clamp(1rem, 3.2vw, 3rem);
+  --gut: clamp(0.75rem, 1.6vw, 1.5rem);
+
+  --display: 'Anton', 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Narrow', sans-serif;
+  --text: 'Epilogue Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* The rule under a link. */
+  --rule: 0.14em;
+  /* Ink changes at once; paper moves fast and lands square. */
+  --ink-time: 70ms;
+  --paper: cubic-bezier(0.16, 0.84, 0.24, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--text);
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  color: var(--black);
+  background: var(--black);
+  scrollbar-color: var(--black) var(--white);
+}
+
+body {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset,
+legend,
+pre {
+  margin: 0;
+  padding: 0;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* --- Sheets ------------------------------------------------------------ */
+
+.sheet {
+  --ground: var(--white);
+  --ink: var(--black);
+  /* The ink of the fitted type, where it differs from the small print. */
+  --loud: var(--black);
+  /* The ink a photograph is printed in, and the ground behind one mounted whole. */
+  --plate: var(--aqua);
+  --mount: var(--aqua);
+  /* What a strong word is printed in when it has to stand out from the rest. */
+  --accent: var(--ink);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gut);
+  align-content: start;
+  min-height: 100svh;
+  padding: var(--edge);
+  color: var(--ink);
+  background: var(--ground);
+  overflow: clip;
+}
+
+.sheet > * {
+  grid-column: 1 / -1;
+}
+
+.sheet--orange {
+  --ground: var(--orange);
+  --plate: var(--orange);
+  --mount: var(--black);
+}
+
+.sheet--teal {
+  --ground: var(--teal);
+  --loud: var(--white);
+  --plate: var(--teal);
+  --mount: var(--black);
+}
+
+.sheet--aqua {
+  --ground: var(--aqua);
+  --plate: var(--aqua);
+  --mount: var(--black);
+}
+
+.sheet--white {
+  --plate: var(--aqua);
+  --mount: var(--aqua);
+}
+
+.sheet--black {
+  --ground: var(--black);
+  --ink: var(--white);
+  --loud: var(--white);
+  --plate: var(--orange);
+  --mount: var(--teal);
+  --accent: var(--orange);
+}
+
+/* What the sheet itself is printed in, for the things on it that carry inks of their own;
+   and what type is printed in when it stands on a block of the sheet's ink. That is the ground,
+   except on teal, which is too dark to read at small sizes on black. */
+.sheet {
+  --sheet-ink: var(--ink);
+  --sheet-ground: var(--ground);
+  --over: var(--ground);
+}
+
+.sheet--teal {
+  --over: var(--white);
+}
+
+/* Pasting: a sheet holds while the next one slides over it. A sheet taller than the window
+   scrolls to its end first; the script measures it and sets --h. Each sheet is given a moment
+   on its own before the next one starts to cover it (--hold), so what stands at its foot can be
+   read and pressed. */
+.wall {
+  --hold: 28svh;
+}
+
+.wall[data-paste] > .sheet,
+.wall[data-paste] > main > .sheet {
+  position: sticky;
+  top: min(0px, calc(100svh - var(--h, 100svh)));
+  margin-bottom: var(--hold);
+}
+
+/* The last sheet has nothing to wait for. A sheet with a form on it is never covered:
+   it leaves the window the ordinary way, so its button stays where a hand or a tool expects it. */
+.wall[data-paste] > .sheet:last-child {
+  margin-bottom: 0;
+}
+
+.wall[data-paste] > main > .sheet[data-loose] {
+  position: relative;
+  top: auto;
+  margin-bottom: 0;
+}
+
+/* While the index is open, the wall behind it holds still. */
+html[data-index-open] {
+  overflow: hidden;
+}
+
+@media print {
+  .wall[data-paste] > .sheet,
+  .wall[data-paste] > main > .sheet {
+    position: relative;
+    top: auto;
+    margin-bottom: 0;
+  }
+
+  .sheet {
+    min-height: 0;
+    break-inside: avoid;
+  }
+}
+
+::selection {
+  color: var(--white);
+  background: var(--black);
+}
+
+.sheet--black ::selection {
+  color: var(--black);
+  background: var(--white);
+}
+
+/* --- Fitted stacks ------------------------------------------------------ */
+
+/* Every line fills the measure. Its size comes from the stack's own width (a container unit)
+   divided by the line's width in em, worked out at build time from Anton's metrics. */
+.fit {
+  container-type: inline-size;
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.859;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  white-space: nowrap;
+  color: var(--loud);
+}
+
+/* A line's box is only as tall as its capitals, but the browser still counts the type's full
+   ascent and descent as part of the line: on type this large that spills a long way over the
+   neighbours and would take their clicks. The clip keeps each line to its own ink. */
+.fit__line {
+  display: block;
+  font-size: calc(100cqi / var(--w));
+  margin-inline-start: calc(var(--l, 0) * -1em);
+  padding-block: calc(var(--a, 0) * 1em) calc(var(--b, 0) * 1em);
+  clip-path: inset(-0.06em -0.03em);
+}
+
+.fit__line + .fit__line {
+  margin-block-start: calc(100cqi * var(--g, 0.02));
+}
+
+/* A stack that has to fit a height as well: --avail is the height it may take. */
+.fit--cap {
+  inline-size: min(100%, calc(var(--avail) / var(--r)));
+}
+
+/* --- Small print -------------------------------------------------------- */
+
+.lead {
+  font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.26;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+.small {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* A credit line: who, what, for whom. */
+.credit {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.anton {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+
+.nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.prose > * + * {
+  margin-top: 0.9em;
+}
+
+.prose {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.prose ul {
+  padding-left: 1.1em;
+}
+
+.prose li + li {
+  margin-top: 0.5em;
+}
+
+.prose li::marker {
+  color: currentColor;
+}
+
+/* --- Links and actions -------------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--rule);
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: none;
+}
+
+/* Pointed at, a link is overprinted: the ink and the ground change places. */
+a:hover {
+  color: var(--over, var(--ground));
+  background: var(--ink);
+  box-shadow: 0 0 0 0.18em var(--ink);
+  text-decoration-color: transparent;
+}
+
+a:active {
+  color: var(--ink);
+  background: var(--ground);
+  box-shadow: 0 0 0 0.18em var(--ground);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 0.2rem solid var(--ink, var(--black));
+  outline-offset: 0.2rem;
+}
+
+/* A link that stands in a line of small print on its own account gets room for a finger. */
+.roomy {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+/* The way on: Anton, a thicker rule and an arrow. */
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.2em;
+}
+
+.go svg,
+.arrow {
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+}
+
+/* A button is a block of ink. */
+.press {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 3.25rem;
+  padding: 0.55em 1em 0.5em;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--over, var(--ground));
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.press:hover {
+  color: var(--black);
+  background: var(--white);
+  box-shadow: none;
+}
+
+.sheet--white .press:hover {
+  color: var(--black);
+  background: var(--orange);
+}
+
+.sheet--black .press:hover {
+  color: var(--black);
+  background: var(--orange);
+}
+
+.press:active {
+  translate: 0 2px;
+}
+
+.press--small {
+  min-height: 2.75rem;
+  font-size: 1.15rem;
+}
+
+/* --- Printed photographs ------------------------------------------------ */
+
+/* A photograph on a sheet is printed in the sheet's ink: grey values multiplied into the colour.
+   Pointed at or focused, it comes back in full colour. */
+.print {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--plate);
+}
+
+.print img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.12) brightness(1.06);
+  mix-blend-mode: multiply;
+}
+
+.print--teal {
+  --plate: var(--teal);
+}
+
+.print--orange {
+  --plate: var(--orange);
+}
+
+.print--aqua {
+  --plate: var(--aqua);
+}
+
+/* Teal is a dark ink: the photograph is lifted so it does not sink into it. */
+.sheet--teal .print:not(.print--orange, .print--aqua) img,
+.print--teal img {
+  filter: grayscale(1) contrast(1.05) brightness(1.3);
+}
+
+.print:hover img,
+a:hover .print img,
+a:focus-visible .print img,
+.print:focus-within img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+/* A link that carries a photograph does not take the overprint of text links. */
+a.bare {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.bare:hover,
+a.bare:active {
+  color: inherit;
+  background: none;
+  box-shadow: none;
+}
+
+a.bare.print:hover,
+a.bare.print:active {
+  background: var(--plate);
+}
+
+/* A plate hung in full colour, in the A proportion (see Hung.astro). The proportion is held by a
+   spacer, so a plate beside a longer text can grow with its row and still never be shorter than its sheet. */
+.hung {
+  position: relative;
+  display: block;
+  overflow: clip;
+  background: var(--mount);
+}
+
+.hung::before {
+  content: '';
+  display: block;
+  padding-block-start: 70.71%;
+}
+
+.hung--tall::before {
+  padding-block-start: 141.42%;
+}
+
+/* --- The wall of tiles ---------------------------------------------------
+   A sheet cut into smaller sheets in the A proportion, pasted edge to edge: some carry type,
+   some a photograph. */
+.sheet--wall {
+  --across: 2;
+  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+  grid-template-rows: minmax(min-content, 1fr);
+  grid-auto-rows: auto;
+  column-gap: 0;
+  align-content: stretch;
+  padding: 0;
+}
+
+.sheet--wall > * {
+  grid-column: auto;
+}
+
+.tile {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  padding: var(--edge);
+  min-width: 0;
+}
+
+/* A tile of type that takes a whole row: heading to the left, small print to the right. */
+.tile--row {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(var(--edge) * 2);
+}
+
+@media (max-width: 899px) {
+  .sheet--wall {
+    --across: 1;
+  }
+
+  .tile--row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- The usual poster: the headline across the top, the small print along the foot ---- */
+
+.split {
+  --avail: calc(100svh - var(--edge) * 3.5 - 24rem);
+  grid-template-rows: 1fr auto;
+  align-content: stretch;
+  row-gap: calc(var(--edge) * 1.5);
+}
+
+.split__h {
+  grid-column: 1 / span 8;
+  align-self: start;
+}
+
+.split__lead {
+  grid-column: 1 / span 5;
+  align-self: end;
+}
+
+.split__body {
+  grid-column: 7 / -1;
+  align-self: end;
+}
+
+@media (max-width: 899px) {
+  .split {
+    --avail: 200svh;
+    grid-template-rows: auto;
+    align-content: start;
+    row-gap: 1.5rem;
+  }
+
+  .split__h,
+  .split__lead,
+  .split__body {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Rows of a specification: the name in capitals, what it means beside it. */
+.rows {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--gut);
+  align-items: baseline;
+}
+
+.rows dt {
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+
+.rows dd {
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+@media (max-width: 559px) {
+  .rows > div {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.25rem;
+  }
+}
+
+/* Steps in order: a large numeral, then what happens. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
+  gap: 1.75rem var(--gut);
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.steps__n {
+  font-family: var(--display);
+  font-size: clamp(4.5rem, 2rem + 8vw, 10rem);
+  line-height: 0.8;
+  color: var(--accent);
+}
+
+.steps h3 {
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.steps p {
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+@media (max-width: 899px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps li {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+
+  .steps__n {
+    grid-row: 1 / span 2;
+    font-size: 4.5rem;
+  }
+}
+
+/* A price set large. */
+.price {
+  font-family: var(--display);
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+/* Actions side by side, or one under the other when there is no room. */
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+/* --- Helpers ------------------------------------------------------------ */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.6rem 0.9rem;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--black);
+  translate: 0 -200%;
+}
+
+.skip:focus {
+  translate: 0 0;
+  outline: 0.2rem solid var(--white);
+  outline-offset: -0.35rem;
+}
+
+/* A new page is pasted over the old one. */
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes paste-up {
+  from {
+    translate: 0 100%;
+  }
+}
+
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: paste-up 0.42s var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- Facts: label and value, as the small print of a poster ------------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 1rem var(--gut);
+  font-size: 0.9375rem;
+}
+
+.facts dt {
+  margin-bottom: 0.15rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  text-wrap: pretty;
+}

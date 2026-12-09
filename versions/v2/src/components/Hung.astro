@@ -1,0 +1,52 @@
+---
+/* A plate hung in full colour, in the A proportion. One whose own shape is close to the sheet's fills it;
+   one that would lose too much to the crop is mounted whole. */
+import { Image } from 'astro:assets';
+import type { CaseImage } from '@shared/data/cases';
+import { img } from '@shared/data/images';
+
+interface Props {
+  image: CaseImage;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { image, sizes = '(min-width: 900px) 50vw, 100vw', eager = false, class: className, ...rest } = Astro.props;
+const meta = img(image.file);
+const shape = meta.width / meta.height;
+const tall = shape < 0.9;
+const sheet = tall ? 1 / 1.4142 : 1.4142;
+const lost = 1 - Math.min(shape, sheet) / Math.max(shape, sheet);
+const whole = lost > 0.13;
+const widths = [480, 800, 1200, 1500].filter((w) => w <= meta.width);
+---
+
+<figure class:list={['hung', { 'hung--tall': tall, 'hung--whole': whole }, className]} {...rest}>
+  <Image
+    src={meta}
+    alt={image.alt}
+    widths={widths.length ? widths : [meta.width]}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+</figure>
+
+<style>
+  .hung :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hung--whole :global(img) {
+    --pad: clamp(0.75rem, 2.2vw, 1.75rem);
+    inset: var(--pad);
+    width: calc(100% - var(--pad) * 2);
+    height: calc(100% - var(--pad) * 2);
+    object-fit: contain;
+  }
+</style>

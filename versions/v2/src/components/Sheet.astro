@@ -1,0 +1,20 @@
+---
+/* A sheet: one idea in one ink. Never two alike in a row. */
+export type Ink = 'orange' | 'teal' | 'aqua' | 'white' | 'black';
+
+interface Props {
+  ink: Ink;
+  id?: string;
+  as?: 'section' | 'header' | 'article' | 'div' | 'footer';
+  class?: string;
+  /** Id of the heading that names the sheet. */
+  labelledby?: string;
+}
+
+/* The rest carries the scope of the page that wrote the sheet, so the page's own styles reach it. */
+const { ink, id, as: Tag = 'section', class: className, labelledby, ...rest } = Astro.props;
+---
+
+<Tag class:list={['sheet', `sheet--${ink}`, className]} id={id} aria-labelledby={labelledby} data-sheet {...rest}>
+  <slot />
+</Tag>

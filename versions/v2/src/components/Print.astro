@@ -1,0 +1,29 @@
+---
+/* A photograph printed into a sheet as a duotone, in the sheet's ink unless `plate` names another. */
+import { Image } from 'astro:assets';
+import { img } from '@shared/data/images';
+
+interface Props {
+  file: string;
+  alt?: string;
+  plate?: 'orange' | 'teal' | 'aqua';
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { file, alt = '', plate, widths = [480, 800, 1200, 1600], sizes = '100vw', eager = false, class: className, ...rest } = Astro.props;
+const meta = img(file);
+---
+
+<span class:list={['print', plate && `print--${plate}`, className]} {...rest}>
+  <Image
+    src={meta}
+    alt={alt}
+    widths={widths.filter((w) => w <= meta.width).concat(widths.every((w) => w > meta.width) ? [meta.width] : [])}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+</span>

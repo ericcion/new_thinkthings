@@ -1,0 +1,693 @@
+---
+import Base from '../layouts/Base.astro';
+import Sheet from '../components/Sheet.astro';
+import Top from '../components/Top.astro';
+import FitStack from '../components/FitStack.astro';
+import Print from '../components/Print.astro';
+import Tabs from '../components/Tabs.astro';
+import Told from '../components/Told.astro';
+import BriefForm from '../components/BriefForm.astro';
+import Go from '../components/Go.astro';
+import { GAP, measure, ratio } from '../data/anton';
+import { to } from '@shared/data/paths';
+import { packs, site } from '@shared/data/site';
+
+const routes = [
+  {
+    who: ['You publish', 'reports'],
+    what: 'Annual reports, position papers, magazines and books. One flagship a year, or everything you publish.',
+    price: 'from 8,000 €',
+    href: to('/report-design/'),
+    go: 'Report design',
+  },
+  {
+    who: ['You coordinate', 'an EU project'],
+    what: 'Identity, deliverable templates, poster, roll-up, brochure and a basic website, from one studio.',
+    price: 'from 7,500 €',
+    href: to('/eu-project-kit/'),
+    go: 'EU project kit',
+  },
+  {
+    who: ['You run a brand'],
+    what: 'Art direction, training and launch material, as we make for Carolina Herrera at Puig.',
+    price: 'on request',
+    href: to('/work/#brand'),
+    go: 'Brand work',
+  },
+];
+
+/* The bill of names, cut by hand like the line-up of a poster. Associations first, brands after. */
+const bill = [
+  { names: ['Hydrogen Europe'], brand: false },
+  { names: ['SolarPower Europe'], brand: false },
+  { names: ['smartEn', 'Housing Europe'], brand: false },
+  { names: ['APPLiA', 'RE-Source', 'SINTEF'], brand: false },
+  { names: ['Element Energy'], brand: false },
+  { names: ['Puig', 'Carolina Herrera'], brand: true },
+  { names: ['AliExpress', 'FC Barcelona'], brand: true },
+  { names: ['Abacus', 'Velcro'], brand: true },
+].map((line) => ({ ...line, fit: measure(line.names.join(' · ')) }));
+const billRatio = ratio(bill.map((b) => b.fit), GAP);
+
+/* Five clients told in full, each on a sheet of its own. */
+const told = [
+  { slug: 'hydrogen-europe', image: 'he-heroes-2023', rows: ['Sector', 'Working together since', 'Formats'], ink: 'aqua' },
+  { slug: 'housing-europe', image: 'hou-austria', rows: ['Sector', 'Publication'], ink: 'black', plate: 'orange' },
+  { slug: 'smarten', image: 'sm-map-2024', rows: ['Sector', 'Formats'], ink: 'orange' },
+  { slug: 'celine', image: 'ce-rollups', rows: ['Through', 'Kit'], ink: 'white', plate: 'aqua' },
+  { slug: 'carolina-herrera', image: 'ch-interactive', rows: ['Sector', 'Working together since', 'Work'], ink: 'teal' },
+] as const;
+
+const checks = [
+  ['Tagging', 'Headings, lists, tables and figures marked up, so assistive technology knows what each thing is.'],
+  ['Reading order', 'The sequence a screen reader follows, checked page by page.'],
+  ['Alternative text', 'Written descriptions for charts, infographics and photographs.'],
+  ['PDF/UA check', 'A final check against the standard before the file leaves the studio.'],
+];
+---
+
+<Base title={site.name}>
+  <Sheet ink="orange" class="hero">
+    <Top />
+    <div class="hero__body">
+      <FitStack
+        as="h1"
+        cap
+        class="hero__h"
+        lines={['Reports and publications', 'that make complex', 'energy and policy', 'content clear.']}
+      />
+      <div class="hero__aside">
+        <p class="hero__deck">
+          A two-person design studio in Barcelona and Zaragoza. Every sheet on this wall is something we
+          designed, or what it costs to have us design yours.
+        </p>
+        <a class="hero__photo bare" href={to('/work/hydrogen-europe/')}>
+          <Print
+            file="he-quarterly-covers"
+            alt="Many issues of The Hydrogen Europe Quarterly arranged in a diagonal grid of covers."
+            sizes="(min-width: 900px) 34vw, 100vw"
+            eager
+          />
+          <span class="credit hero__credit">The Hydrogen Europe Quarterly, designed for Hydrogen Europe</span>
+        </a>
+      </div>
+    </div>
+    <Tabs />
+  </Sheet>
+
+  <Sheet ink="white" class="routes" labelledby="routes-h">
+    <FitStack as="h2" id="routes-h" class="routes__h" lines={['Start from', 'where you are']} />
+    <ul role="list" class="routes__list">
+      {
+        routes.map((r) => (
+          <li>
+            <FitStack as="h3" lines={r.who} />
+            <p class="routes__what">{r.what}</p>
+            <p class="routes__price anton nums">{r.price}</p>
+            <a class="go" href={r.href}>
+              {r.go} <Go />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Sheet>
+
+  <Sheet ink="teal" class="clients" labelledby="clients-h">
+    <div class="clients__say">
+      <FitStack as="h2" id="clients-h" lines={['Who we', 'design for']} />
+      <p class="lead">
+        European associations in energy, climate and housing, the consortia of EU-funded projects, and a
+        handful of brands.
+      </p>
+      <p>Hydrogen Europe has published with us since 2018. Carolina Herrera has worked with us since 2016.</p>
+      <a class="go" href={to('/work/')}>The whole portfolio <Go /></a>
+    </div>
+    <ul role="list" class="fit fit--cap clients__bill" style={`--r:${billRatio};--g:${GAP}`}>
+      {
+        bill.map((line) => (
+          <li
+            class:list={['fit__line', { 'is-brand': line.brand }]}
+            style={`--w:${line.fit.w};--l:${line.fit.l}`}
+          >
+            {line.names.map((name, i) => (
+              <>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                <span>{name}</span>
+                {i < line.names.length - 1 && <span class="visually-hidden">, </span>}
+              </>
+            ))}
+          </li>
+        ))
+      }
+    </ul>
+  </Sheet>
+
+  {told.map((t, i) => <Told {...t} flip={i % 2 === 1} />)}
+
+  <Sheet ink="aqua" id="prices" class="prices" labelledby="prices-h">
+    <div class="prices__say">
+      <FitStack as="h2" id="prices-h" lines={['What', 'it costs']} />
+      <p class="lead">
+        Five packages with a closed scope and a price you can take to your board. Each proposal starts from one
+        of these.
+      </p>
+      <p class="prices__terms">
+        Two rounds of revisions are included in every package. If you need a third, its price is in the
+        proposal before you sign, not in an invoice after.
+      </p>
+    </div>
+    <ul role="list" class="prices__list">
+      {
+        packs.map((p) => (
+          <li id={`pack-${p.id}`}>
+            <h3 class="prices__row anton">
+              <span>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</span>
+              <span class="prices__price nums">{p.price}</span>
+            </h3>
+            <div class="prices__print">
+              <p>
+                <strong>{p.forWhom}.</strong> {p.includes}
+              </p>
+              <p class="prices__unit">
+                {p.unit && <span>{p.unit}</span>}
+                <a href={to(`/start/?need=${p.id}`)}>
+                  Start a brief<span class="visually-hidden"> for: {p.name}</span>
+                </a>
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </Sheet>
+
+  <Sheet ink="black" id="accessible" class="access" labelledby="access-h">
+    <div class="access__say">
+      <FitStack as="h2" id="access-h" lines={['A PDF', 'everyone', 'can read']} />
+    </div>
+    <div class="access__text">
+      <p class="lead">
+        The European Accessibility Act has applied since 28 June 2025. Whether or not it covers your
+        publication, a report that works with a screen reader is built that way in the layout file. Repairing
+        it afterwards costs more.
+      </p>
+      <p>
+        Accessibility is part of every flagship report we design. You can also send us a document that already
+        exists.
+      </p>
+      <p class="access__buy">
+        <a class="press" href={to('/start/?need=accessible-pdf')}>Send us a PDF <Go /></a>
+        <span><span class="anton access__price nums">from 600 €</span> per document</span>
+      </p>
+    </div>
+    <dl class="access__checks">
+      {
+        checks.map(([k, v]) => (
+          <div>
+            <dt class="anton">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Sheet>
+
+  <Sheet ink="white" class="studio" labelledby="studio-h">
+    <Print
+      file="team"
+      plate="orange"
+      alt="Eric Puig and Noelia Barreda, the two designers of Think Things."
+      sizes="(min-width: 900px) 50vw, 100vw"
+      class="studio__photo"
+    />
+    <div class="studio__text">
+      <FitStack as="h2" id="studio-h" lines={['A small studio', 'with a big', 'mindset']} />
+      <p class="lead">
+        You talk to Eric or Noelia from the first call to the final file. Nobody hands your report to a junior
+        you never met.
+      </p>
+      <p>
+        Working as a small team keeps us agile, approachable and flexible. When a project needs more hands, a
+        network of trusted collaborators joins in and we coordinate them, so you still have one point of
+        contact.
+      </p>
+      <a class="go" href={to('/studio/')}>Meet the studio <Go /></a>
+    </div>
+  </Sheet>
+
+  <BriefForm />
+</Base>
+
+<style>
+  /* --- The first sheet ---------------------------------------------------- */
+  .hero {
+    --row: clamp(1rem, 2.6vh, 2rem);
+    --avail: calc(100svh - var(--edge) - 3.75rem - 10.7rem - var(--row) * 2);
+    grid-template-rows: auto 1fr auto;
+    align-content: stretch;
+    row-gap: var(--row);
+  }
+
+  .hero__body {
+    display: flex;
+    gap: var(--gut) calc(var(--gut) * 1.5);
+    min-height: 0;
+  }
+
+  .hero :global(.hero__h) {
+    flex: none;
+    max-inline-size: calc(100% - 15rem - var(--gut) * 1.5);
+  }
+
+  .hero__aside {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hero__deck {
+    max-width: 30ch;
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+
+  .hero__photo {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-right: calc(var(--edge) * -1);
+  }
+
+  .hero__photo :global(.print) {
+    flex: 1;
+    min-height: 8rem;
+  }
+
+  .hero__photo :global(img) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__credit {
+    padding-right: var(--edge);
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 899px) {
+    .hero {
+      --avail: 100svh;
+      grid-template-rows: auto auto auto;
+    }
+
+    .hero__body {
+      flex-direction: column;
+    }
+
+    .hero :global(.hero__h) {
+      max-inline-size: 100%;
+    }
+
+    .hero__deck {
+      max-width: 34ch;
+    }
+
+    .hero__photo {
+      margin-inline: calc(var(--edge) * -1);
+    }
+
+    .hero__photo :global(.print) {
+      aspect-ratio: 3 / 2;
+    }
+
+    .hero__credit {
+      padding-inline: var(--edge);
+    }
+  }
+
+  /* --- Start from where you are ------------------------------------------ */
+  .routes {
+    grid-template-rows: auto 1fr;
+    align-content: stretch;
+    row-gap: clamp(2rem, 6vh, 4rem);
+  }
+
+  .routes :global(.routes__h) {
+    grid-column: 1 / span 5;
+  }
+
+  /* The three heads stand on one line, whatever their size, and the small print starts level under them. */
+  .routes__list {
+    align-self: end;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    gap: 0.9rem var(--gut);
+  }
+
+  .routes__list li {
+    grid-row: span 4;
+    display: grid;
+    grid-template-rows: subgrid;
+    justify-items: start;
+  }
+
+  .routes__list li :global(.fit) {
+    justify-self: stretch;
+    align-self: end;
+    margin-bottom: 0.3rem;
+  }
+
+  .routes__what {
+    max-width: 34ch;
+    text-wrap: pretty;
+  }
+
+  .routes__price {
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.5rem);
+  }
+
+  @media (max-width: 899px) {
+    .routes :global(.routes__h) {
+      grid-column: 1 / -1;
+    }
+
+    .routes__list {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      gap: 2.75rem;
+    }
+
+    .routes__list li {
+      grid-row: auto;
+      grid-template-rows: none;
+      gap: 0.9rem;
+    }
+
+    .routes__list li :global(.fit) {
+      max-width: 24rem;
+    }
+  }
+
+  /* --- Who we design for --------------------------------------------------- */
+  .clients {
+    --avail: calc(100svh - var(--edge) * 2);
+    align-content: stretch;
+    grid-template-rows: 1fr;
+    row-gap: 2rem;
+  }
+
+  .clients__say {
+    grid-column: 1 / span 4;
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .clients__say :global(.fit) {
+    justify-self: stretch;
+    margin-bottom: 0.4rem;
+  }
+
+  .clients__bill {
+    grid-column: 6 / -1;
+    justify-self: end;
+    align-self: center;
+  }
+
+  .clients__bill li {
+    list-style: none;
+  }
+
+  .clients__bill .is-brand {
+    color: var(--black);
+  }
+
+  @media (max-width: 899px) {
+    .clients {
+      --avail: 200svh;
+      grid-template-rows: auto auto;
+    }
+
+    .clients__say,
+    .clients__bill {
+      grid-column: 1 / -1;
+    }
+
+    .clients__say :global(.fit) {
+      max-width: 22rem;
+    }
+  }
+
+  /* --- What it costs ------------------------------------------------------- */
+  .prices {
+    row-gap: 2.5rem;
+  }
+
+  .prices__say {
+    grid-column: 1 / span 4;
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+  }
+
+  .prices__say :global(.fit) {
+    margin-bottom: 0.4rem;
+  }
+
+  .prices__terms {
+    font-weight: 600;
+  }
+
+  .prices__list {
+    grid-column: 6 / -1;
+    display: grid;
+    gap: clamp(1.5rem, 3.4vh, 2.4rem);
+    align-content: start;
+  }
+
+  /* Name at one margin, price at the other, as on a tariff. */
+  .prices__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.5rem;
+    font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3.6rem);
+  }
+
+  .prices__row a {
+    display: inline-block;
+    padding-bottom: 0.1em;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.12em;
+  }
+
+  .prices__price {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .prices__print {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 0.8rem;
+    font-size: 0.9375rem;
+  }
+
+  .prices__print > p:first-child {
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+
+  .prices__print strong {
+    font-weight: 800;
+  }
+
+  .prices__unit {
+    flex: none;
+    display: grid;
+    justify-items: end;
+    align-content: start;
+    gap: 0.15rem;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .prices__unit a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+
+  @media (max-width: 899px) {
+    .prices__say,
+    .prices__list {
+      grid-column: 1 / -1;
+    }
+
+    .prices__say :global(.fit) {
+      max-width: 20rem;
+    }
+  }
+
+  @media (max-width: 599px) {
+    /* No room for a name and a price on one line: the price goes under the name, on the same margin. */
+    .prices__row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .prices__price {
+      margin-left: 0;
+    }
+
+    .prices__print {
+      flex-direction: column;
+    }
+
+    .prices__unit {
+      justify-items: start;
+      text-align: left;
+    }
+  }
+
+  /* --- A PDF everyone can read ------------------------------------------- */
+  .access {
+    grid-template-rows: auto 1fr;
+    align-content: stretch;
+    row-gap: clamp(2rem, 6vh, 4rem);
+  }
+
+  .access__say {
+    grid-column: 1 / span 5;
+  }
+
+  .access__say :global(.fit) {
+    color: var(--aqua);
+  }
+
+  .access__text {
+    grid-column: 7 / -1;
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+    max-width: 40rem;
+  }
+
+  .access__buy {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.4rem;
+    margin-top: 0.5rem;
+    font-weight: 700;
+  }
+
+  .access__price {
+    margin-right: 0.3em;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.5rem);
+    vertical-align: -0.08em;
+  }
+
+  .access__checks {
+    grid-column: 1 / -1;
+    align-self: end;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem var(--gut);
+  }
+
+  .access__checks dt {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.4rem, 1rem + 1.3vw, 2.1rem);
+    color: var(--aqua);
+  }
+
+  .access__checks dd {
+    max-width: 30ch;
+    font-size: 0.9375rem;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 899px) {
+    .access__say,
+    .access__text {
+      grid-column: 1 / -1;
+    }
+
+    .access__say :global(.fit) {
+      max-width: 21rem;
+    }
+
+    .access__checks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 479px) {
+    .access__checks {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* --- The two of us ------------------------------------------------------- */
+  .studio {
+    align-content: stretch;
+    grid-template-rows: 1fr;
+  }
+
+  .studio :global(.studio__photo) {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+    margin: calc(var(--edge) * -1) 0 calc(var(--edge) * -1) calc(var(--edge) * -1);
+    min-height: 100svh;
+  }
+
+  .studio :global(.studio__photo img) {
+    position: absolute;
+    inset: 0;
+    object-position: 50% 30%;
+  }
+
+  .studio__text {
+    grid-column: 8 / -1;
+    grid-row: 1;
+    align-self: end;
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+  }
+
+  .studio__text :global(.fit) {
+    justify-self: stretch;
+    margin-bottom: 0.4rem;
+  }
+
+  @media (max-width: 899px) {
+    .studio {
+      grid-template-rows: auto auto;
+      row-gap: 1.5rem;
+    }
+
+    .studio :global(.studio__photo) {
+      grid-column: 1 / -1;
+      margin: calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+
+    .studio__text {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>

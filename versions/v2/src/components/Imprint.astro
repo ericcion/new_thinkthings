@@ -1,0 +1,121 @@
+---
+/* The imprint: the last sheet of every page. */
+import FitStack from './FitStack.astro';
+import { to } from '@shared/data/paths';
+import { nav, site } from '@shared/data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="sheet sheet--black imprint" data-sheet>
+  <FitStack
+    as="p"
+    cap
+    class="imprint__line"
+    lines={['We think, design', 'and think again', 'until everything fits.']}
+  />
+  <div class="imprint__cols">
+    <a class="imprint__mail anton" href={`mailto:${site.email}`}>{site.email}</a>
+    <nav aria-label="Footer">
+      <ul role="list">
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href={to('/start/')}>Start a brief</a></li>
+      </ul>
+    </nav>
+    <ul role="list">
+      <li>Barcelona</li>
+      <li>Zaragoza</li>
+      <li>Working across Europe</li>
+    </ul>
+    <ul role="list">
+      <li><a href={site.instagram} rel="noopener">Instagram</a></li>
+      <li><a href={site.youtube} rel="noopener">YouTube</a></li>
+    </ul>
+  </div>
+  <p class="imprint__credit small">
+    Set in Anton and Epilogue. Everything shown on this site was designed by Think Things for the client or
+    project named beside it. © {year} Think Things Studio.
+  </p>
+</footer>
+
+<style>
+  .imprint {
+    --avail: calc(100svh - var(--edge) * 2 - 14.5rem);
+    grid-template-rows: 1fr auto auto;
+    align-content: stretch;
+    row-gap: clamp(1.5rem, 4vh, 3rem);
+  }
+
+  .imprint :global(.imprint__line) {
+    align-self: start;
+  }
+
+  .imprint__cols {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gut);
+    row-gap: 1.5rem;
+    align-items: start;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .imprint__mail {
+    grid-column: span 6;
+    justify-self: start;
+    font-size: clamp(1.7rem, 1rem + 3vw, 3.5rem);
+    color: var(--orange);
+    text-decoration-thickness: 0.1em;
+    overflow-wrap: anywhere;
+  }
+
+  .imprint__mail:hover {
+    color: var(--black);
+    background: var(--orange);
+    box-shadow: 0 0 0 0.12em var(--orange);
+  }
+
+  .imprint__cols nav,
+  .imprint__cols > ul {
+    grid-column: span 2;
+  }
+
+  .imprint__cols li a {
+    display: inline-block;
+    padding-block: 0.28rem;
+  }
+
+  .imprint__cols > ul li {
+    padding-block: 0.28rem;
+  }
+
+  .imprint__cols > ul:last-child li {
+    padding-block: 0;
+  }
+
+  .imprint__credit {
+    max-width: 62ch;
+  }
+
+  @media (max-width: 859px) {
+    .imprint {
+      --avail: 60svh;
+    }
+
+    .imprint__mail {
+      grid-column: 1 / -1;
+    }
+
+    .imprint__cols nav,
+    .imprint__cols > ul {
+      grid-column: span 4;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .imprint__cols nav,
+    .imprint__cols > ul {
+      grid-column: span 6;
+    }
+  }
+</style>

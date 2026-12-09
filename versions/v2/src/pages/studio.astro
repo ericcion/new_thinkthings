@@ -1,0 +1,264 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import FitStack from '../components/FitStack.astro';
+import Front from '../components/Front.astro';
+import Go from '../components/Go.astro';
+import type { Ink } from '../components/Sheet.astro';
+import { img } from '@shared/data/images';
+import { to } from '@shared/data/paths';
+import { clients } from '@shared/data/site';
+
+const people: {
+  name: string;
+  lines: string[];
+  role: string;
+  image: string;
+  alt: string;
+  ink: Ink;
+  bio: string[];
+  record: [string, string][];
+}[] = [
+  {
+    name: 'Eric Puig',
+    lines: ['Eric', 'Puig'],
+    role: 'Art director and photographer',
+    image: 'eric',
+    alt: 'Portrait of Eric Puig.',
+    ink: 'white',
+    bio: [
+      'With more than 20 years of experience, Eric has worked with brands from every sector, developing complete campaigns from strategic planning to graphic execution. He moves from concept to final image with a consistent and precise eye.',
+      'Passionate about art, photography, music and film, he finds inspiration in everything that conveys emotion and authenticity.',
+    ],
+    record: [
+      ['Studied', 'Advertising and Public Relations, INSA Barcelona'],
+      ['Postgraduate', 'Strategic Planning of Corporate Communication, and Art Direction, Universitat Ramon Llull'],
+    ],
+  },
+  {
+    name: 'Noelia Barreda',
+    lines: ['Noelia', 'Barreda'],
+    role: 'Graphic designer, editorial design',
+    image: 'noelia',
+    alt: 'Portrait of Noelia Barreda.',
+    ink: 'aqua',
+    bio: [
+      'Noelia finds in paper her most natural medium. Since 2010 she has worked in studios and agencies on editorial design, visual identity, packaging, posters and product photography. She has been part of Think Things since 2015.',
+      'She has a special talent for arranging the elements of a page as if she were playing Tetris, always finding the balance between space, order and aesthetics.',
+    ],
+    record: [
+      ['Studied', 'Graphic Design, Escola Superior d’Art i Disseny Llotja, Barcelona'],
+      ['Also', 'Handmade visual identity, lettering, product photography'],
+    ],
+  },
+];
+---
+
+<Base
+  title="Studio"
+  description="Think Things is Eric Puig and Noelia Barreda: a two-person design studio in Barcelona and Zaragoza, working for European associations, EU-funded projects and brands."
+  image={img('team')}
+>
+  <Front
+    ink="orange"
+    lines={['A small studio', 'with a big', 'mindset']}
+    image="team"
+    alt="Eric Puig and Noelia Barreda, the two designers of Think Things."
+  >
+    <p class="lead">
+      We are two. Working as a small team keeps us agile, approachable and flexible, without giving up on the scale of
+      the projects. And we love it.
+    </p>
+  </Front>
+
+  {
+    people.map((p, i) => (
+      <section class:list={['sheet', `sheet--${p.ink}`, 'person', { 'person--flip': i % 2 === 1 }]} data-sheet aria-labelledby={`p-${p.image}`}>
+        <figure class="print person__photo">
+          <Image src={img(p.image)} alt={p.alt} widths={[400, 720, 1000].filter((w) => w <= img(p.image).width)} sizes="(min-width: 900px) 42vw, 100vw" />
+        </figure>
+        <div class="person__text">
+          <FitStack as="h2" id={`p-${p.image}`} lines={p.lines} class="person__name" cap />
+          <p class="credit">{p.role}</p>
+          <div class="prose">
+            {p.bio.map((b, k) => <p class={k === 0 ? 'person__lead' : undefined}>{b}</p>)}
+          </div>
+          <dl class="facts">
+            {p.record.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="sheet sheet--black split" data-sheet aria-labelledby="how-h">
+    <FitStack as="h2" id="how-h" class="split__h" lines={['One point of contact,', 'more hands when', 'you need them']} cap />
+    <p class="lead split__lead">
+      We have a network of trusted collaborators, experts in different disciplines, who join in when a project requires
+      it.
+    </p>
+    <div class="prose split__body">
+      <p>
+        You still deal with one of us. We coordinate the whole process, so the report that reaches your board is
+        consistent from the first chart to the last annex.
+      </p>
+      <p>
+        What we take on ourselves is design for publications, identities and campaigns. Social media, video and website
+        maintenance are not what we sell. If a project needs them, we bring in people we trust.
+      </p>
+    </div>
+  </section>
+
+  <section class="sheet sheet--white where" data-sheet aria-labelledby="where-h">
+    <FitStack as="h2" id="where-h" class="where__h" lines={['Barcelona, Zaragoza,', 'and wherever you publish']} />
+    <div class="where__list">
+      <h3 class="credit">Associations and institutes</h3>
+      <ul role="list" class="anton where__names">
+        {clients.policy.map((c) => <li>{c}</li>)}
+      </ul>
+    </div>
+    <div class="where__list">
+      <h3 class="credit">Brands</h3>
+      <ul role="list" class="anton where__names">
+        {clients.brands.map((c) => <li>{c}</li>)}
+      </ul>
+    </div>
+    <div class="where__go">
+      <p class="lead">Our association clients are in Brussels, and we work with them in English.</p>
+      <a class="go" href={to('/work/')}>See the work <Go /></a>
+    </div>
+  </section>
+
+  <Closing />
+</Base>
+
+<style>
+  .person {
+    --avail: calc(100svh - var(--edge) * 2 - 24rem);
+    grid-template-rows: 1fr;
+    align-content: stretch;
+  }
+
+  .person__photo {
+    grid-column: 1 / span 5;
+    grid-row: 1;
+    min-height: 100svh;
+    margin: calc(var(--edge) * -1) 0 calc(var(--edge) * -1) calc(var(--edge) * -1);
+  }
+
+  .person__photo :global(img) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .person__text {
+    grid-column: 7 / -1;
+    grid-row: 1;
+    align-self: end;
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .person__text :global(.person__name) {
+    margin-bottom: 0.25rem;
+  }
+
+  .person__lead {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.36;
+  }
+
+  .person--flip .person__photo {
+    grid-column: 8 / -1;
+    margin: calc(var(--edge) * -1) calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
+  }
+
+  .person--flip .person__text {
+    grid-column: 1 / span 6;
+  }
+
+  .where {
+    grid-template-rows: 1fr auto;
+    align-content: stretch;
+    row-gap: calc(var(--edge) * 1.5);
+  }
+
+  .where :global(.where__h) {
+    align-self: start;
+  }
+
+  .where__list {
+    grid-column: span 3;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .where__names {
+    display: grid;
+    gap: 0.3rem;
+    font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.75rem);
+  }
+
+  .where__go {
+    grid-column: 8 / -1;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    align-content: start;
+  }
+
+  @media (max-width: 899px) {
+    .person {
+      --avail: 200svh;
+      grid-template-rows: auto auto;
+      row-gap: 1.5rem;
+    }
+
+    .person__text :global(.person__name) {
+      max-inline-size: 13rem;
+    }
+
+    .person__photo,
+    .person--flip .person__photo {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      min-height: 0;
+      aspect-ratio: 1 / 1;
+      margin: calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
+    }
+
+    .person__text,
+    .person--flip .person__text {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      align-self: start;
+    }
+
+    .where {
+      grid-template-rows: auto;
+      row-gap: 1.75rem;
+    }
+
+    .where__list {
+      grid-column: span 6;
+    }
+
+    .where__go {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .where__list {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

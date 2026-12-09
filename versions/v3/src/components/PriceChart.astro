@@ -1,0 +1,477 @@
+---
+/* The price list as a bar chart. One euro axis for every package; each row is a link that starts
+   a brief for that package. The row itself is the text equivalent: name, for whom, price, contents. */
+import { to } from '@shared/data/paths';
+import Arrow from './Arrow.astro';
+import { fmt, priceAxis, priced } from '../data/figures';
+
+interface Props {
+  /** Figure number on this page. */
+  n: number;
+  /** Package ids to draw. All of them by default. */
+  only?: string[];
+  /** Add the row for work that has no published price. */
+  onRequest?: boolean;
+  caption?: string;
+  id?: string;
+}
+
+const { n, only, onRequest = false, caption, id = 'prices' } = Astro.props;
+const { max, ticks } = priceAxis;
+
+const rows = priced
+  .filter((p) => !only || only.includes(p.id))
+  .map((p) => {
+    const from = p.high ? p.low / max : 0;
+    const upTo = (p.high ?? p.low) / max;
+    const [lead, ...rest] = p.price.split(' ');
+    return {
+      ...p,
+      from,
+      upTo,
+      /* A long bar carries its value inside; a short one sets it beside its end. */
+      inside: upTo - from >= 0.55,
+      prefix: p.open ? lead : '',
+      amount: p.open ? rest.join(' ') : p.price,
+      flag: p.high ? `${fmt(p.low)} to ${fmt(p.high)} €` : `${fmt(p.low)} €`,
+    };
+  });
+---
+
+<figure class="fig pchart" id={id} data-figure data-chart>
+  <div class="pchart__frame">
+    <div class="pchart__axis" aria-hidden="true">
+      <div class="pchart__ticks" data-draw="label">
+        {
+          ticks.map((t, i) => (
+            <span class:list={['tnum', { 'is-odd': i % 2 === 1 }]} style={`left:${(t / max) * 100}%`}>
+              {fmt(t)}
+              {i === ticks.length - 1 ? ' €' : ''}
+            </span>
+          ))
+        }
+      </div>
+      <div class="pchart__rule" data-axis="top" data-draw="axis"></div>
+    </div>
+
+    <div class="pchart__plotarea">
+      <div class="pchart__grid" aria-hidden="true" style={`--steps:${ticks.length - 1}`} data-plot></div>
+
+      <ol role="list" class="pchart__rows">
+        {
+          rows.map((p, i) => (
+            <li class="prow" data-series={p.series} id={`${id}-${p.id}`}>
+              <a
+                class="prow__link"
+                href={to(`/start/?need=${p.id}`)}
+                data-mark
+                data-at={p.upTo}
+                data-flag={p.flag}
+              >
+                <span class="prow__label">
+                  <span class="prow__name">{p.name}</span>
+                  <span class="prow__for">{p.forWhom}</span>
+                </span>
+                <span class:list={['prow__plot', { 'is-inside': p.inside }]} style={`--from:${p.from}; --to:${p.upTo}; --i:${i}`}>
+                  {p.high && <span class="prow__stem" data-draw="mark" aria-hidden="true" />}
+                  <span class="prow__bar" data-draw="mark" data-mark-fill>
+                    {p.inside && (
+                      <span class="prow__value" data-draw="label">
+                        {p.prefix && <span class="unit prow__prefix">{p.prefix}</span>}
+                        <span class="num">{p.amount}</span>
+                      </span>
+                    )}
+                  </span>
+                  <span class="prow__after" data-draw="label">
+                    {p.open && (
+                      <svg class="prow__up" viewBox="0 0 30 16" aria-hidden="true" focusable="false">
+                        <path d="M1 8h26M21 2l6 6-6 6" />
+                      </svg>
+                    )}
+                    {!p.inside && (
+                      <span class="prow__value">
+                        {p.prefix && <span class="unit prow__prefix">{p.prefix}</span>}
+                        <span class="num">{p.amount}</span>
+                      </span>
+                    )}
+                    {p.unit && <span class="prow__unit">{p.unit}</span>}
+                  </span>
+                </span>
+                <span class="prow__inc">
+                  <span class="visually-hidden">Includes: </span>
+                  {p.includes}
+                </span>
+                <span class="prow__go">
+                  Start a brief<span class="visually-hidden"> for this</span>
+                  <Arrow />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+        {
+          onRequest && (
+            <li class="prow prow--open" data-series="brand">
+              <a class="prow__link" href={to('/work/#brand')}>
+                <span class="prow__label">
+                  <span class="prow__name">Brand and campaign work</span>
+                  <span class="prow__for">Brand and corporate teams</span>
+                </span>
+                <span class="prow__plot">
+                  <span class="prow__after prow__after--zero" data-draw="label">
+                    <span class="sw" aria-hidden="true" />
+                    <span class="prow__value">
+                      <span class="num">On request</span>
+                    </span>
+                    <span class="prow__unit">no published price</span>
+                  </span>
+                </span>
+                <span class="prow__inc">
+                  Art direction, training and launch material, as we make for Carolina Herrera at Puig.
+                </span>
+                <span class="prow__go">
+                  See the brand work
+                  <Arrow />
+                </span>
+              </a>
+            </li>
+          )
+        }
+      </ol>
+    </div>
+  </div>
+
+  <figcaption class="cap">
+    <b>Figure {n}.</b>{' '}
+    {caption ?? 'What each package costs, in euros, on one axis.'}{' '}
+    A bar ends at the published price. The arrow means “from”: the proposal sets the exact figure. A bar
+    with two ends is a range. Each row starts a brief for that package.
+    <span class="src">Source: the price list of Think Things, the same on every page of this site.</span>
+  </figcaption>
+</figure>
+
+<style>
+  .pchart {
+    --bar-h: clamp(2.25rem, 1.6rem + 1.5vw, 3rem);
+  }
+
+  .pchart__frame {
+    position: relative;
+  }
+
+  /* The axis sits on top, where the eye starts. */
+  .pchart__axis {
+    margin-left: calc(var(--label-w) + var(--gap));
+  }
+
+  .pchart__ticks {
+    position: relative;
+    height: 1.6rem;
+  }
+
+  .pchart__ticks span {
+    position: absolute;
+    bottom: 0.35rem;
+    translate: -50% 0;
+    color: var(--ink-2);
+    font-size: 0.8rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .pchart__ticks span:first-child {
+    translate: 0 0;
+  }
+
+  .pchart__ticks span:last-child {
+    translate: -100% 0;
+  }
+
+  .pchart__rule {
+    height: var(--line);
+    background: var(--ink);
+  }
+
+  .pchart__plotarea {
+    position: relative;
+  }
+
+  /* Gridlines: one hairline per step of the axis, and the zero line in ink. */
+  .pchart__grid {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--label-w) + var(--gap));
+    right: 0;
+    border-left: var(--line) solid var(--ink);
+    border-right: 1px solid var(--grid);
+    background: linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / calc(100% / var(--steps)) 100%;
+    background-position-x: -1px;
+    pointer-events: none;
+  }
+
+  .pchart__rows {
+    position: relative;
+    margin: 0;
+  }
+
+  .prow__link {
+    display: grid;
+    grid-template-columns: var(--label-w) minmax(0, 1fr);
+    column-gap: var(--gap);
+    row-gap: 0.45rem;
+    align-items: center;
+    padding-block: 1.05rem 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.1s linear;
+  }
+
+  .prow + .prow .prow__link {
+    border-top: 1px solid var(--grid);
+  }
+
+  .prow__link:hover,
+  .prow__link:focus-visible {
+    background: linear-gradient(to right, transparent var(--label-w), var(--wash) var(--label-w));
+  }
+
+  .prow__link:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .prow__label {
+    display: grid;
+    gap: 0.15rem;
+    padding-right: 0.5rem;
+    color: var(--label, var(--ink));
+  }
+
+  .prow__name {
+    font-size: 1.12rem;
+    font-weight: 780;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .prow__for {
+    color: var(--label, var(--ink-2));
+    font-size: 0.85rem;
+    line-height: 1.3;
+  }
+
+  .prow__plot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: var(--bar-h);
+  }
+
+  .prow__stem {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: calc(var(--from) * 100%);
+    height: var(--line);
+    background: var(--ink);
+  }
+
+  .prow__bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: calc((var(--to) - var(--from)) * 100%);
+    height: 100%;
+    margin-left: calc(var(--from) * 100%);
+    border: var(--line) solid var(--ink);
+    background: var(--c);
+    transition: background-color 0.15s linear;
+  }
+
+  .prow__after {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    padding-left: 0.5rem;
+  }
+
+  .prow__after--zero {
+    padding-left: 0.75rem;
+  }
+
+  .prow__after--zero .sw {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .prow__up {
+    flex: none;
+    width: 1.9rem;
+    height: 1rem;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+
+  .prow__value {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    white-space: nowrap;
+    color: var(--label, var(--ink));
+  }
+
+  .prow__value .num {
+    font-size: var(--num-m);
+    line-height: 1;
+  }
+
+  .prow__prefix {
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+
+  .prow__bar .prow__value {
+    padding-inline: 0.75rem;
+    color: var(--on-c);
+  }
+
+  .prow__unit {
+    color: var(--label, var(--ink-2));
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+
+  .prow__inc {
+    grid-column: 2;
+    justify-self: start;
+    max-width: 62ch;
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.5rem 0.1rem 0.2rem;
+    background: var(--paper);
+    color: var(--label, var(--ink-2));
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  /* The way in appears with the reading: on the row the pointer or the keyboard is on. */
+  .prow__go {
+    grid-column: 2;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: -0.1rem;
+    font-size: 0.9rem;
+    font-weight: 750;
+    text-decoration: underline;
+    text-decoration-thickness: var(--line);
+    text-underline-offset: 0.22em;
+  }
+
+  .prow__go :global(svg) {
+    width: 0.95em;
+    height: 0.95em;
+  }
+
+  @media (hover: hover) and (min-width: 761px) {
+    .prow__go {
+      position: absolute;
+      right: 0.75rem;
+      margin: 0;
+      translate: 0 0.2rem;
+      opacity: 0;
+      padding: 0.3rem 0.5rem;
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+    }
+
+    .prow__link {
+      position: relative;
+    }
+
+    .prow__link:hover .prow__go,
+    .prow__link:focus-visible .prow__go {
+      opacity: 1;
+    }
+
+    .prow__go {
+      bottom: 0.85rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .pchart {
+      --label-w: 0px;
+      --gap: 0px;
+    }
+
+    .pchart__axis,
+    .pchart__grid {
+      margin-left: 0;
+      left: 0;
+    }
+
+    .prow__link {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 1.1rem 1rem;
+    }
+
+    .prow__link:hover,
+    .prow__link:focus-visible {
+      background: none;
+    }
+
+    .prow__label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.1rem 0.6rem;
+      padding: 0;
+    }
+
+    .prow__inc,
+    .prow__go {
+      grid-column: 1;
+    }
+
+    /* The words lie on paper, so the gridlines only show behind the bars they measure. */
+    .prow__label,
+    .prow__inc,
+    .prow__go {
+      justify-self: stretch;
+      background: var(--paper);
+    }
+
+    .prow__label {
+      padding-bottom: 0.35rem;
+    }
+
+    .prow__inc {
+      margin-left: 0;
+      padding: 0.35rem 0 0.2rem;
+    }
+
+    .prow__go {
+      display: flex;
+      margin-top: 0;
+      padding-block: 0.25rem;
+    }
+
+    .prow__after {
+      flex-wrap: wrap;
+      gap: 0.1rem 0.45rem;
+      padding-left: 0.4rem;
+    }
+
+    .prow__unit {
+      font-size: 0.78rem;
+    }
+
+    .pchart__ticks .is-odd {
+      display: none;
+    }
+  }
+</style>

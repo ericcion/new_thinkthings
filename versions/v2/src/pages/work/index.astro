@@ -1,0 +1,147 @@
+---
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+import FitStack from '../../components/FitStack.astro';
+import Front from '../../components/Front.astro';
+import Poster, { posterInks } from '../../components/Poster.astro';
+import { cases, groups as categories } from '@shared/data/cases';
+
+const across = 4;
+const groups = categories.map((category, at) => {
+  const items = cases.filter((c) => c.group === category.id);
+  /* The heading takes what the posters leave of the first row, so every row of the wall is full. */
+  const span = across - (items.length % across);
+  return { ...category, items, span, ink: at % 2 === 0 ? 'white' : 'black' };
+});
+---
+
+<Base
+  title="Work"
+  description="The whole Think Things portfolio: reports, magazines and books for European energy and housing associations, kits for EU-funded projects, and brand work."
+>
+  <Front ink="aqua" lines={['The whole', 'portfolio']} foot="7rem">
+    <p class="lead">
+      {cases.length} clients and projects, grouped by the kind of organisation they were made for. Reports and publications
+      come first, because that is most of what we do.
+    </p>
+    <nav slot="foot" class="jump" aria-label="Categories">
+      <ul role="list">
+        {
+          groups.map((g) => (
+            <li>
+              <a href={`#${g.id}`}>
+                <span class="jump__n anton nums">{g.items.length}</span>
+                <span class="jump__name">{g.name}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </Front>
+
+  {
+    groups.map((g) => (
+      <section
+        class:list={['sheet', `sheet--${g.ink}`, 'sheet--wall group', { 'group--odd': g.items.length % 2 === 1 }]}
+        id={g.id}
+        data-sheet
+        aria-labelledby={`h-${g.id}`}
+      >
+        <div class:list={['tile group__head', { 'tile--row': g.span === across }]} style={`--span:${g.span}`}>
+          <FitStack as="h2" id={`h-${g.id}`} text={g.name} shape={g.span === across ? 0.2 : 0.34} cap />
+          <p class="lead group__note">{g.note}</p>
+        </div>
+        {g.items.map((item, i) => <Poster item={item} ink={posterInks[(g.span + i) % 3]} />)}
+      </section>
+    ))
+  }
+
+  <Closing />
+</Base>
+
+<style>
+  .jump ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem var(--gut);
+  }
+
+  .jump a {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: start;
+    align-content: start;
+    height: 100%;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .jump__n {
+    font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+    line-height: 0.85;
+  }
+
+  .jump__name {
+    text-decoration: underline;
+    text-decoration-thickness: var(--rule);
+    text-underline-offset: 0.22em;
+    text-decoration-skip-ink: none;
+  }
+
+  .jump a:hover .jump__name {
+    text-decoration-color: transparent;
+  }
+
+  /* A wall is as tall as its rows of posters: the posters set the height, not the window. */
+  .group {
+    --across: 4;
+    /* What a poster's height leaves for the heading beside it. */
+    --avail: calc(35.355vw - var(--edge) * 2 - 8rem);
+    min-height: 0;
+    grid-template-rows: auto;
+  }
+
+  .group__head {
+    grid-column: span var(--span);
+    align-content: space-between;
+  }
+
+  .group__head.tile--row {
+    grid-column: 1 / -1;
+    align-items: end;
+  }
+
+  .group__note {
+    max-width: 22ch;
+  }
+
+  @media (max-width: 899px) {
+    .jump ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .group {
+      --across: 2;
+      --avail: 200svh;
+    }
+
+    .group__head,
+    .group__head.tile--row {
+      grid-column: 1 / -1;
+      align-content: start;
+    }
+
+    /* An odd number of posters: the first is hung wide, so the last row is not left with a hole. */
+    .group--odd > :global(.poster:first-of-type) {
+      grid-column: 1 / -1;
+      aspect-ratio: 1.4142 / 1;
+    }
+
+    .group--odd > :global(.poster:first-of-type .fit) {
+      max-inline-size: 58%;
+    }
+  }
+</style>

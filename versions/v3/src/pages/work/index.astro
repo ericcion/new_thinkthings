@@ -1,0 +1,263 @@
+---
+import Base from '../../layouts/Base.astro';
+import Multiple from '../../components/Multiple.astro';
+import StartStrip from '../../components/StartStrip.astro';
+import { counts, portfolio, series } from '../../data/figures';
+
+const groups = series.map((s) => ({ ...s, items: portfolio.filter((c) => c.group === s.id) }));
+---
+
+<Base
+  title="Work"
+  description="The whole Think Things portfolio: reports, magazines and books for European energy and housing associations, kits for EU-funded projects, and brand work."
+>
+  <section class="top">
+    <div class="wrap">
+      <div class="grid top__head">
+        <h1>The whole portfolio</h1>
+        <p class="lead">
+          {counts.cases} clients and projects, grouped by the kind of organisation they were made for. Reports and
+          publications come first, because that is most of what we do.
+        </p>
+      </div>
+
+      <figure class="fig split" data-figure>
+        <nav aria-label="Categories">
+          <ol role="list" class="split__bar" style={`--most:${Math.max(...groups.map((g) => g.count))}`}>
+            {
+              groups.map((g, i) => (
+                <li style={`--share:${g.count}; --i:${i}`} data-series={g.id}>
+                  <a href={`#${g.id}`}>
+                    <span class="split__block" data-draw="mark" data-mark-fill>
+                      <span class="num">{g.count}</span>
+                    </span>
+                    <span class="split__name">{g.name}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+        <figcaption class="cap">
+          <b>Figure 1.</b>{' '}
+          The {counts.cases} clients and projects, split by whom they were made for. A block is as wide as its
+          share, and takes you to its plates. One block is one client or project, not one publication.
+        </figcaption>
+      </figure>
+
+      <p class="top__showing">
+        <span data-key-count></span>
+        <button class="btn btn--line btn--small" type="button" data-key-reset hidden>Show all {counts.cases}</button>
+      </p>
+    </div>
+  </section>
+
+  {
+    groups.map((g) => (
+      <section class="group" id={g.id} aria-labelledby={`h-${g.id}`} data-filter={g.id} data-series={g.id}>
+        <div class="wrap grid group__grid">
+          <div class="group__head">
+            <p class="group__count num" aria-hidden="true">
+              {g.count}
+            </p>
+            <h2 id={`h-${g.id}`}>
+              <span class="sw" aria-hidden="true" /> {g.name}
+            </h2>
+            <p>{g.note}</p>
+          </div>
+          <ul role="list" class="group__list">
+            {g.items.map((item) => (
+              <li>
+                <Multiple item={item} level="h3" sizes="(min-width: 1000px) 22vw, (min-width: 560px) 46vw, 92vw" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <StartStrip />
+</Base>
+
+<style>
+  .top {
+    padding-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  .top__head {
+    row-gap: 1rem;
+    align-items: first baseline;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .top__head h1 {
+    grid-column: 1 / span 6;
+  }
+
+  .top__head .lead {
+    grid-column: 7 / -1;
+    max-width: 50ch;
+  }
+
+  /* The split: one bar the width of the page, one block per group, each as wide as its share. */
+  .split__bar {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .split__bar li {
+    flex: var(--share) 1 0;
+    min-width: 0;
+  }
+
+  .split__bar a {
+    display: grid;
+    gap: 0.6rem;
+    text-decoration: none;
+  }
+
+  .split__block {
+    display: flex;
+    align-items: center;
+    height: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+    padding-inline: clamp(0.5rem, 1.2vw, 1rem);
+    border: var(--line) solid var(--ink);
+    background: var(--c);
+    color: var(--on-c);
+    transition: background-color 0.15s linear;
+  }
+
+  .split__block .num {
+    font-size: clamp(2.1rem, 1.5rem + 1.9vw, 3.4rem);
+    line-height: 1;
+  }
+
+  .split__name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--label, var(--ink));
+    text-decoration: underline transparent;
+    text-decoration-thickness: var(--line);
+    text-underline-offset: 0.2em;
+  }
+
+  .split__bar a:hover .split__name,
+  .split__bar a:focus-visible .split__name {
+    text-decoration-color: currentColor;
+  }
+
+  .top__showing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+    min-height: 2.5rem;
+    margin-top: 1.5rem;
+    font-weight: 700;
+  }
+
+  .group {
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .group__grid {
+    row-gap: 2rem;
+    align-items: start;
+  }
+
+  .group__head {
+    grid-column: 1 / span 3;
+    display: grid;
+    gap: 0.6rem;
+    position: sticky;
+    top: 4.5rem;
+  }
+
+  .group__count {
+    font-size: var(--num-xl);
+    line-height: 0.84;
+    color: var(--ink);
+  }
+
+  .group__head h2 {
+    font-size: var(--h3);
+    font-weight: 780;
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+  }
+
+  .group__head p:last-child {
+    max-width: 26ch;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .group__list {
+    grid-column: 4 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 3.5vw, 3rem) var(--gap);
+    margin: 0;
+  }
+
+  @media (max-width: 1000px) {
+    .top__head h1,
+    .top__head .lead {
+      grid-column: 1 / -1;
+    }
+
+    .group__head {
+      grid-column: 1 / -1;
+      position: static;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      column-gap: 1rem;
+    }
+
+    .group__count {
+      grid-row: 1 / span 2;
+      align-self: start;
+      font-size: var(--num-l);
+    }
+
+    .group__list {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 620px) {
+    /* Too narrow for one bar whose smallest block can hold its name: one bar per group, on a shared scale. */
+    .split__bar {
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .split__bar a {
+      gap: 0.35rem;
+    }
+
+    .split__name {
+      order: -1;
+    }
+
+    .split__block {
+      width: calc(var(--share) / var(--most) * 100%);
+      height: 2.75rem;
+    }
+
+    .split__block .num {
+      font-size: 1.7rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .group__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

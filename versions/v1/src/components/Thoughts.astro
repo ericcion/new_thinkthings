@@ -161,7 +161,8 @@ const travels = (t: (typeof thoughts)[number]) =>
     border-radius: inherit;
     background: var(--bg);
     clip-path: inset(0 calc(100% - var(--H)) 0 0 round calc(var(--H) / 2));
-    transition: clip-path 0.4s var(--ease);
+    /* Closing, the edge waits a moment for the words to go. */
+    transition: clip-path 0.4s var(--ease) 0.04s;
     pointer-events: auto;
     cursor: pointer;
   }
@@ -191,7 +192,7 @@ const travels = (t: (typeof thoughts)[number]) =>
     gap: 0.5rem;
     padding: 0 calc(var(--H) * 0.2) 0 0.4rem;
     opacity: 0;
-    transition: opacity 0.07s linear;
+    transition: opacity 0.05s linear;
   }
 
   .thought__title {
@@ -264,7 +265,14 @@ const travels = (t: (typeof thoughts)[number]) =>
   /* Open, the dots stay modest: the bubble grows more than its tail does. */
   .thought__tail {
     transform-origin: 30% 100%;
-    transition: scale 0.4s var(--ease);
+    transition:
+      scale 0.4s var(--ease),
+      opacity 0.2s linear;
+  }
+
+  /* Dots that would lie under the open thought are put away until it closes. */
+  .thought[data-bare] .thought__tail {
+    opacity: 0;
   }
 
   .thought[data-open] .thought__tail,
@@ -310,6 +318,7 @@ const travels = (t: (typeof thoughts)[number]) =>
   .thoughts:not([data-live]) .thought:is(:hover, :focus-within) .thought__body {
     clip-path: inset(0 round calc(var(--H) / 2));
     transition-duration: 0.55s;
+    transition-delay: 0s;
   }
 
   .thought[data-open] .thought__text,

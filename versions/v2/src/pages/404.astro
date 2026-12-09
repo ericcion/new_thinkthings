@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Front from '../components/Front.astro';
+import Go from '../components/Go.astro';
+import { to } from '@shared/data/paths';
+---
+
+<Base title="Page not found" description="This page is not on the Think Things website.">
+  <Front ink="aqua" lines={['This page', 'is not in the', 'portfolio']}>
+    <p class="lead">The page you asked for was moved, renamed or never printed.</p>
+    <div class="acts lost__acts">
+      <a class="press" href={to('/work/')}>See the whole portfolio <Go /></a>
+      <a class="go lost__back" href={to('/')}>Back to the front page <Go /></a>
+    </div>
+  </Front>
+</Base>
+
+<style>
+  .lost__acts {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .lost__back {
+    font-size: 1.35rem;
+  }
+</style>

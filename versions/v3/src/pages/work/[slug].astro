@@ -1,0 +1,252 @@
+---
+import { to } from '@shared/data/paths';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Multiple from '../../components/Multiple.astro';
+import StartStrip from '../../components/StartStrip.astro';
+import Arrow from '../../components/Arrow.astro';
+import { cases, type Case } from '@shared/data/cases';
+import { img } from '@shared/data/images';
+import { counts, plateOf, portfolio, seriesById } from '../../data/figures';
+
+export function getStaticPaths() {
+  return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+interface Props {
+  item: Case;
+}
+
+const { item } = Astro.props;
+const no = plateOf(item.slug);
+const next = [1, 2].map((step) => portfolio[(no - 1 + step) % portfolio.length]);
+const group = seriesById(item.group);
+
+/* The first photograph opens the sheet. The rest are shared out among the sections, in order. */
+const [opening, ...rest] = item.images;
+const per = Math.ceil(rest.length / item.sections.length);
+const chunks = item.sections.map((_, i) => rest.slice(i * per, (i + 1) * per));
+const plate = (file: string) => `${no}.${item.images.findIndex((i) => i.file === file) + 1}`;
+
+const openingMeta = img(opening.file);
+---
+
+<Base title={`${item.client}: ${item.kind}`} description={item.lead} image={openingMeta}>
+  <article class="sheet" data-series={item.group}>
+    <header class="wrap grid sheet__head">
+      <div class="sheet__title">
+        <h1>{item.title}</h1>
+        <p class="lead">{item.lead}</p>
+      </div>
+
+      <table class="facts sheet__facts">
+        <caption class="cap">
+          <b>Table 1.</b>{' '}
+          The facts of this case.
+        </caption>
+        <tbody>
+          {item.record.map(([k, v]) => (
+            <tr>
+              <th scope="row">{k}</th>
+              <td>{v}</td>
+            </tr>
+          ))}
+          <tr>
+            <th scope="row">Category</th>
+            <td>
+              <a class="sheet__cat" href={to(`/work/#${group.id}`)}>
+                <span class="sw" aria-hidden="true" /> {group.name}
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">In the portfolio</th>
+            <td class="tnum">
+              Plate {no} of {counts.cases}, with {item.images.length} photographs
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </header>
+
+    <div class="wrap">
+      <figure class="plate sheet__opening">
+        <Image
+          src={openingMeta}
+          alt={opening.alt}
+          widths={[640, 960, 1500].filter((w) => w <= Math.max(640, openingMeta.width))}
+          sizes="(min-width: 1440px) 1340px, 92vw"
+          loading="eager"
+          fetchpriority="high"
+          style={openingMeta.width < 1000 ? `max-width:${openingMeta.width}px` : undefined}
+        />
+        {/* The caption shows what the alternative text already says to a screen reader, so it is not read twice. */}
+        <figcaption>
+          <b>Plate {plate(opening.file)}.</b>{' '}
+          <span aria-hidden="true">{opening.alt}</span>
+        </figcaption>
+      </figure>
+
+      {
+        item.sections.map((section, i) => (
+          <section class="grid part">
+            <div class="part__text">
+              <h2>{section.heading}</h2>
+              <div class="prose">
+                {section.body.map((p) => <p>{p}</p>)}
+                {section.list && (
+                  <ul>
+                    {section.list.map((li) => <li>{li}</li>)}
+                  </ul>
+                )}
+              </div>
+            </div>
+            <div class="part__plates">
+              {chunks[i].map((image) => {
+                const meta = img(image.file);
+                return (
+                  <figure class="plate">
+                    <Image
+                      src={meta}
+                      alt={image.alt}
+                      widths={[480, 800, 1200, 1500].filter((w) => w <= Math.max(480, meta.width))}
+                      sizes="(min-width: 900px) 54vw, 92vw"
+                      style={meta.width < 780 ? `max-width:${meta.width}px` : undefined}
+                    />
+                    <figcaption>
+                      <b>Plate {plate(image.file)}.</b>{' '}
+                      <span aria-hidden="true">{image.alt}</span>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+
+    <footer class="wrap after">
+      <div class="after__head">
+        <h2>More work</h2>
+        <a class="note" href={to('/work/')}>The whole portfolio <Arrow /></a>
+      </div>
+      <ul role="list" class="after__list">
+        {next.map((n) => (
+          <li>
+            <Multiple item={n} level="h3" sizes="(min-width: 700px) 30vw, 92vw" />
+          </li>
+        ))}
+      </ul>
+    </footer>
+  </article>
+
+  <StartStrip />
+</Base>
+
+<style>
+  .sheet__head {
+    row-gap: 2.5rem;
+    align-items: end;
+    padding-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  .sheet__title {
+    grid-column: 1 / span 7;
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  .sheet__title .lead {
+    max-width: 46ch;
+  }
+
+  .sheet__facts {
+    grid-column: 9 / -1;
+  }
+
+  .sheet__cat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+    font-weight: 650;
+  }
+
+  .sheet__opening {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .part {
+    row-gap: 1.75rem;
+    align-items: start;
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .part__text {
+    grid-column: 1 / span 4;
+    display: grid;
+    gap: 1.1rem;
+    position: sticky;
+    top: 5rem;
+  }
+
+  .part__text h2 {
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem);
+  }
+
+  .part__plates {
+    grid-column: 6 / -1;
+    display: grid;
+    gap: clamp(1.75rem, 3.5vw, 3rem);
+  }
+
+  /* A section whose photographs all went to the ones before it keeps a readable measure. */
+  .part__plates:empty {
+    display: none;
+  }
+
+  .after {
+    margin-top: clamp(4.5rem, 9vw, 8rem);
+  }
+
+  .after__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.75rem;
+    border-bottom: var(--line) solid var(--ink);
+  }
+
+  .after__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem var(--gap);
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .sheet__title,
+    .sheet__facts,
+    .part__text,
+    .part__plates {
+      grid-column: 1 / -1;
+    }
+
+    .part__text {
+      position: static;
+    }
+
+    .after__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .after__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

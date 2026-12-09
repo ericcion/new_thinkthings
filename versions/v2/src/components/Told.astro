@@ -1,0 +1,133 @@
+---
+/* A client told in full: one sheet, the photograph printed into it. */
+import { Image } from 'astro:assets';
+import FitStack from './FitStack.astro';
+import Go from './Go.astro';
+import type { Ink } from './Sheet.astro';
+import { caseBySlug } from '@shared/data/cases';
+import { img } from '@shared/data/images';
+import { to } from '@shared/data/paths';
+
+interface Props {
+  slug: string;
+  ink: Ink;
+  image?: string;
+  /** Record rows to show, by label. */
+  rows?: string[];
+  plate?: 'orange' | 'teal' | 'aqua';
+  flip?: boolean;
+  level?: 'h2' | 'h3';
+}
+
+const { slug, ink, image, rows = [], plate, flip = false, level = 'h3' } = Astro.props;
+const item = caseBySlug(slug);
+if (!item) throw new Error(`No case called "${slug}"`);
+const shot = item.images.find((i) => i.file === image) ?? item.images[0];
+const record = item.record.filter(([k]) => rows.includes(k));
+const href = to(`/work/${item.slug}/`);
+const meta = img(shot.file);
+---
+
+<article class:list={['sheet', `sheet--${ink}`, 'told', { 'told--flip': flip }]} data-sheet>
+  <a class:list={['told__photo print bare', plate && `print--${plate}`]} href={href} tabindex="-1" aria-hidden="true">
+    <Image src={meta} alt="" widths={[480, 800, 1200, 1500].filter((w) => w <= meta.width)} sizes="(min-width: 900px) 58vw, 100vw" />
+  </a>
+  <div class="told__text">
+    <FitStack as={level} text={item.client} aim={3.8} class="told__name" />
+    <p class="credit">{item.kind}</p>
+    <p class="told__lead">{item.lead}</p>
+    {
+      record.length > 0 && (
+        <dl class="facts">
+          {record.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+    <a class="go" href={href}>
+      Read the case<span class="visually-hidden">: {item.client}</span>
+      <Go />
+    </a>
+  </div>
+</article>
+
+<style>
+  .told {
+    align-content: stretch;
+    grid-template-rows: 1fr;
+  }
+
+  .told__photo {
+    grid-column: 1 / span 7;
+    grid-row: 1;
+    margin: calc(var(--edge) * -1) 0 calc(var(--edge) * -1) calc(var(--edge) * -1);
+    min-height: 100svh;
+  }
+
+  .told__photo :global(img) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .told__text {
+    grid-column: 8 / -1;
+    grid-row: 1;
+    align-self: end;
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+  }
+
+  .told__text :global(.told__name) {
+    justify-self: stretch;
+    margin-bottom: 0.25rem;
+  }
+
+  .told__lead {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.36;
+    text-wrap: pretty;
+  }
+
+  .told__text .facts {
+    justify-self: stretch;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  }
+
+  .told--flip .told__photo {
+    grid-column: 6 / -1;
+    margin: calc(var(--edge) * -1) calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
+  }
+
+  .told--flip .told__text {
+    grid-column: 1 / span 5;
+  }
+
+  @media (max-width: 899px) {
+    .told {
+      grid-template-rows: auto auto;
+      row-gap: 1.5rem;
+    }
+
+    .told__photo,
+    .told--flip .told__photo {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      margin: calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+
+    .told__text,
+    .told--flip .told__text {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      align-self: start;
+    }
+  }
+</style>

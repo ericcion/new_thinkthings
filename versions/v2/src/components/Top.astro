@@ -1,0 +1,128 @@
+---
+/* The line of small print across the top of a page's first sheet. */
+import { Image } from 'astro:assets';
+import logo from '@shared/assets/brand/logo-think-things.png';
+import { to } from '@shared/data/paths';
+import { nav } from '@shared/data/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== to('/') && path.startsWith(href));
+---
+
+<div class="top" data-top>
+  <a class="top__logo bare" href={to('/')} aria-label="Think Things, home">
+    <Image src={logo} alt="" width={140} height={60} loading="eager" />
+  </a>
+  <nav class="top__nav" aria-label="Main">
+    <ul role="list">
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <a class="top__start" href={to('/start/')} data-action="start" aria-current={isCurrent(to('/start/')) ? 'page' : undefined}>
+    Start a brief
+  </a>
+</div>
+<div id="content" tabindex="-1"></div>
+
+<style>
+  .top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem clamp(1rem, 2.4vw, 2.25rem);
+    min-height: 3.75rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .top__logo {
+    flex: none;
+    margin-right: auto;
+  }
+
+  .top__logo img {
+    width: clamp(7rem, 9vw, 8.75rem);
+    height: auto;
+  }
+
+  .top__logo:focus-visible {
+    outline-offset: 0.3rem;
+  }
+
+  .top__nav ul {
+    display: flex;
+    gap: clamp(1rem, 2.4vw, 2.25rem);
+  }
+
+  .top a:not(.top__logo) {
+    display: inline-block;
+    padding-block: 0.45rem;
+    text-underline-offset: 0.35em;
+  }
+
+  .top a[aria-current='page'] {
+    text-decoration-thickness: 0.3em;
+  }
+
+  .top__start {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 359px) {
+    .top {
+      gap: 0.5rem;
+    }
+
+    .top__logo img {
+      width: 5.75rem;
+    }
+  }
+
+  /* Where the skip link lands. It takes no place on the sheet, so it adds no row to the sheet's grid. */
+  #content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    outline: none;
+  }
+
+  /* Narrow sheets keep the logo and the way into a brief; the rest is behind the index. */
+  @media (max-width: 859px) {
+    .top {
+      padding-right: 5.25rem;
+    }
+
+    :global(.js) .top__nav {
+      display: none;
+    }
+  }
+
+  @media (max-width: 859px) {
+    :global(html:not(.js)) .top {
+      flex-wrap: wrap;
+      padding-right: 0;
+    }
+
+    :global(html:not(.js)) .top__nav {
+      order: 3;
+      flex-basis: 100%;
+    }
+
+    :global(html:not(.js)) .top__nav ul {
+      flex-wrap: wrap;
+      gap: 0 1.25rem;
+    }
+  }
+</style>

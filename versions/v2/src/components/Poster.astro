@@ -1,0 +1,113 @@
+---
+/* A case as a poster on the wall: its photograph printed in one ink, its client's name fitted under it. */
+import { Image } from 'astro:assets';
+import FitStack from './FitStack.astro';
+import type { Case } from '@shared/data/cases';
+import { img } from '@shared/data/images';
+import { to } from '@shared/data/paths';
+
+export const posterInks = ['teal', 'orange', 'aqua'] as const;
+
+interface Props {
+  item: Case;
+  ink: (typeof posterInks)[number];
+  level?: 'h2' | 'h3';
+  sizes?: string;
+  class?: string;
+}
+
+const { item, ink, level = 'h3', sizes = '(min-width: 900px) 25vw, 50vw', class: className, ...rest } = Astro.props;
+const meta = img(item.images[0].file);
+const widths = [320, 480, 720, 1000].filter((w) => w <= meta.width);
+---
+
+<a class:list={['poster bare', `poster--${ink}`, className]} href={to(`/work/${item.slug}/`)} {...rest}>
+  <span class:list={['print poster__photo', `print--${ink}`]}>
+    <Image src={meta} alt="" widths={widths.length ? widths : [meta.width]} sizes={sizes} />
+  </span>
+  <span class="poster__text">
+    <FitStack as={level} text={item.client} aim={3.8} />
+    <span class="credit poster__kind">{item.kind}</span>
+  </span>
+</a>
+
+<style>
+  .poster {
+    --ink: var(--black);
+    --loud: var(--black);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1 / 1.4142;
+    min-width: 0;
+    color: var(--ink);
+    background: var(--ground);
+  }
+
+  .poster--teal {
+    --ground: var(--teal);
+    --loud: var(--white);
+  }
+
+  .poster--orange {
+    --ground: var(--orange);
+  }
+
+  .poster--aqua {
+    --ground: var(--aqua);
+  }
+
+  .poster__photo {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .poster__photo :global(img) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .poster__text {
+    display: grid;
+    gap: 0.6rem;
+    padding: clamp(0.6rem, 1.2vw, 1rem);
+  }
+
+  .poster__kind {
+    font-size: 0.75rem;
+    min-height: 2.6em;
+  }
+
+  /* Pointed at, the photograph comes back in colour and the poster is overprinted in the ink of the wall. */
+  .poster:hover,
+  .poster:focus-visible {
+    --ground: var(--sheet-ink);
+    --ink: var(--sheet-ground);
+    --loud: var(--sheet-ground);
+    color: var(--ink);
+    background: var(--ground);
+  }
+
+  /* The ring is drawn on a layer of its own, above the photograph, in two inks so it shows on any picture. */
+  .poster:focus-visible {
+    outline: none;
+    z-index: 1;
+  }
+
+  .poster:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 0.5rem;
+    z-index: 2;
+    outline: 0.25rem solid var(--white);
+    box-shadow: inset 0 0 0 0.2rem var(--black);
+    pointer-events: none;
+  }
+
+  @media (max-width: 479px) {
+    .poster__kind {
+      font-size: 0.6875rem;
+      letter-spacing: 0.03em;
+    }
+  }
+</style>

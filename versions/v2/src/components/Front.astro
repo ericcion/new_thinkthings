@@ -1,0 +1,139 @@
+---
+/* The first sheet of a page: the top line, the headline as a fitted stack, and its small print. */
+import FitStack from './FitStack.astro';
+import Print from './Print.astro';
+import Top from './Top.astro';
+import type { Ink } from './Sheet.astro';
+
+interface Props {
+  ink: Ink;
+  /** The headline, cut by hand, or `text` to have it cut to a shape. */
+  lines?: string[];
+  text?: string;
+  shape?: number;
+  /** A photograph printed into the corner of the sheet. */
+  image?: string;
+  alt?: string;
+  plate?: 'orange' | 'teal' | 'aqua';
+  /** Room to keep for the foot of the sheet, as a CSS length. */
+  foot?: string;
+  class?: string;
+}
+
+const { ink, lines, text, shape = 0.56, image, alt = '', plate, foot = '0rem', class: className, ...rest } = Astro.props;
+const hasFoot = Astro.slots.has('foot');
+---
+
+<header
+  class:list={['sheet', `sheet--${ink}`, 'front', { 'front--photo': image }, className]}
+  data-sheet
+  aria-labelledby="page-h"
+  style={`--foot:${foot}`}
+  {...rest}
+>
+  <Top />
+  <FitStack as="h1" id="page-h" cap class="front__h" lines={lines} text={text} shape={lines ? undefined : shape} />
+  <div class="front__side">
+    <slot />
+  </div>
+  {
+    image && (
+      <Print file={image} alt={alt} plate={plate} class="front__photo" sizes="(min-width: 900px) 40vw, 100vw" widths={[480, 800, 1200]} eager />
+    )
+  }
+  {
+    hasFoot && (
+      <div class="front__foot">
+        <slot name="foot" />
+      </div>
+    )
+  }
+</header>
+
+<style>
+  .front {
+    --gap: clamp(1.5rem, 3vw, 2.75rem);
+    --avail: calc(100svh - var(--edge) * 2 - 3.75rem - var(--gap) * 2 - var(--foot));
+    grid-template-rows: auto 1fr auto;
+    align-content: stretch;
+    row-gap: var(--gap);
+  }
+
+  .front :global(.front__h) {
+    grid-column: 1 / span 8;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .front__side {
+    grid-column: 9 / -1;
+    grid-row: 2;
+    align-self: start;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .front__foot {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  /* With a photograph: the headline keeps the left, the small print and the photograph share the right,
+     and the photograph runs off the corner of the sheet. */
+  .front--photo {
+    --avail: calc(100svh - var(--edge) * 2 - 3.75rem - var(--gap));
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .front--photo :global(.front__h) {
+    grid-column: 1 / span 7;
+    grid-row: 2 / span 2;
+  }
+
+  .front--photo .front__side {
+    grid-column: 8 / -1;
+  }
+
+  .front--photo :global(.front__photo) {
+    grid-column: 8 / -1;
+    grid-row: 3;
+    min-height: 34svh;
+    margin: 0 calc(var(--edge) * -1) calc(var(--edge) * -1) 0;
+  }
+
+  .front--photo :global(.front__photo img) {
+    position: absolute;
+    inset: 0;
+  }
+
+  @media (max-width: 899px) {
+    .front,
+    .front--photo {
+      --avail: 200svh;
+      grid-template-rows: auto auto auto 1fr;
+      row-gap: 1.5rem;
+    }
+
+    .front :global(.front__h),
+    .front--photo :global(.front__h),
+    .front__side,
+    .front--photo .front__side,
+    .front__foot {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+
+    .front__foot {
+      align-self: end;
+    }
+
+    /* The photograph takes whatever the sheet has left, down to its foot. */
+    .front--photo :global(.front__photo) {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      min-height: 62vw;
+      margin: 0 calc(var(--edge) * -1) calc(var(--edge) * -1);
+    }
+  }
+</style>
