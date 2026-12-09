@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T19:23:30Z",
+  "generatedAt": "2026-12-09T13:27:39Z",
   "title": "Design System: Think Things",
   "extensions": {
     "colorMeta": {
@@ -128,7 +128,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Page titles and the few statements a page is built around. Anton capitals, lines balanced."
+        "purpose": "Page titles and the few statements a page is built around. Anton capitals, lines balanced. Capped at 9.2svh on the home page."
       },
       "headline": {
         "displayName": "Headline",
@@ -157,6 +157,58 @@
       "button": {
         "displayName": "Button",
         "purpose": "Action lettering in Anton capitals. The small button is 1.05rem."
+      },
+      "client-run": {
+        "displayName": "Client run",
+        "purpose": "The run of client names on the home page, set like a backlist."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Numerals of a real sequence, in deep teal."
+      },
+      "colophon-address": {
+        "displayName": "Colophon address",
+        "purpose": "The email address in the footer. The one piece of Anton that keeps its real case."
+      },
+      "menu-link": {
+        "displayName": "Menu link",
+        "purpose": "Links of the folded menu under 860px, as ruled rows."
+      },
+      "choice": {
+        "displayName": "Choice name",
+        "purpose": "Package names in the choice rows of the order slip."
+      },
+      "starter": {
+        "displayName": "Starter sentence",
+        "purpose": "The sentence of the brief starter, with its two selects."
+      },
+      "nav": {
+        "displayName": "Header link",
+        "purpose": "The four header links; also short texts under step names."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "The pause control beside the home deck. Uppercase."
+      },
+      "thought-title": {
+        "displayName": "Thought title",
+        "purpose": "The title inside an open thought. 1.05rem under 380px."
+      },
+      "thought-title-narrow": {
+        "displayName": "Thought title, narrow",
+        "purpose": "The title inside an open thought under 560px."
+      },
+      "thought-meta": {
+        "displayName": "Thought meta",
+        "purpose": "Kind and client inside an open thought, in label style. Uppercase."
+      },
+      "thought-meta-narrow": {
+        "displayName": "Thought meta, narrow",
+        "purpose": "The meta line under 560px: the smallest type on the site, at weight 650. Tracking eases to 0.04em under 380px."
+      },
+      "thought-more": {
+        "displayName": "Thought link",
+        "purpose": "\"Read the case\" inside an open thought. 0.85rem under 560px."
       }
     },
     "shadows": [],
@@ -164,27 +216,52 @@
       {
         "name": "ease",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The one curve for every transition and entrance: an exponential ease-out, weight coming to rest on a board."
+        "purpose": "The one curve for every transition and entrance: an exponential ease-out, coming to rest."
       },
       {
-        "name": "pull",
-        "value": "0.75s",
-        "purpose": "A book comes out: it rises to full height and takes the free width while the others close up; a leaning book stands up."
+        "name": "drift",
+        "value": "four sine waves per thought, periods 7s to 23s, at most about 33px across and 21px up and down; pull to place 2.2, damping exp(-3.2t), speed capped at 140px/s",
+        "purpose": "The field at rest: things suspended in water. Runs in initThoughts() and stops off screen, in a hidden tab, when paused and under reduced motion."
       },
       {
-        "name": "settle",
-        "value": "0.8s, each book 30ms after the one before, from 14% of its own height below",
-        "purpose": "The shelf lands once on load and never replays."
+        "name": "stir",
+        "value": "acts from 10px to 150px beyond a thought's edge, strongest a little way off, nothing right under the pointer",
+        "purpose": "The pointer stirs the thoughts it passes and never chases one away from under itself."
       },
       {
-        "name": "lift",
-        "value": "0.4s, translate 0 -1.6cqh",
-        "purpose": "A closed book lifts under the pointer."
+        "name": "open",
+        "value": "0.55s after 110ms of rest; words fade in 0.28s after 0.16s",
+        "purpose": "A thought grows from its round end into the pill in its tone."
       },
       {
-        "name": "unfold",
-        "value": "0.6s",
-        "purpose": "On the narrow stack, the open report unfolds its photograph and plate."
+        "name": "close",
+        "value": "0.4s, 130ms after the pointer leaves; words out in 0.05s, edge waits 0.04s",
+        "purpose": "A thought shrinks back and holds its place and its room until it has shrunk."
+      },
+      {
+        "name": "recede",
+        "value": "scale 0.86",
+        "purpose": "While one thought is open the others draw back."
+      },
+      {
+        "name": "make-room",
+        "value": "at most 380px per second, one way out per thought (up, down, left or right); otherwise scale 0 and opacity 0",
+        "purpose": "Neighbours under the open thought step aside as a glide, or duck out of sight where there is no way out."
+      },
+      {
+        "name": "tail-open",
+        "value": "scale 0.62",
+        "purpose": "The two dots of an open thought stay modest."
+      },
+      {
+        "name": "pause",
+        "value": "drift eases to 0 at rate 2.5 per second",
+        "purpose": "Pausing lets the drift run down instead of freezing it."
+      },
+      {
+        "name": "thought-in",
+        "value": "0.7s, each thought 45ms after the one before plus 120ms, from scale 0.4 and opacity 0",
+        "purpose": "The field arrives once on load and never replays."
       },
       {
         "name": "stand",
@@ -204,33 +281,29 @@
       {
         "name": "plate-transition",
         "value": "view-transition-name: plate-<case>",
-        "purpose": "A page change carries the plate from its thumbnail or cover to the opening of the case."
+        "purpose": "A page change carries the photograph from an open thought or a thumbnail to the opening of the case."
       },
       {
         "name": "reduced-motion",
-        "value": "durations 0.001ms, entrances off",
-        "purpose": "With reduced motion requested, nothing travels: states change at once."
+        "value": "durations 0.001ms, entrances off, drift off, pause control hidden; words of an open thought fade in 0.16s",
+        "purpose": "With reduced motion requested nothing drifts or travels: a thought opens in one step and its neighbours are placed at once."
       }
     ],
     "breakpoints": [
       {
-        "name": "shelf-14",
-        "value": "1560px"
+        "name": "field-15",
+        "value": "1400px"
       },
       {
-        "name": "shelf-12",
-        "value": "1240px"
+        "name": "field-13",
+        "value": "1180px"
       },
       {
         "name": "headline-full",
         "value": "1100px"
       },
       {
-        "name": "shelf-stack",
-        "value": "960px"
-      },
-      {
-        "name": "one-column",
+        "name": "field-10 / one-column",
         "value": "900px"
       },
       {
@@ -238,16 +311,24 @@
         "value": "860px"
       },
       {
+        "name": "thoughts-small",
+        "value": "760px"
+      },
+      {
         "name": "starter-stack",
         "value": "720px"
       },
       {
-        "name": "single-file",
+        "name": "thought-open-narrow / single-file",
         "value": "560px"
       },
       {
         "name": "compact",
         "value": "480px"
+      },
+      {
+        "name": "thought-open-compact",
+        "value": "380px"
       }
     ]
   },
@@ -276,18 +357,26 @@
       "css": ".ds-more { display: inline-flex; align-items: center; gap: 0.55em; color: var(--ink, #0a0a0a); font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); font-size: 1.0625rem; font-weight: 650; text-decoration-line: underline; text-decoration-thickness: 0.1em; text-underline-offset: 0.2em; } .ds-more svg { flex: none; width: 1.1em; height: 1.1em; transition: transform 0.35s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-more:hover { text-decoration-thickness: 0.16em; } .ds-more:hover svg { transform: translateX(0.3em); } .ds-more:focus-visible { outline: 3px solid var(--ink, #0a0a0a); outline-offset: 3px; border-radius: 1px; }"
     },
     {
-      "name": "Shelf of spines",
+      "name": "Field of thoughts",
       "kind": "custom",
-      "refersTo": "spine-teal",
-      "description": "The signature: books in ink, paper, deep teal and orange stand on the 14px board against the aqua wall, one of them out and face-out. A fixed-size sketch of the fluid original, which scales every measure with the shelf height.",
-      "html": "<ul class=\"ds-shelf\"><li class=\"ds-book ds-book--ink\" style=\"--h:84%; --fs:24px\"><button class=\"ds-spine\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-spine-text\"><span class=\"ds-spine-title\">Heroes of Hydrogen</span><span class=\"ds-spine-client\">Hydrogen Europe</span></span><svg class=\"ds-imprint\" viewBox=\"0 0 34 26\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"0\" width=\"30\" height=\"18\" rx=\"9\" fill=\"currentColor\"/><circle cx=\"5.4\" cy=\"20.6\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"1.7\" cy=\"24.2\" r=\"1.4\" fill=\"currentColor\"/><path d=\"M10.6 5h7v2.2h-2.4V13h-2.2V7.2h-2.4zM19.6 5h7v2.2h-2.4V13H22V7.2h-2.4z\" fill=\"var(--bg)\"/></svg></button></li><li class=\"ds-book ds-book--paper\" style=\"--h:78%; --fs:13px\"><button class=\"ds-spine\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-spine-text\"><span class=\"ds-spine-title\">The Hydrogen Europe Quarterly</span><span class=\"ds-spine-client\">Hydrogen Europe</span></span><svg class=\"ds-imprint\" viewBox=\"0 0 34 26\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"0\" width=\"30\" height=\"18\" rx=\"9\" fill=\"currentColor\"/><circle cx=\"5.4\" cy=\"20.6\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"1.7\" cy=\"24.2\" r=\"1.4\" fill=\"currentColor\"/><path d=\"M10.6 5h7v2.2h-2.4V13h-2.2V7.2h-2.4zM19.6 5h7v2.2h-2.4V13H22V7.2h-2.4z\" fill=\"var(--bg)\"/></svg></button></li><li class=\"ds-book ds-book--teal ds-book--open\" style=\"--h:100%; --fs:21px\"><button class=\"ds-spine\" type=\"button\" aria-expanded=\"true\"><span class=\"ds-spine-text\"><span class=\"ds-spine-title\">The Hydrogen Philosophy</span><span class=\"ds-spine-client\">Hydrogen Europe</span></span><svg class=\"ds-imprint\" viewBox=\"0 0 34 26\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"0\" width=\"30\" height=\"18\" rx=\"9\" fill=\"currentColor\"/><circle cx=\"5.4\" cy=\"20.6\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"1.7\" cy=\"24.2\" r=\"1.4\" fill=\"currentColor\"/><path d=\"M10.6 5h7v2.2h-2.4V13h-2.2V7.2h-2.4zM19.6 5h7v2.2h-2.4V13H22V7.2h-2.4z\" fill=\"var(--bg)\"/></svg></button><div class=\"ds-cover\"><div class=\"ds-cover-photo\"></div><div class=\"ds-cover-plate\"><p class=\"ds-cover-title\">The Hydrogen Philosophy</p><p class=\"ds-cover-meta\">Book for Hydrogen Europe</p><a class=\"ds-cover-more\" href=\"#\">Read the case <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></a></div></div></li><li class=\"ds-book ds-book--orange\" style=\"--h:81%; --fs:22px\"><button class=\"ds-spine\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-spine-text\"><span class=\"ds-spine-title\">The smartEn Map</span><span class=\"ds-spine-client\">smartEn</span></span><svg class=\"ds-imprint\" viewBox=\"0 0 34 26\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"0\" width=\"30\" height=\"18\" rx=\"9\" fill=\"currentColor\"/><circle cx=\"5.4\" cy=\"20.6\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"1.7\" cy=\"24.2\" r=\"1.4\" fill=\"currentColor\"/><path d=\"M10.6 5h7v2.2h-2.4V13h-2.2V7.2h-2.4zM19.6 5h7v2.2h-2.4V13H22V7.2h-2.4z\" fill=\"var(--bg)\"/></svg></button></li><li class=\"ds-book ds-book--ink\" style=\"--h:91%; --fs:24px\"><button class=\"ds-spine\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-spine-text\"><span class=\"ds-spine-title\">Carolina Herrera</span><span class=\"ds-spine-client\">Puig</span></span><svg class=\"ds-imprint\" viewBox=\"0 0 34 26\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"0\" width=\"30\" height=\"18\" rx=\"9\" fill=\"currentColor\"/><circle cx=\"5.4\" cy=\"20.6\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"1.7\" cy=\"24.2\" r=\"1.4\" fill=\"currentColor\"/><path d=\"M10.6 5h7v2.2h-2.4V13h-2.2V7.2h-2.4zM19.6 5h7v2.2h-2.4V13H22V7.2h-2.4z\" fill=\"var(--bg)\"/></svg></button></li></ul>",
-      "css": ".ds-shelf { display: flex; align-items: flex-end; gap: 4px; height: 310px; margin: 0; padding: 14px 0 0; list-style: none; background: var(--aqua, #8ecfd3); border-bottom: 14px solid var(--ink, #0a0a0a); font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); overflow: hidden; } .ds-book { --bg: var(--ink, #0a0a0a); --fg: var(--paper, #ffffff); --soft: var(--aqua, #8ecfd3); display: flex; flex: none; height: var(--h); background: var(--bg); color: var(--fg); transition: translate 0.4s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-book--paper { --bg: var(--paper, #ffffff); --fg: var(--ink, #0a0a0a); --soft: var(--teal-deep, #24575b); } .ds-book--orange { --bg: var(--orange, #f07b00); --fg: var(--ink, #0a0a0a); --soft: var(--ink, #0a0a0a); } .ds-book--teal { --bg: var(--teal-deep, #24575b); --fg: var(--paper, #ffffff); --soft: var(--aqua, #8ecfd3); } .ds-book--open { flex: 1 1 0; min-width: 0; } .ds-book:not(.ds-book--open):hover { translate: 0 -5px; } .ds-spine { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; width: calc(var(--fs) * 1.02 + 34px); height: 100%; padding: 10px 0 9px; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; } .ds-book--open .ds-spine { cursor: default; } .ds-spine:focus-visible { outline: 3px solid var(--fg); outline-offset: -5px; } .ds-spine-text { writing-mode: vertical-rl; flex: 1 1 auto; min-height: 0; overflow: hidden; text-align: start; } .ds-spine-title { display: block; font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: var(--fs); line-height: 1.02; letter-spacing: 0.012em; text-transform: uppercase; white-space: nowrap; } .ds-spine-client { display: block; margin-right: 3px; font-size: 0.6875rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; white-space: nowrap; color: var(--soft); } .ds-imprint { flex: none; width: 24px; height: auto; color: var(--fg); } .ds-cover { flex: 1 1 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 4px 4px 0 0; overflow: hidden; } .ds-cover-photo { min-height: 0; background: var(--aqua-pale, #e4f3f4); } .ds-cover-plate { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 1.5rem; align-items: end; padding: 0.9rem 1.1rem 1.05rem 0.4rem; } .ds-cover-title { grid-column: 1 / -1; margin: 0; font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: 1.75rem; font-weight: 400; line-height: 1; letter-spacing: 0.006em; text-transform: uppercase; } .ds-cover-meta { margin: 0; font-size: 0.78rem; font-weight: 650; letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.3; color: var(--soft); } .ds-cover-more { display: inline-flex; align-items: center; gap: 0.55em; color: inherit; font-weight: 650; white-space: nowrap; text-decoration-line: underline; text-decoration-thickness: 0.1em; text-underline-offset: 0.2em; } .ds-cover-more svg { width: 1.1em; height: 1.1em; transition: transform 0.35s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-cover-more:hover svg { transform: translateX(0.3em); } .ds-cover-more:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }"
+      "refersTo": "thought-open",
+      "description": "The signature: round photographs ringed in ink, paper, deep teal or orange, trailing the two dots of the logo, on the aqua wall above the 14px board. Rest on one or focus it and it opens into a pill in its tone with its title, meta line and the way to its case. A still sketch of the scriptless fallback: the drift, the stir and the stepping aside live in initThoughts().",
+      "html": "<div class=\"ds-field\"><ul class=\"ds-thoughts\"><li class=\"ds-thought ds-thought--teal\" style=\"--d:124; left:14%; top:38%\"><a class=\"ds-thought-link\" href=\"#\"><span class=\"ds-thought-body\"><span class=\"ds-thought-photo\"></span><span class=\"ds-thought-text\"><span class=\"ds-thought-title\">The Hydrogen Philosophy</span><span class=\"ds-thought-meta\">Book for Hydrogen Europe</span><span class=\"ds-thought-more\">Read the case <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></span></span></span><span class=\"ds-thought-tail\" aria-hidden=\"true\"></span></a></li><li class=\"ds-thought ds-thought--paper\" style=\"--d:84; left:36%; top:66%\"><a class=\"ds-thought-link\" href=\"#\"><span class=\"ds-thought-body\"><span class=\"ds-thought-photo\"></span><span class=\"ds-thought-text\"><span class=\"ds-thought-title\">The Hydrogen Europe Quarterly</span><span class=\"ds-thought-meta\">Magazine for Hydrogen Europe</span><span class=\"ds-thought-more\">Read the case <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></span></span></span><span class=\"ds-thought-tail\" aria-hidden=\"true\"></span></a></li><li class=\"ds-thought ds-thought--ink\" style=\"--d:104; left:52%; top:30%\"><a class=\"ds-thought-link\" href=\"#\"><span class=\"ds-thought-body\"><span class=\"ds-thought-photo\"></span><span class=\"ds-thought-text\"><span class=\"ds-thought-title\">Heroes of Hydrogen</span><span class=\"ds-thought-meta\">Photobook for Hydrogen Europe</span><span class=\"ds-thought-more\">Read the case <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></span></span></span><span class=\"ds-thought-tail\" aria-hidden=\"true\"></span></a></li><li class=\"ds-thought ds-thought--orange ds-thought--flip\" style=\"--d:76; left:70%; top:64%\"><a class=\"ds-thought-link\" href=\"#\"><span class=\"ds-thought-body\"><span class=\"ds-thought-photo\"></span><span class=\"ds-thought-text\"><span class=\"ds-thought-title\">The smartEn Map</span><span class=\"ds-thought-meta\">Report series for smartEn</span><span class=\"ds-thought-more\">Read the case <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></span></span></span><span class=\"ds-thought-tail\" aria-hidden=\"true\"></span></a></li><li class=\"ds-thought ds-thought--orange ds-thought--flip\" style=\"--d:118; left:88%; top:36%\"><a class=\"ds-thought-link\" href=\"#\"><span class=\"ds-thought-body\"><span class=\"ds-thought-photo\"></span><span class=\"ds-thought-text\"><span class=\"ds-thought-title\">CELINE</span><span class=\"ds-thought-meta\">Project identity kit for an EU project</span><span class=\"ds-thought-more\">Read the case <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></span></span></span><span class=\"ds-thought-tail\" aria-hidden=\"true\"></span></a></li></ul></div>",
+      "css": ".ds-field { position: relative; height: 20rem; background: var(--aqua, #8ecfd3); border-bottom: 14px solid var(--ink, #0a0a0a); overflow: hidden; font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); } .ds-thoughts { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; --H: 11rem; --W: 27rem; --ring: 0.5rem; } .ds-thought { --bg: var(--ink, #0a0a0a); --fg: var(--paper, #ffffff); --soft: var(--aqua, #8ecfd3); --s: calc(var(--d) / 176); position: absolute; width: 0; height: 0; z-index: 0; transition: z-index 0s 0.5s; } .ds-thought--paper { --bg: var(--paper, #ffffff); --fg: var(--ink, #0a0a0a); --soft: var(--teal-deep, #24575b); } .ds-thought--orange { --bg: var(--orange, #f07b00); --fg: var(--ink, #0a0a0a); --soft: var(--ink, #0a0a0a); } .ds-thought--teal { --bg: var(--teal-deep, #24575b); --fg: var(--paper, #ffffff); --soft: var(--aqua, #8ecfd3); } .ds-thought-link { position: absolute; left: calc(var(--H) / -2); top: calc(var(--H) / -2); display: block; width: var(--W); height: var(--H); border-radius: calc(var(--H) / 2); color: var(--fg); text-decoration: none; transform-origin: calc(var(--H) / 2) 50%; scale: var(--s); transition: scale 0.4s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), opacity 0.2s linear; pointer-events: none; } .ds-thought-body { position: absolute; inset: 0; display: flex; align-items: center; border-radius: inherit; background: var(--bg); clip-path: inset(0 calc(100% - var(--H)) 0 0 round calc(var(--H) / 2)); transition: clip-path 0.4s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)) 0.04s; pointer-events: auto; cursor: pointer; } .ds-thought-photo { flex: none; width: calc(var(--H) - var(--ring) * 2); height: calc(var(--H) - var(--ring) * 2); margin: var(--ring); border-radius: 50%; background: var(--aqua-pale, #e4f3f4); } .ds-thought-text { flex: 1; min-width: 0; display: grid; justify-items: start; gap: 0.5rem; padding: 0 calc(var(--H) * 0.2) 0 0.4rem; opacity: 0; transition: opacity 0.05s linear; } .ds-thought-title { font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: 1.4rem; font-weight: 400; line-height: 1.03; letter-spacing: 0.006em; text-transform: uppercase; text-wrap: balance; } .ds-thought-meta { font-size: 0.7rem; font-weight: 650; letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.3; color: var(--soft); text-wrap: balance; } .ds-thought-more { display: inline-flex; align-items: center; gap: 0.5em; margin-top: 0.15rem; font-size: 0.9rem; font-weight: 650; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 0.1em; text-underline-offset: 0.2em; } .ds-thought-more svg { flex: none; width: 1.1em; height: 1.1em; transition: transform 0.35s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-thought-link:hover .ds-thought-more svg { transform: translateX(0.3em); } .ds-thought-tail { position: absolute; left: 0; top: 0; height: 100%; aspect-ratio: 1; pointer-events: none; transform-origin: 30% 100%; transition: scale 0.4s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-thought-tail::before, .ds-thought-tail::after { content: ''; position: absolute; border-radius: 50%; background: var(--bg); } .ds-thought-tail::before { left: 15.6%; top: 100%; width: 28.8%; height: 28.8%; } .ds-thought-tail::after { left: 1.6%; top: 126.6%; width: 15.6%; height: 15.6%; } .ds-thought--flip .ds-thought-link { left: calc(var(--H) / 2 - var(--W)); transform-origin: calc(100% - var(--H) / 2) 50%; } .ds-thought--flip .ds-thought-body { flex-direction: row-reverse; clip-path: inset(0 0 0 calc(100% - var(--H)) round calc(var(--H) / 2)); } .ds-thought--flip .ds-thought-text { padding: 0 0.4rem 0 calc(var(--H) * 0.2); } .ds-thought--flip .ds-thought-tail { left: auto; right: 0; } .ds-thought:is(:hover, :focus-within) { z-index: 2; transition: z-index 0s; } .ds-thought:is(:hover, :focus-within) .ds-thought-link { scale: 1; transition-duration: 0.55s; } .ds-thought:is(:hover, :focus-within) .ds-thought-body { clip-path: inset(0 round calc(var(--H) / 2)); transition-duration: 0.55s; transition-delay: 0s; } .ds-thought:is(:hover, :focus-within) .ds-thought-text { opacity: 1; transition: opacity 0.28s linear 0.16s; } .ds-thought:is(:hover, :focus-within) .ds-thought-tail { scale: 0.62; transition-duration: 0.55s; } .ds-thoughts:has(.ds-thought:is(:hover, :focus-within)) .ds-thought:not(:hover, :focus-within) .ds-thought-link { opacity: 0; } .ds-thought-link:focus-visible { outline: 3px solid var(--ink, #0a0a0a); outline-offset: 4px; }"
+    },
+    {
+      "name": "Pause control",
+      "kind": "button",
+      "refersTo": "pause-control",
+      "description": "The text control beside the home deck that stops the drift: two bars and \"Pause the drift\", a triangle and \"Resume the drift\" when paused. Hidden under reduced motion.",
+      "html": "<div class=\"ds-pause-ground\"><button class=\"ds-pause\" type=\"button\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 1h3v10H2zM7 1h3v10H7z\"/></svg><span>Pause the drift</span></button></div>",
+      "css": ".ds-pause-ground { padding: 1.5rem; background: var(--aqua, #8ecfd3); } .ds-pause { display: inline-flex; align-items: center; gap: 0.55em; min-height: 2rem; padding: 0 0.25rem; border: 0; border-radius: 0; background: none; color: var(--ink, #0a0a0a); font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); font-size: 0.72rem; font-weight: 650; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; } .ds-pause svg { width: 0.7rem; height: 0.7rem; fill: currentColor; } .ds-pause:hover { text-decoration: underline; text-decoration-thickness: 0.14em; text-underline-offset: 0.25em; } .ds-pause:focus-visible { outline: 3px solid var(--ink, #0a0a0a); outline-offset: 3px; border-radius: 1px; }"
     },
     {
       "name": "Brief starter",
       "kind": "custom",
       "refersTo": "brief-starter",
-      "description": "The ink band the shelf stands on and the close of most pages: a sentence with two selects in aqua, then the primary button.",
+      "description": "The ink band the field of thoughts floats above and the close of most pages: a sentence with two selects in aqua, then the primary button.",
       "html": "<form class=\"ds-starter\"><p class=\"ds-starter-sentence\"><label for=\"ds-st-need\">We need</label><span class=\"ds-pick\"><select id=\"ds-st-need\"><option>a flagship report</option><option>a template system</option><option>an EU project kit</option><option>an accessible PDF</option></select></span><span class=\"ds-pick\"><select aria-label=\"Published\"><option>in three to six months</option><option>as soon as possible</option><option>in one or two months</option><option>later, no date yet</option></select></span></p><button class=\"ds-starter-btn\" type=\"button\">Start a brief <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></button></form>",
       "css": ".ds-starter { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding: 1.2rem 1.5rem 1.5rem; border-top: 14px solid var(--ink, #0a0a0a); background: var(--ink, #0a0a0a); color: var(--paper, #ffffff); font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); } .ds-starter-sentence { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem 0.8rem; margin: 0; font-size: clamp(1.1rem, 1vw + 0.85rem, 1.6rem); font-weight: 500; line-height: 1.3; } .ds-pick { position: relative; display: inline-flex; } .ds-pick::after { content: ''; position: absolute; right: 0.15rem; top: 50%; width: 0.5em; height: 0.5em; border-right: 3px solid var(--aqua, #8ecfd3); border-bottom: 3px solid var(--aqua, #8ecfd3); transform: translateY(-70%) rotate(45deg); pointer-events: none; } .ds-pick select { appearance: none; max-width: 100%; padding: 0.15rem 1.6rem 0.2rem 0; border: 0; border-bottom: 3px solid var(--aqua, #8ecfd3); border-radius: 0; background: none; color: var(--aqua, #8ecfd3); font: inherit; font-weight: 650; cursor: pointer; } .ds-pick select:hover { border-bottom-color: var(--paper, #ffffff); color: var(--paper, #ffffff); } .ds-pick option { color: var(--ink, #0a0a0a); background: var(--paper, #ffffff); font-weight: 500; } .ds-starter-btn { display: inline-flex; align-items: center; gap: 0.7em; min-height: 3.25rem; padding: 0.55rem 1.3rem 0.5rem; border: 0; border-radius: 0; font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: 1.2rem; font-weight: 400; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); background: var(--orange, #f07b00); color: var(--ink, #0a0a0a); } .ds-starter-btn svg { flex: none; width: 1.15em; height: 1.15em; transition: transform 0.35s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-starter-btn:hover { background: var(--paper, #ffffff); color: var(--ink, #0a0a0a); } .ds-starter-btn:hover svg { transform: translateX(0.25em); } .ds-pick select:focus-visible, .ds-starter-btn:focus-visible { outline: 3px solid var(--aqua, #8ecfd3); outline-offset: 3px; }"
     },
@@ -333,16 +422,16 @@
     }
   ],
   "narrative": {
-    "northStar": "The Publisher's Backlist",
-    "overview": "The site is the studio's bookshelf. Every publication Think Things designed stands on it as a spine with its real title and its real client, on an aqua wall, on a thick black board. Pull a spine and the report comes out face-out, with its photograph, its title and a way into the case. The work is the first thing a visitor meets, and it is always named.\n\nThe rest of the site borrows from the same trade. Dense facts are a catalogue record: ruled rows of label and value. Prices are a publisher's price list on black. The form is an order slip on orange. The page closes on a colophon. Surfaces are flat and square, lettering is loud, text is quiet. The brand is the studio's existing one, taken from thinkthings.es and left as it is: Anton in capitals, Epilogue for text, aqua, teal, orange, black and white, and the speech bubble as the only curve.\n\nThings move like weight on a board. One ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)) drives everything. Books settle once when the page loads, a book lifts under the pointer, and a pulled book rises to full height while the others close up. A page change carries the plate across from its thumbnail or cover to the case. This world refuses the studio default of a tagline over a thumbnail grid and a row of client logos.",
+    "northStar": "The Thought Bubbles",
+    "overview": "The studio is called Think Things and its mark is a thought bubble, so the work arrives as thoughts. The home page opens on a quiet field of small round bubbles adrift on an aqua wall, above a thick black board. Each one holds the photograph of a real project, ringed in one of the brand tones and trailing the two dots of the logo's tail. Nothing is captioned at rest. Rest on a bubble, focus it or tap it, and it grows into the logo's own bubble and names itself: the title, the kind of work and the client, and a way into the case.\n\nOff the hero the site is a publisher's backlist. Dense facts are a catalogue record: ruled rows of label and value. Prices are a publisher's price list on black. The form is an order slip on orange. The page closes on a colophon. Surfaces are flat and square, lettering is loud, text is quiet. The brand is the studio's existing one, taken from thinkthings.es and left as it is: Anton in capitals, Epilogue for text, aqua, teal, orange, black and white, and the bubble as the only curve.\n\nTwo kinds of movement live here. The field drifts like things suspended in water: slow, heavily damped, stirred by the pointer as it passes, calm where it rests, and always stoppable. Everything else moves once and comes to rest on one ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)): a thought opening, a button swapping its ground, a plate rising onto the board. A page change carries the photograph across from its thought or thumbnail to the case. This world refuses the studio default of a tagline over a thumbnail grid and a row of client logos.\n\nThe site lives in `versions/v1/` and reads its cases, images and site facts from `shared/`. The thoughts themselves are listed in `versions/v1/src/data/thoughts.ts`.",
     "keyCharacteristics": [
-      "Work shown as named spines, named rows and told cases, never as anonymous thumbnails.",
+      "Work arrives as thoughts that name themselves when rested on, then as named rows and told cases. Never as a captionless thumbnail grid.",
       "Whole grounds of flat colour: aqua wall, paper, pale aqua, board ink, deep teal, slip orange.",
       "A 14px ink board under everything that stands on aqua.",
       "Anton in capitals for anything that is a title, a price or an action. Epilogue for everything read as a sentence.",
-      "Square corners, no shadows. The bubble is the logo's shape and nobody else's.",
+      "Square corners, no shadows. The bubble belongs to the logo and to the thoughts of the home hero, and to nothing else.",
       "Ruled lists: a 2px rule to open, hairlines between rows, rows that invert to ink under the pointer.",
-      "One arrow, one easing curve, one settle on load."
+      "One arrow, one easing curve, one drift that can be paused."
     ],
     "rules": [
       {
@@ -351,17 +440,22 @@
         "section": "colors"
       },
       {
+        "name": "The Four Tones Rule",
+        "body": "A thought is ink, paper, orange or deep teal, and its tone is both its ring at rest and its whole ground when open. Ink and teal thoughts carry paper lettering with an aqua meta line; paper carries ink with a deep teal meta line; orange carries ink throughout.",
+        "section": "colors"
+      },
+      {
         "name": "The Orange Is The Brief Rule",
-        "body": "Off the shelf, orange marks the way to a brief: the button, the go square, the price on ink, the slip. Orange lettering sits on ink and nowhere else. Lettering on orange is ink.",
+        "body": "Off the field, orange marks the way to a brief: the button, the go square, the price on ink, the slip. Orange lettering sits on ink and nowhere else. Lettering on orange is ink.",
         "section": "colors"
       },
       {
         "name": "The Brand Teal Rule",
-        "body": "Brand teal (#3f8287) is for display lettering only. Grounds, books and anything smaller than a title use deep teal.",
+        "body": "Brand teal (#3f8287) is for display lettering only. Grounds, thoughts and anything smaller than a title use deep teal.",
         "section": "colors"
       },
       {
-        "name": "The Spine Lettering Rule",
+        "name": "The Capitals Rule",
         "body": "Anton is always capitals, weight 400, with a line-height at or near 1, and it never runs as a sentence of body text. The one exception is the email address in the colophon, which keeps its real case.",
         "section": "typography"
       },
@@ -376,18 +470,23 @@
         "section": "typography"
       },
       {
+        "name": "The Small Voice Rule",
+        "body": "Type below the label (0.78rem) exists only inside an open thought and on the pause control, always at weight 650, tracked and in capitals, and never below 0.6875rem. Everywhere else the smallest text is the label.",
+        "section": "typography"
+      },
+      {
         "name": "The Board Rule",
-        "body": "Whatever stands on the aqua wall stands on a board: a 14px ink edge closes every aqua opening (the home shelf, each page head, the case head) and opens the footer. Plates and books are aligned to it at the foot.",
+        "body": "Whatever stands on the aqua wall stands on a board: a 14px ink edge closes every aqua opening (the home field, each page head, the case head) and opens the footer. Plates are aligned to it at the foot, and the dots of a thought never touch it.",
         "section": "layout"
       },
       {
         "name": "The No Shadow Rule",
-        "body": "Nothing casts a shadow and nothing glows. If a surface needs to stand out, it changes ground or it moves on the board.",
+        "body": "Nothing casts a shadow and nothing glows. If a surface needs to stand out, it changes ground, changes size or moves.",
         "section": "elevation"
       },
       {
         "name": "The Bubble Rule",
-        "body": "The bubble shape stays with the logo and its imprint. Everything else is a rectangle.",
+        "body": "The bubble shape stays with the logo and the thoughts of the home hero. Everything else is a rectangle.",
         "section": "shapes"
       },
       {
@@ -399,27 +498,29 @@
     "dos": [
       "Do stand every section on one whole ground (aqua wall, paper, pale aqua, board ink, deep teal or slip orange) and let the ground set the text, rule and focus colours.",
       "Do close an aqua opening with the 14px board and align whatever stands on it at the foot.",
-      "Do name every piece of work: its title or client, and what it is, beside every plate.",
+      "Do name every piece of work: its title or client, and what it is, beside every plate. A thought names itself when it opens and is named for assistive technology all along.",
       "Do set dense facts as a catalogue record: a 2px rule, then hairline rows of label and value.",
       "Do set a price in title-size Anton with tabular figures, its unit in small text beside or under it, next to the action it belongs to.",
-      "Do keep every corner square (0px) and every surface flat.",
+      "Do keep every corner square (0px) and every surface flat, outside the logo and the thoughts.",
       "Do use the one arrow for every \"go\", and let it nudge right on hover.",
       "Do move things with the one ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)), and drop entrances and transitions when reduced motion is asked for.",
+      "Do keep the drift slow, damped and stoppable: a pause control beside it, stillness under reduced motion, and no movement while the field is out of sight.",
       "Do keep text pairs at 4.5:1 or better and every button at least 2.75rem tall (3.25rem for the primary)."
     ],
     "donts": [
-      "Don't round corners or borrow the bubble for buttons, fields, plates or tags. The bubble belongs to the logo and its imprint.",
+      "Don't round corners or borrow the bubble for buttons, fields, plates or tags. The bubble belongs to the logo and the thoughts of the home hero.",
       "Don't add shadows, glows, blur or colour gradients.",
       "Don't set Anton in lower case or as running text. The email address in the colophon is the one exception.",
       "Don't set orange lettering on paper, pale aqua, aqua or deep teal. Orange lettering sits on ink; lettering on orange is ink.",
       "Don't use brand teal (#3f8287) for a ground or for text below display size. Use deep teal (#24575b).",
       "Don't stack a label above a headline to announce it. A label names a field or a record row, or sits under a title as its kind line.",
-      "Don't set text over a photograph. A title sits on a plate beside or under it.",
-      "Don't dress photographs: no rounded corners, no shadows, no overlays, no caption bars. On a case page, don't crop them.",
-      "Don't show work as an anonymous thumbnail grid or clients as a row of logos. Work is a named spine, a named row or a told case; clients are set as names.",
+      "Don't set text over a photograph. A title sits on a plate beside or under it, or beside the photograph inside an open thought.",
+      "Don't dress photographs: no shadows, no overlays, no caption bars, and no rounded corners outside a thought. On a case page, don't crop them.",
+      "Don't show work as a captionless thumbnail grid or clients as a row of logos. Outside the field, work is a named row or a told case; clients are set as names.",
       "Don't number things that have no order. Big numerals are for steps.",
       "Don't add a hue. The palette is the five brand colours and the two tones derived from them.",
-      "Don't bounce, spring or loop. A book settles once."
+      "Don't bounce or spring, and don't loop anything but the drift. A thought glides and settles.",
+      "Don't use type below the label (0.78rem) outside an open thought and the pause control."
     ]
   }
 }

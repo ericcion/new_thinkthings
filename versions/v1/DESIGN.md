@@ -1,6 +1,6 @@
 ---
 name: Think Things
-description: "The studio's bookshelf: every publication stands on it as a spine, on an aqua wall and a black board."
+description: "The studio's work arrives as thought bubbles adrift on an aqua wall above a black board; the rest of the site is a publisher's backlist."
 colors:
   aqua: "#8ecfd3"
   orange: "#f07b00"
@@ -55,14 +55,94 @@ typography:
     fontWeight: 400
     lineHeight: 1
     letterSpacing: "0.03em"
+  client-run:
+    fontFamily: "'Anton', 'Arial Narrow', 'Helvetica Neue', sans-serif"
+    fontSize: "clamp(2rem, 4.6vw + 0.4rem, 5.25rem)"
+    fontWeight: 400
+    lineHeight: 1.04
+    letterSpacing: "0.006em"
+  numeral:
+    fontFamily: "'Anton', 'Arial Narrow', 'Helvetica Neue', sans-serif"
+    fontSize: "clamp(3rem, 5vw, 5rem)"
+    fontWeight: 400
+    lineHeight: 0.9
+  colophon-address:
+    fontFamily: "'Anton', 'Arial Narrow', 'Helvetica Neue', sans-serif"
+    fontSize: "clamp(1.6rem, 4.6vw, 4rem)"
+    fontWeight: 400
+    lineHeight: 1
+  menu-link:
+    fontFamily: "'Anton', 'Arial Narrow', 'Helvetica Neue', sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 400
+  choice:
+    fontFamily: "'Anton', 'Arial Narrow', 'Helvetica Neue', sans-serif"
+    fontSize: "1.35rem"
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: "0.015em"
+  starter:
+    fontFamily: "'Epilogue Variable', 'Epilogue', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "clamp(1.1rem, 1vw + 0.85rem, 1.6rem)"
+    fontWeight: 500
+    lineHeight: 1.3
+  nav:
+    fontFamily: "'Epilogue Variable', 'Epilogue', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 600
+  control:
+    fontFamily: "'Epilogue Variable', 'Epilogue', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "0.72rem"
+    fontWeight: 650
+    letterSpacing: "0.07em"
+  thought-title:
+    fontFamily: "'Anton', 'Arial Narrow', 'Helvetica Neue', sans-serif"
+    fontSize: "1.4rem"
+    fontWeight: 400
+    lineHeight: 1.03
+    letterSpacing: "0.006em"
+  thought-title-narrow:
+    fontFamily: "'Anton', 'Arial Narrow', 'Helvetica Neue', sans-serif"
+    fontSize: "1.15rem"
+    fontWeight: 400
+    lineHeight: 1.03
+  thought-meta:
+    fontFamily: "'Epilogue Variable', 'Epilogue', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "0.7rem"
+    fontWeight: 650
+    lineHeight: 1.3
+    letterSpacing: "0.07em"
+  thought-meta-narrow:
+    fontFamily: "'Epilogue Variable', 'Epilogue', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 650
+    lineHeight: 1.3
+    letterSpacing: "0.07em"
+  thought-more:
+    fontFamily: "'Epilogue Variable', 'Epilogue', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "0.9rem"
+    fontWeight: 650
 rounded:
   none: "0px"
+  focus: "1px"
+  thought: "50%"
+  thought-open: "5.5rem"
+  thought-open-narrow: "4.625rem"
+  thought-open-compact: "3.9375rem"
 spacing:
   pad: "clamp(1.25rem, 4vw, 3.5rem)"
   gap: "clamp(1rem, 2vw, 2rem)"
   space-section: "clamp(4.5rem, 9vw, 9rem)"
   wrap: "90rem"
   board: "14px"
+  thought-ring: "0.5rem"
+  thought-ring-narrow: "0.4rem"
+  thought-min: "62px"
+  thought-max: "124px"
+  thought-dot: "28.8%"
+  thought-dot-small: "15.6%"
+  field-height: "clamp(20rem, 43svh, 30rem)"
+  field-height-narrow: "19rem"
 components:
   button-primary:
     backgroundColor: "{colors.orange}"
@@ -90,21 +170,45 @@ components:
   button-small:
     padding: "0.55rem 1rem 0.5rem"
     height: "2.75rem"
-  spine-ink:
+  thought-ink:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
-  spine-paper:
+    rounded: "{rounded.thought}"
+  thought-paper:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
-  spine-orange:
+    rounded: "{rounded.thought}"
+  thought-orange:
     backgroundColor: "{colors.orange}"
     textColor: "{colors.ink}"
-  spine-teal:
+    rounded: "{rounded.thought}"
+  thought-teal:
     backgroundColor: "{colors.teal-deep}"
     textColor: "{colors.paper}"
-  cover-plate-ink:
-    backgroundColor: "{colors.paper}"
+    rounded: "{rounded.thought}"
+  thought-open:
+    typography: "{typography.thought-title}"
+    rounded: "{rounded.thought-open}"
+    padding: "{spacing.thought-ring}"
+    height: "11rem"
+    width: "27rem"
+  thought-open-narrow:
+    typography: "{typography.thought-title-narrow}"
+    rounded: "{rounded.thought-open-narrow}"
+    padding: "{spacing.thought-ring-narrow}"
+    height: "9.25rem"
+    width: "min(21.5rem, 100vw - 1.5rem)"
+  thought-open-compact:
+    rounded: "{rounded.thought-open-compact}"
+    height: "7.875rem"
+  thought-photo:
+    backgroundColor: "{colors.aqua-pale}"
+    rounded: "{rounded.thought}"
+    size: "10rem"
+  pause-control:
     textColor: "{colors.ink}"
+    typography: "{typography.control}"
+    height: "2rem"
   brief-starter:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
@@ -148,40 +252,42 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Publisher's Backlist"**
+**Creative North Star: "The Thought Bubbles"**
 
-The site is the studio's bookshelf. Every publication Think Things designed stands on it as a spine with its real title and its real client, on an aqua wall, on a thick black board. Pull a spine and the report comes out face-out, with its photograph, its title and a way into the case. The work is the first thing a visitor meets, and it is always named.
+The studio is called Think Things and its mark is a thought bubble, so the work arrives as thoughts. The home page opens on a quiet field of small round bubbles adrift on an aqua wall, above a thick black board. Each one holds the photograph of a real project, ringed in one of the brand tones and trailing the two dots of the logo's tail. Nothing is captioned at rest. Rest on a bubble, focus it or tap it, and it grows into the logo's own bubble and names itself: the title, the kind of work and the client, and a way into the case.
 
-The rest of the site borrows from the same trade. Dense facts are a catalogue record: ruled rows of label and value. Prices are a publisher's price list on black. The form is an order slip on orange. The page closes on a colophon. Surfaces are flat and square, lettering is loud, text is quiet. The brand is the studio's existing one, taken from thinkthings.es and left as it is: Anton in capitals, Epilogue for text, aqua, teal, orange, black and white, and the speech bubble as the only curve.
+Off the hero the site is a publisher's backlist. Dense facts are a catalogue record: ruled rows of label and value. Prices are a publisher's price list on black. The form is an order slip on orange. The page closes on a colophon. Surfaces are flat and square, lettering is loud, text is quiet. The brand is the studio's existing one, taken from thinkthings.es and left as it is: Anton in capitals, Epilogue for text, aqua, teal, orange, black and white, and the bubble as the only curve.
 
-Things move like weight on a board. One ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)) drives everything. Books settle once when the page loads, a book lifts under the pointer, and a pulled book rises to full height while the others close up. A page change carries the plate across from its thumbnail or cover to the case. This world refuses the studio default of a tagline over a thumbnail grid and a row of client logos.
+Two kinds of movement live here. The field drifts like things suspended in water: slow, heavily damped, stirred by the pointer as it passes, calm where it rests, and always stoppable. Everything else moves once and comes to rest on one ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)): a thought opening, a button swapping its ground, a plate rising onto the board. A page change carries the photograph across from its thought or thumbnail to the case. This world refuses the studio default of a tagline over a thumbnail grid and a row of client logos.
+
+The site lives in `versions/v1/` and reads its cases, images and site facts from `shared/`. The thoughts themselves are listed in `versions/v1/src/data/thoughts.ts`.
 
 **Key Characteristics:**
-- Work shown as named spines, named rows and told cases, never as anonymous thumbnails.
+- Work arrives as thoughts that name themselves when rested on, then as named rows and told cases. Never as a captionless thumbnail grid.
 - Whole grounds of flat colour: aqua wall, paper, pale aqua, board ink, deep teal, slip orange.
 - A 14px ink board under everything that stands on aqua.
 - Anton in capitals for anything that is a title, a price or an action. Epilogue for everything read as a sentence.
-- Square corners, no shadows. The bubble is the logo's shape and nobody else's.
+- Square corners, no shadows. The bubble belongs to the logo and to the thoughts of the home hero, and to nothing else.
 - Ruled lists: a 2px rule to open, hairlines between rows, rows that invert to ink under the pointer.
-- One arrow, one easing curve, one settle on load.
+- One arrow, one easing curve, one drift that can be paused.
 
 ## Colors
 
 Five brand colours used as whole grounds, plus two tones derived from them so that text and quiet surfaces keep their contrast.
 
 ### Primary
-- **Aqua Wall** (#8ecfd3): the wall the shelf hangs on. The header, the home opening, every page head and the footer stand on it, with ink text (11.3:1). On ink and deep teal it becomes the soft second voice: select text in the brief starter, client names on spines, record labels, "for whom" lines in the price list.
+- **Aqua Wall** (#8ecfd3): the wall the thoughts drift on. The header, the home opening, every page head and the footer stand on it, with ink text (11.3:1). On ink and deep teal it becomes the soft second voice: select text in the brief starter, the meta line of an open ink or teal thought, record labels, "for whom" lines in the price list.
 
 ### Secondary
-- **Slip Orange** (#f07b00): the colour of the brief. The primary button, the go square in the price list, prices set on ink (7.1:1) and the whole order slip. It is also one of the four book colours on the shelf. Text on orange is always ink (7.1:1).
+- **Slip Orange** (#f07b00): the colour of the brief. The primary button, the go square in the price list, prices set on ink (7.1:1) and the whole order slip. It is also one of the four thought tones. Text on orange is always ink (7.1:1).
 
 ### Tertiary
-- **Deep Teal** (#24575b): derived from the brand teal so it can carry text. Teal books and their covers, the two full bands that make a case (the accessible PDF band, the proposal band), and the second ink on light grounds: kind lines under titles, step numerals, hovered titles, the current page in the folded menu. Paper on it reads 8.1:1, aqua on it 4.6:1.
+- **Deep Teal** (#24575b): derived from the brand teal so it can carry text. Teal thoughts, the two full bands that make a case (the accessible PDF band, the proposal band), and the second ink on light grounds: kind lines under titles, the meta line of an open paper thought, step numerals, hovered titles, the current page in the folded menu. Paper on it reads 8.1:1, aqua on it 4.6:1.
 - **Brand Teal** (#3f8287): the studio's own teal, kept for display lettering only. In the build it colours the brand names in the client run on paper (4.4:1, large type).
 
 ### Neutral
-- **Board Ink** (#0a0a0a): the shelf board, the brief starter, the price list, ink books, all text on light grounds, every strong rule.
-- **Paper** (#ffffff): the default page ground, paper books, text on ink and deep teal, the sheet that shows the written brief.
+- **Board Ink** (#0a0a0a): the board, the brief starter, the price list, ink thoughts, all text on light grounds, every strong rule.
+- **Paper** (#ffffff): the default page ground, paper thoughts, text on ink and deep teal, the sheet that shows the written brief.
 - **Pale Aqua** (#e4f3f4): the quiet ground between paper sections, and the backing behind every photograph while it loads.
 - **Hairline** (rgb(10 10 10 / 0.16)): the rule between rows on paper, pale aqua and the aqua wall. Each dark or saturated ground re-tints it (see Shapes).
 
@@ -190,9 +296,11 @@ Selected text is orange with ink lettering, aqua on ink and deep teal, ink on or
 ### Named Rules
 **The Whole Ground Rule.** Colour arrives as a whole ground, edge to edge. A section stands on exactly one of six: aqua wall, paper, pale aqua, board ink, deep teal or slip orange. The ground sets its own text, rule and focus colours, and components inherit them.
 
-**The Orange Is The Brief Rule.** Off the shelf, orange marks the way to a brief: the button, the go square, the price on ink, the slip. Orange lettering sits on ink and nowhere else. Lettering on orange is ink.
+**The Four Tones Rule.** A thought is ink, paper, orange or deep teal, and its tone is both its ring at rest and its whole ground when open. Ink and teal thoughts carry paper lettering with an aqua meta line; paper carries ink with a deep teal meta line; orange carries ink throughout.
 
-**The Brand Teal Rule.** Brand teal (#3f8287) is for display lettering only. Grounds, books and anything smaller than a title use deep teal.
+**The Orange Is The Brief Rule.** Off the field, orange marks the way to a brief: the button, the go square, the price on ink, the slip. Orange lettering sits on ink and nowhere else. Lettering on orange is ink.
+
+**The Brand Teal Rule.** Brand teal (#3f8287) is for display lettering only. Grounds, thoughts and anything smaller than a title use deep teal.
 
 ## Typography
 
@@ -202,67 +310,72 @@ Selected text is orange with ink lettering, aqua on ink and deep teal, ink on or
 **Character:** A condensed poster face set in capitals, as on a book spine, against a warm geometric text face with a variable weight. Anton shouts the title, Epilogue explains it in a sentence.
 
 ### Hierarchy
-- **Display** (Anton 400, clamp(2.5rem, 5.5vw + 0.4rem, 5.6rem), line-height 0.98, uppercase, 0.006em): page titles and the few statements a page is built around. On the home page it is capped at 9.2svh so the shelf and the brief starter stay in the first viewport. Lines are balanced.
+- **Display** (Anton 400, clamp(2.5rem, 5.5vw + 0.4rem, 5.6rem), line-height 0.98, uppercase, 0.006em): page titles and the few statements a page is built around. On the home page it is capped at 9.2svh so the field and the brief starter stay in the first viewport, and under 560px it steps down to fit a phone. Lines are balanced.
 - **Headline** (Anton 400, clamp(2.1rem, 3.6vw + 0.6rem, 4rem), line-height 1, uppercase): section headings, client names in told cases, the three routes.
 - **Title** (Anton 400, clamp(1.5rem, 1.5vw + 0.9rem, 2.25rem), line-height 1.04, uppercase): package names, prices, client names in rows, step names, headings inside a case.
+- **Client run** (Anton 400, clamp(2rem, 4.6vw + 0.4rem, 5.25rem), line-height 1.04, uppercase): the run of client names on the home page, set like a backlist.
+- **Numeral** (Anton 400, clamp(3rem, 5vw, 5rem), line-height 0.9): the numerals of a real sequence, in deep teal.
 - **Lead** (Epilogue 450, clamp(1.15rem, 0.7vw + 0.95rem, 1.5rem), line-height 1.38): the first paragraph under a title, at most 34em wide.
-- **Body** (Epilogue 400, 1.0625rem, line-height 1.55): running text, at most 68ch wide, with pretty wrapping. Values in records and short standalone statements step up to 500.
+- **Body** (Epilogue 400, 1.0625rem, line-height 1.55): running text, at most 68ch wide, with pretty wrapping. Values in records and short standalone statements step up to 500. The deck beside the home headline is body size at 550.
 - **Small** (Epilogue, 0.875rem, line-height 1.5): units under prices, notes beside actions, the colophon.
 - **Label** (Epilogue 650, 0.78rem, 0.07em, uppercase, line-height 1.3): field labels, record terms, the kind line under a title. Links with an arrow share its weight (650).
 - **Button** (Anton 400, 1.2rem, 0.03em, uppercase, line-height 1): actions. The small button is 1.05rem.
-- **Spine lettering** (Anton, uppercase, 0.012em, line-height 1.02): sized per book, from 17px to 40px on a 414px shelf, and scaled with the shelf's height. The client line under it is Epilogue 650 at 0.08em, never smaller than 0.6875rem. That floor belongs to spines only; everywhere else the smallest text is the label.
+- **Component lettering:** the sentence of the brief starter (Epilogue 500, clamp(1.1rem, 1vw + 0.85rem, 1.6rem)), header links (Epilogue 600, 1rem), the folded menu's links (Anton, 1.75rem), choice names on the slip (Anton, 1.35rem) and the email address in the colophon (Anton, clamp(1.6rem, 4.6vw, 4rem)).
+- **Thought lettering** (open thoughts only): the title in Anton capitals at 1.4rem and line-height 1.03, stepping to 1.15rem under 560px and 1.05rem under 380px; the meta line in label style at 0.7rem, 0.6875rem under 560px; "Read the case" in Epilogue 650 at 0.9rem, 0.85rem under 560px. The pause control beside the deck is the same small voice: Epilogue 650 at 0.72rem, 0.07em, uppercase.
 
 ### Named Rules
-**The Spine Lettering Rule.** Anton is always capitals, weight 400, with a line-height at or near 1, and it never runs as a sentence of body text. The one exception is the email address in the colophon, which keeps its real case.
+**The Capitals Rule.** Anton is always capitals, weight 400, with a line-height at or near 1, and it never runs as a sentence of body text. The one exception is the email address in the colophon, which keeps its real case.
 
 **The Kind Line Rule.** A label names a field or a record row, or sits under a title to say what kind of thing it is. It is never stacked above a headline to announce it.
 
 **The Real Order Rule.** Big numerals appear only where the order is the content, as in the steps from manuscript to final files. Prices and counts use tabular lining figures.
 
+**The Small Voice Rule.** Type below the label (0.78rem) exists only inside an open thought and on the pause control, always at weight 650, tracked and in capitals, and never below 0.6875rem. Everywhere else the smallest text is the label.
+
 ## Layout
 
-A centred column 90rem wide with a fluid side margin (clamp(1.25rem, 4vw, 3.5rem)) holds a 12-column grid with a fluid gutter (clamp(1rem, 2vw, 2rem)). Sections are separated by generous block padding (clamp(4.5rem, 9vw, 9rem)) and, more often than not, by a change of ground. The shelf alone breaks the column: it runs wall to wall, up to 120rem, and its row of spines runs off both edges.
+A centred column 90rem wide with a fluid side margin (clamp(1.25rem, 4vw, 3.5rem)) holds a 12-column grid with a fluid gutter (clamp(1rem, 2vw, 2rem)). Sections are separated by generous block padding (clamp(4.5rem, 9vw, 9rem)) and, more often than not, by a change of ground. The field of thoughts alone breaks the column: it runs wall to wall.
 
-Two-column sections are uneven on purpose: 7 and 5 for a title beside a plate, 5 and 7 for a heading beside a record or the slip, 4 and 8 for a shelf name beside its rows. A told case gives its plate 6 to 8 columns, leaves one column empty, and swaps sides on every other entry. Where a plate and text share a row, the text sits at the plate's foot, as things do on a shelf. Where a short heading sits beside a long list, the heading sticks 1.5rem to 2rem from the top while the list scrolls. Type ranges left. Only prices in the price list range right.
+Two-column sections are uneven on purpose: 7 and 5 for a title beside a plate, 5 and 7 for a heading beside a record or the slip, 4 and 8 for a category name beside its rows. A told case gives its plate 6 to 8 columns, leaves one column empty, and swaps sides on every other entry. Where a plate and text share a row, the text sits at the plate's foot. Where a short heading sits beside a long list, the heading sticks 1.5rem to 2rem from the top while the list scrolls. Type ranges left. Only prices in the price list range right.
 
-On the home page the headline takes nine of the twelve columns with a short deck in the last three, the shelf stands below at about 43% of the viewport height (never under 260px or over 500px), and the board under it is the top edge of the brief starter.
+On the home page the headline takes nine of the twelve columns with a short deck and the pause control in the last three. The field lies below at 43% of the viewport height (never under 20rem or over 30rem), and the board under it is the top edge of the brief starter. Inside the field every thought keeps 18px from the side walls, 10px from the top and 6px from the board, dots included, and 20px from its neighbours.
 
 Layouts change where their content needs it:
-- From 1560px the shelf holds 14 spines, from 1240px 12, below that 8.
+- From 1400px the field holds 15 thoughts, from 1180px 13, from 900px 10, below that 8.
 - Under 1100px the home headline takes the full width with the deck under it, told cases stack, five steps go two across.
-- Under 960px the shelf becomes a stack of reports lying flat.
 - Under 900px two-column sections become one and sticky headings let go.
-- Under 860px the header links fold into a menu, and price rows and the slip stack.
+- Under 860px the header links fold into a menu, and route rows, price rows and the slip stack.
+- Under 760px the thoughts rest at 64% of their size and the field is 19rem tall.
 - Under 720px the brief starter stacks and the footer goes to two columns.
-- Under 560px steps go single file. Under 480px the slip's paired fields do too.
+- Under 560px an open thought is 9.25rem high and at most 21.5rem wide, and steps go single file. Under 480px the slip's paired fields do too. Under 380px an open thought is 7.875rem high.
 
 ### Named Rules
-**The Board Rule.** Whatever stands on the aqua wall stands on a board: a 14px ink edge closes every aqua opening (the home shelf, each page head, the case head) and opens the footer. Plates and books are aligned to it at the foot.
+**The Board Rule.** Whatever stands on the aqua wall stands on a board: a 14px ink edge closes every aqua opening (the home field, each page head, the case head) and opens the footer. Plates are aligned to it at the foot, and the dots of a thought never touch it.
 
 ## Elevation & Depth
 
-The system is flat. There are no shadows, no blur and no colour gradients anywhere in the build. Depth is physical and literal: a ground meets the next ground at a hard edge, books stand in front of the wall on a board, a book lifts (1.6% of the shelf's height) under the pointer, one short book leans 6 degrees on its neighbour, and a pulled book grows to the full height of the shelf. State is shown by inversion, not by lift: a row fills with ink and its text turns paper, a button swaps its ground and its lettering. Photographs scale a little (1.025 to 1.05) inside their own frame on hover and never leave it.
+The system is flat. There are no shadows, no blur and no colour gradients anywhere in the build. Depth is literal: a ground meets the next ground at a hard edge, and the thoughts float in front of the wall above a board. An open thought comes forward by size and order alone: it grows to full height, lies over its neighbours, and the rest draw back to 86% of their size. Neighbours step aside or duck out of sight; nothing is dimmed or blurred behind it. Elsewhere state is shown by inversion, not by lift: a row fills with ink and its text turns paper, a button swaps its ground and its lettering. Photographs scale a little (1.025 to 1.05) inside their own frame on hover and never leave it.
 
 ### Named Rules
-**The No Shadow Rule.** Nothing casts a shadow and nothing glows. If a surface needs to stand out, it changes ground or it moves on the board.
+**The No Shadow Rule.** Nothing casts a shadow and nothing glows. If a surface needs to stand out, it changes ground, changes size or moves.
 
 ## Shapes
 
-Every corner is square (0px), including the form controls a browser would round. The only curve on the site is the speech bubble: the logo, and the small imprint redrawn at the foot of each spine. Buttons, fields, plates and tags do not borrow it.
+Every corner is square (0px), including the form controls a browser would round. The only curve on the site is the thought bubble: the logo, and the thoughts of the home hero. A thought at rest is a circle (50%), 62px to 124px across, with a circular photograph inside a ring of its tone (0.5rem on the open bubble, 0.4rem under 560px). Open, it is a pill whose ends are half its height (5.5rem on an 11rem bubble, 4.625rem on 9.25rem, 3.9375rem on 7.875rem). Its tail is the logo's: two dots below the round end, 28.8% and 15.6% of the bubble's diameter, in the same places as on the mark. Buttons, fields, plates and tags do not borrow any of this. The one other radius is 1px on a focused element, so the outline's corner stays clean.
 
 Lines do the structural work. A list opens with a 2px rule in the ground's strong colour (ink on light grounds, paper on ink and deep teal) and separates its rows with a 1px hairline: ink at 16% on paper, pale aqua and aqua, ink at 28% on orange, paper at 22% on ink, paper at 26% on deep teal. A 3px line belongs to controls: the underline and chevron of a select in the brief starter, the underline that grows under a header link, the two bars of the menu button, the focus outline. Fields on the slip are a 2px ink underline, and the one multi-line field is a full 2px ink box. The 14px line is the board.
 
-Photographs are plates: square, backed with pale aqua, cropped to a fixed proportion in lists (3:2 for work, 4:3 in page heads, 4:5 for portraits, 16:9 inside the stacked shelf). On a case page plates keep their natural proportions and are never cropped.
+Photographs outside the field are plates: square, backed with pale aqua, cropped to a fixed proportion in lists (3:2 for work, 4:3 in page heads, 4:5 for portraits). On a case page plates keep their natural proportions and are never cropped.
 
 ### Named Rules
-**The Bubble Rule.** The bubble shape stays with the logo and its imprint. Everything else is a rectangle.
+**The Bubble Rule.** The bubble shape stays with the logo and the thoughts of the home hero. Everything else is a rectangle.
 
 **The Two Rules Rule.** A list is opened by 2px and divided by 1px. 3px is for controls and focus, 14px is the board. No other line weights.
 
 ## Components
 
 ### Buttons
-A shelf label, squared: flat, loud, one line.
+A printed label, squared: flat, loud, one line.
 - **Shape:** square (0px), at least 3.25rem tall, padding 0.55rem 1.3rem 0.5rem, Anton capitals at 1.2rem with the arrow (1.15em) after the words.
 - **Primary:** slip orange with ink lettering. On the order slip, where the ground is already orange, the same button turns ink with paper lettering.
 - **Hover / Focus:** the ground and lettering swap in 0.25s: to ink and paper on light grounds, to paper and ink on ink, deep teal and orange. The arrow slides right a quarter em. Pressing moves the button down 1px. Focus is a 3px outline, 3px off the edge, in the ground's focus colour (ink on light grounds, aqua on ink and deep teal); the focused element takes a 1px radius so the outline's corner stays clean.
@@ -270,18 +383,25 @@ A shelf label, squared: flat, loud, one line.
 - **Text link with arrow:** for "read on" moves. Epilogue 650, underlined, with the same arrow sliding right on hover. Plain links are underlined (0.08em, thickening to 0.16em on hover).
 - **The arrow:** one drawing for the whole site, on a 24 unit box with a 2.6 stroke, square caps and mitred joins, in the current text colour.
 
-### The shelf of spines (signature)
-The home page's first sight and the system's one invention.
-- **A book** is a flat block in one of four tones: ink (paper title, aqua client), paper (ink title, deep teal client), orange (ink title and client) or deep teal (paper title, aqua client). Heights are staggered by hand between 66% and 97% of the shelf. A spine is exactly as wide as what is printed on it: one or two lines of title, the client line and a margin either side. Books stand 1.2% of the shelf's height apart.
-- **A spine** reads top to bottom: the title in Anton capitals, long titles broken into two lines by hand, the client beside it in small tracked capitals, and the bubble imprint at the foot, drawn in the spine's text colour with the monogram knocked out.
-- **Pulling a book:** one book is always out. Choosing another spine brings it to full height and gives it all the free width in 0.75s, while the one that was out closes up. For the length of the move both covers keep their resting widths, so a cover is revealed like a card and its lettering never re-wraps on the way. Each spine is a button inside a heading; arrow keys, Home and End move along the shelf; a closed cover is inert. Focus is drawn inside the spine in its own text colour.
-- **The cover, face-out:** the photograph fills the top of the open book, set in from its top and right edges by the book's own colour. Under it a plate in the book's colour carries the title (Anton, clamp(1.75rem, 10.5% of shelf height, 3.25rem)), the kind and client as a label, one sentence, and a link to the case. A short shelf (360px or less) or a narrow cover (under 33rem) drops the sentence and keeps the photograph. An ink cover would vanish into the board, so ink books open onto a paper plate.
-- **A shelf in use:** closed books lift under the pointer. One short book leans 6 degrees on its left neighbour and stands up when pulled. On load each book settles from 14% of its own height below, 30ms after the one before, once.
-- **Narrow screens (under 960px):** the shelf becomes a stack of reports lying flat. Each is a bar at least 3.25rem tall, 4px from the next, its length staggered from the same height value. The open one takes the full width and unfolds its photograph (16:9) and plate below. The bar already carries the title, so the cover does not repeat it.
+### The field of thoughts (signature)
+The home page's first sight and the system's one invention. Source: `src/components/Thoughts.astro`, `initThoughts()` in `src/scripts/site.ts`, `src/scripts/scatter.ts`, `src/data/thoughts.ts`.
+- **A thought at rest** is a round photograph of one project inside a ring of its tone, trailing two dots. Its diameter is set by hand per thought, between 62px and 124px, and it shows no text. Each is a link to its case, named by its title for assistive technology; the photograph carries no alternative text there because the case page describes it.
+- **The field** holds 15 thoughts on a wide screen and fewer on narrower ones (see Layout). They are placed so none touch, and the same places are written into the page so the field is complete before the script runs.
+- **The drift:** each thought wanders around its place on four slow waves of its own (periods between 7 and 23 seconds, about 33px across and 21px up and down at most). The pointer stirs the thoughts near it as it passes and never chases one away from under itself. Movement is heavily damped: a stirred thought glides back, it does not bounce. The drift stops while the field is off screen or the tab is hidden.
+- **Opening:** a pointer resting on a thought for 110ms, keyboard focus, or a tap opens it. It holds still, grows in 0.55s into a pill in its own tone (11rem high, 27rem wide) and shows its words: the title in Anton capitals, the kind and client as a meta line, and "Read the case" with the arrow. The photograph stays where it was, at the round end. It opens to the right where there is room, to the left where there is not, and where both sides have room, towards the side with fewer thoughts in the way; opened to the left, the photograph sits at the right end. The open bubble moves just enough to fit inside the field and never out from under the pointer. Its dots shrink to 62% so the tail stays modest.
+- **Making room:** while one is open the others draw back to 86%. A neighbour whose round body lies under the open bubble steps aside by the shortest way that has room (up, down, left or right) and keeps to it; one with no way out ducks out of sight until it closes. Dots that would lie under the open bubble are hidden; only bodies have to get clear. Where the field is narrower than 1.6 times the open bubble, nothing steps aside: the bubble opens over the others and those under it duck.
+- **Closing:** 130ms after the pointer leaves, on blur, on Escape, or on a press anywhere else. It shrinks in 0.4s, the words leaving first, and holds its place and its room until it has shrunk.
+- **Touch:** the first tap opens a thought, the second follows it to the case.
+- **Focus:** a 3px ink outline 4px off the bubble: around the round end at rest, around the whole pill when open.
+- **Pause:** a text control under the deck, "Pause the drift" with two bars, "Resume the drift" with a triangle. It is 2rem tall, ink on aqua, underlined on hover. Pausing lets the drift run down instead of freezing it.
+- **Entrance:** each thought comes up once from 40% of its size in 0.7s, 45ms after the one before.
+- **Reduced motion:** nothing drifts and the pause control is hidden. A thought opens where it is in one step, the others are placed straight where they would have glided to and straight back when it closes; the words still fade in over 0.16s.
+- **Without the script:** hover and focus open a thought by CSS alone, and the others wait out of sight while one is open.
+- **Narrow screens:** under 760px thoughts rest at 64% of their size (48px to 79px), still above the 44px touch floor.
 
 ### Brief starter
-The black band the shelf stands on, and the close of almost every page: one sentence you finish, then one action.
-- **Style:** board ink, paper text in Epilogue 500 at clamp(1.1rem, 1vw + 0.85rem, 1.6rem). "We need" is followed by two selects set as part of the sentence.
+The black band the field floats above, and the close of almost every page: one sentence you finish, then one action.
+- **Style:** board ink, paper text in Epilogue 500 at clamp(1.1rem, 1vw + 0.85rem, 1.6rem). "We need" is followed by two selects set as part of the sentence. Its top edge is the board.
 - **Selects:** aqua lettering at 650, a 3px aqua underline, a chevron drawn from two 3px strokes. Hover turns all three paper.
 - **Action:** the primary button at the right edge. Under 720px the band stacks and the button spans the width with its arrow at the far end.
 
@@ -322,7 +442,7 @@ How work and choices are listed.
 ### Navigation
 - **Header:** on the aqua wall. The logo at the left (it tilts 3 degrees on hover), four links in Epilogue 600 at 1rem, and the small primary button at the right. A 3px line in the text colour grows from the left under a link on hover and stays under the current page.
 - **Folded (under 860px):** a "Menu" button with two 3px bars that close into one. The links drop under the bar as ruled rows in Anton capitals at 1.75rem; the current page is deep teal. The button to start a brief stays in the bar.
-- **Shelf index:** on the work page, the jump links to each shelf are ink tags with paper text and the count in aqua; hover turns them paper.
+- **Category index:** on the work page ("The whole portfolio"), the jump links to each category are ink tags with paper text and the count in aqua; hover turns them paper.
 - **Footer and colophon:** aqua wall, opened by the board. A closing line in headline size, the email address in Anton at clamp(1.6rem, 4.6vw, 4rem) that inverts to ink and aqua on hover, four columns under a 2px ink rule, and a colophon in small text over a hairline.
 
 ## Do's and Don'ts
@@ -330,24 +450,26 @@ How work and choices are listed.
 ### Do:
 - **Do** stand every section on one whole ground (aqua wall, paper, pale aqua, board ink, deep teal or slip orange) and let the ground set the text, rule and focus colours.
 - **Do** close an aqua opening with the 14px board and align whatever stands on it at the foot.
-- **Do** name every piece of work: its title or client, and what it is, beside every plate.
+- **Do** name every piece of work: its title or client, and what it is, beside every plate. A thought names itself when it opens and is named for assistive technology all along.
 - **Do** set dense facts as a catalogue record: a 2px rule, then hairline rows of label and value.
 - **Do** set a price in title-size Anton with tabular figures, its unit in small text beside or under it, next to the action it belongs to.
-- **Do** keep every corner square (0px) and every surface flat.
+- **Do** keep every corner square (0px) and every surface flat, outside the logo and the thoughts.
 - **Do** use the one arrow for every "go", and let it nudge right on hover.
 - **Do** move things with the one ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)), and drop entrances and transitions when reduced motion is asked for.
+- **Do** keep the drift slow, damped and stoppable: a pause control beside it, stillness under reduced motion, and no movement while the field is out of sight.
 - **Do** keep text pairs at 4.5:1 or better and every button at least 2.75rem tall (3.25rem for the primary).
 
 ### Don't:
-- **Don't** round corners or borrow the bubble for buttons, fields, plates or tags. The bubble belongs to the logo and its imprint.
+- **Don't** round corners or borrow the bubble for buttons, fields, plates or tags. The bubble belongs to the logo and the thoughts of the home hero.
 - **Don't** add shadows, glows, blur or colour gradients.
 - **Don't** set Anton in lower case or as running text. The email address in the colophon is the one exception.
 - **Don't** set orange lettering on paper, pale aqua, aqua or deep teal. Orange lettering sits on ink; lettering on orange is ink.
 - **Don't** use brand teal (#3f8287) for a ground or for text below display size. Use deep teal (#24575b).
 - **Don't** stack a label above a headline to announce it. A label names a field or a record row, or sits under a title as its kind line.
-- **Don't** set text over a photograph. A title sits on a plate beside or under it.
-- **Don't** dress photographs: no rounded corners, no shadows, no overlays, no caption bars. On a case page, don't crop them.
-- **Don't** show work as an anonymous thumbnail grid or clients as a row of logos. Work is a named spine, a named row or a told case; clients are set as names.
+- **Don't** set text over a photograph. A title sits on a plate beside or under it, or beside the photograph inside an open thought.
+- **Don't** dress photographs: no shadows, no overlays, no caption bars, and no rounded corners outside a thought. On a case page, don't crop them.
+- **Don't** show work as a captionless thumbnail grid or clients as a row of logos. Outside the field, work is a named row or a told case; clients are set as names.
 - **Don't** number things that have no order. Big numerals are for steps.
 - **Don't** add a hue. The palette is the five brand colours and the two tones derived from them.
-- **Don't** bounce, spring or loop. A book settles once.
+- **Don't** bounce or spring, and don't loop anything but the drift. A thought glides and settles.
+- **Don't** use type below the label (0.78rem) outside an open thought and the pause control.

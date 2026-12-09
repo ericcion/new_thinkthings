@@ -270,8 +270,8 @@ const travels = (t: (typeof thoughts)[number]) =>
       opacity 0.2s linear;
   }
 
-  /* Dots that would lie under the open thought are put away until it closes. */
-  .thought[data-bare] .thought__tail {
+  /* Dots that would lie under the open thought are put away until it closes, and come back as it starts to. */
+  .thoughts[data-busy] .thought[data-bare] .thought__tail {
     opacity: 0;
   }
 

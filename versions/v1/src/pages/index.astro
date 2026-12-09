@@ -22,7 +22,7 @@ const routes = [
   {
     who: 'You coordinate an EU project',
     what: 'Identity, deliverable templates, poster, roll-up, brochure and a basic website, from one studio.',
-    price: 'from 7,500 €',
+    price: 'from 7,500 € plus annual fee',
     href: to('/eu-project-kit/'),
     go: 'EU project kit',
   },
@@ -229,8 +229,8 @@ const checks = [
     display: inline-flex;
     align-items: center;
     gap: 0.55em;
-    min-height: 2rem;
-    margin-left: -0.25rem;
+    min-height: 2.75rem;
+    margin: -0.375rem 0 -0.375rem -0.25rem;
     padding: 0 0.25rem;
     border: 0;
     background: none;
@@ -368,6 +368,7 @@ const checks = [
 
   .routes__price {
     font-weight: 600;
+    text-wrap: balance;
   }
 
   .routes__list :global(svg) {
