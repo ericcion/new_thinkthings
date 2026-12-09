@@ -2,7 +2,8 @@ node_modules/
 dist/
 .astro/
 .DS_Store
-.impeccable/config.local.json
-.impeccable/review/
-.impeccable/questions/
-.impeccable/mocks/
+# Impeccable's working files, at the root and inside each version
+**/.impeccable/config.local.json
+**/.impeccable/review/
+**/.impeccable/questions/
+**/.impeccable/mocks/
