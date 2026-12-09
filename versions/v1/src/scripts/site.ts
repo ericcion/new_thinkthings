@@ -189,7 +189,7 @@ function initThoughts() {
       }
     };
     /* Room is judged with the thinnest of gaps, so a thought that only has to squeeze up a little may stay. */
-    const tight = need - FIELD.gap * 0.6 + 2;
+    const tight = need - FIELD.gap * 0.6 + 6;
     offer(1, bar.toY - tight >= top + m.r, m.y - (bar.toY - need));
     offer(2, bar.toY + tight <= lowest(m.r, height, pillH), bar.toY + need - m.y);
     offer(3, from - tight >= edge + m.r, m.x - (from - need));
@@ -254,7 +254,7 @@ function initThoughts() {
     const dx = nearest(b, tx) - tx || 0.01;
     const dy = b.y - ty || 0.01;
     const distance = Math.hypot(dx, dy);
-    const least = (TAIL.r + (TAIL_OPEN.r - TAIL.r) * t) * size + girth(b) + 4;
+    const least = (TAIL.r + (TAIL_OPEN.r - TAIL.r) * t) * size + girth(b) + 4 + 5 * t;
     if (distance >= least) return;
     let push = (least - distance) * 0.6;
     if (free(b)) {

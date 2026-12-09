@@ -28,7 +28,7 @@ export const thoughts: Thought[] = [
   { id: 'unicum', title: 'Unicum 19', client: 'ESCRBCC', kind: 'Magazine', caseSlug: 'escrbcc', image: 'uni-spreads', tone: 'ink', size: 100, tier: 2 },
   { id: 'steel', title: 'Steel from Solar Energy', client: 'Hydrogen Europe', kind: 'Report', caseSlug: 'hydrogen-europe', image: 'he-steel-from-solar', tone: 'ink', size: 72, tier: 3 },
   { id: 'prosumers', title: 'Smart Energy Prosumers', client: 'smartEn', kind: 'Report', caseSlug: 'smarten', image: 'sm-prosumers-covers', tone: 'paper', size: 66, tier: 3 },
-  { id: 'v2market', title: 'V2Market', client: 'EU project', kind: 'Project identity', caseSlug: 'v2market', image: 'v2-branding', tone: 'teal', size: 70, tier: 3 },
+  { id: 'v2market', title: 'V2Market', client: 'EU project', kind: 'Project identity', caseSlug: 'v2market', image: 'v2-logo', tone: 'teal', size: 70, tier: 3 },
   { id: 'ammonia', title: 'Clean Ammonia in the Future Energy System', client: 'Hydrogen Europe', kind: 'Report', caseSlug: 'hydrogen-europe', image: 'he-clean-ammonia', tone: 'orange', size: 80, tier: 4 },
   { id: 'laws', title: 'Implementing EU Laws', client: 'smartEn', kind: 'Guide', caseSlug: 'smarten', image: 'sm-implementing-eu-laws', tone: 'ink', size: 62, tier: 4 },
 ];

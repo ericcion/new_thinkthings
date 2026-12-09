@@ -11,7 +11,7 @@ export const FIELD = { edge: 18, top: 10, bottom: 6, gap: 20, tail: 0.84 };
 
 /** One circle that covers a thought's two dots, in radii from its centre: at rest, and open, when the dots are smaller. */
 export const TAIL = { x: -0.55, y: 1.42, r: 0.5 };
-export const TAIL_OPEN = { x: -0.49, y: 1.26, r: 0.31, drop: 0.52 };
+export const TAIL_OPEN = { x: -0.5, y: 1.27, r: 0.35, drop: 0.52 };
 
 const halton = (index: number, base: number) => {
   let fraction = 1;
