@@ -76,7 +76,8 @@ const travels = (t: (typeof thoughts)[number]) =>
 <style>
   /* The field: thoughts adrift above the board, packed close, in several sizes that they trade among themselves.
      At rest a thought is a round photograph. Open, it is the logo's bubble: the photograph at one end, its name
-     beside it, and the logo's two dots hanging from its left end. */
+     beside it, and the logo's two dots hanging from its left end. While one is open the others shrink and make
+     room around it; none is hidden. */
 
   .thoughts {
     --k: 1;
@@ -84,7 +85,7 @@ const travels = (t: (typeof thoughts)[number]) =>
     --H: calc(var(--Hn) * 0.0625rem);
     --W: 30rem;
     --ring: 0.5rem;
-    --recede: 0.86;
+    --recede: 0.6;
     position: relative;
     height: clamp(20rem, var(--field-share, 43svh), 30rem);
   }
@@ -359,9 +360,10 @@ const travels = (t: (typeof thoughts)[number]) =>
     outline-offset: calc(4px / var(--s));
   }
 
-  /* While one is open the rest draw back a little. */
+  /* While one is open the rest draw back to a share of their size: --recede, or less where the script finds
+     one needs it to fit (--q). They come back to their own size when it shuts. */
   .thoughts[data-busy] .thought:not([data-open]) .thought__link {
-    scale: calc(var(--s) * var(--recede));
+    scale: calc(var(--s) * var(--q, var(--recede)));
   }
 
   /* Turning a resting thought to open the other way is not something to watch. */
@@ -369,15 +371,9 @@ const travels = (t: (typeof thoughts)[number]) =>
     transition: none !important;
   }
 
-  /* A thought with no room to step aside ducks out of sight while another is open. */
-  .thoughts[data-busy] .thought[data-ducked]:not([data-open]) .thought__link {
-    scale: 0;
-    opacity: 0;
-  }
-
-  /* Without the script nothing can step aside, so the others wait out of sight while one is open. */
+  /* Without the script nothing can step aside, so the others only draw back while one is open. */
   .thoughts:not([data-live]):has(.thought:is(:hover, :focus-within)) .thought:not(:hover, :focus-within) .thought__link {
-    opacity: 0;
+    scale: calc(var(--s) * var(--recede));
   }
 
   /* The entrance: each thought comes up once. */
