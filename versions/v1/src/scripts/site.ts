@@ -1,7 +1,7 @@
 /* Behaviour for the whole site. Runs on first load and after every view transition. */
 
 import { initBrief } from '@shared/scripts/brief';
-import { FIELD, TAIL, TAIL_OPEN, lowest, scatter } from './scatter';
+import { FIELD, TAIL_OPEN, lowest, relax, scatter } from './scatter';
 
 /* Global listeners are torn down before each page's init, so view transitions never stack them. */
 let page = new AbortController();
@@ -25,14 +25,13 @@ function initMenu() {
   }, { signal: page.signal });
 }
 
-/* The thoughts: small bubbles adrift. The pointer stirs them as it passes, and where it rests one opens. */
+/* The thoughts: bubbles adrift, trading sizes now and then. The pointer stirs them as it passes, and where it
+   rests one opens. */
 function initThoughts() {
   const root = document.querySelector<HTMLElement>('[data-thoughts]');
   const field = root?.querySelector<HTMLElement>('[data-thoughts-field]');
   if (!root || !field) return;
 
-  const pauseButton = document.querySelector<HTMLButtonElement>('[data-thoughts-pause]');
-  const pauseLabel = pauseButton?.querySelector<HTMLElement>('[data-thoughts-pause-label]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const signal = page.signal;
 
@@ -47,11 +46,14 @@ function initThoughts() {
   const all = Array.from(root.querySelectorAll<HTMLElement>('[data-thought]')).map((el, i) => ({
     el,
     link: el.querySelector<HTMLAnchorElement>('a')!,
+    /* Its size, as the data gives it: a diameter in px at the default text size. Trades change it. */
     d: parseFloat(el.style.getPropertyValue('--d')),
     /* Four slow waves, each with its own period and start, make the drift. */
     pace: [TAU / (13 + 9 * part(i, 1)), TAU / (7 + 5 * part(i, 2)), TAU / (15 + 8 * part(i, 3)), TAU / (8 + 6 * part(i, 4))],
     start: [TAU * part(i, 5), TAU * part(i, 6), TAU * part(i, 7), TAU * part(i, 8)],
+    /* Its radius in px as drawn, easing towards rTo, the radius of its size, after a trade. */
     r: 0,
+    rTo: 0,
     x: 0,
     y: 0,
     vx: 0,
@@ -70,8 +72,6 @@ function initThoughts() {
     /* How far it may still be moved aside in this frame, so making room is a glide and never a jump. */
     give: 0,
     ducked: false,
-    /* Its two dots are hidden while they would lie under the open thought. */
-    bare: false,
   }));
   type Thought = (typeof all)[number];
 
@@ -86,15 +86,17 @@ function initThoughts() {
   /* 0 with nothing open, 1 while a thought is: the others draw back by this much of --recede. */
   let recede = 0;
   let shrink = 0.14;
+  /* px per unit of size: --k times the root text size over 16. */
+  let unit = 1;
 
   let hovered: Thought | null = null;
   let current: Thought | null = null;
-  let paused = false;
   let seen = true;
   let frame = 0;
   let last = 0;
   let clock = 0;
-  let drift = reduce.matches ? 0 : 1;
+  let trades = 0;
+  let nextTrade = 2.4;
   let intent = 0;
   let leaving = 0;
   /* When the open thought opened. */
@@ -104,6 +106,7 @@ function initThoughts() {
   const draw = () => {
     for (const b of bodies) b.el.style.translate = `${b.x.toFixed(1)}px ${b.y.toFixed(1)}px`;
   };
+  const resize = (b: Thought) => b.el.style.setProperty('--d', ((b.r * 2) / unit).toFixed(2));
 
   /* How far the open bubble reaches from its round end, and where that end may sit so all of it stays in the field. */
   const reach = () => pillW - pillH;
@@ -138,11 +141,16 @@ function initThoughts() {
     const k = parseFloat(getComputedStyle(root).getPropertyValue('--k')) || 1;
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
     sway = k;
+    unit = k * rem;
     roomy = width >= pillW * 1.6;
     shrink = 1 - (parseFloat(getComputedStyle(root).getPropertyValue('--recede')) || 1);
-    for (const b of bodies) b.r = (b.d * k * rem) / 2;
+    for (const b of all) {
+      b.rTo = (b.d * unit) / 2;
+      b.r = b.rTo;
+      resize(b);
+    }
 
-    const homes = scatter(bodies.map((b) => b.r), width, height, roomy ? pillH : 0);
+    const homes = scatter(bodies.map((b) => b.rTo), width, height, roomy ? pillH : 0);
     bodies.forEach((b, i) => {
       b.homeX = homes[i].x;
       b.homeY = homes[i].y;
@@ -173,7 +181,7 @@ function initThoughts() {
   /* A thought the open one reaches steps aside by the shortest way that has room for it, and keeps to that way:
      pushed straight up or down it would often be pinned against the edge of the field, half covered.
      One that would have to travel far, from right under the open thought, has no way out and ducks instead.
-     Only its round body has to get clear: dots left under the open thought are simply hidden. */
+     Only its round body has to get clear. */
   const leave = (m: Thought, bar: Thought) => {
     const half = pillH / 2;
     const r = m.r * (1 - shrink);
@@ -244,34 +252,22 @@ function initThoughts() {
       b.vy -= ny * closing * 0.5 * bFree;
     }
   };
-  /* A thought's two dots take room too: others keep off them, all along an open one's length. */
+  /* An open thought's two dots take room too: as they come out of its left end, the others keep off them. */
   const offTail = (owner: Thought, b: Thought) => {
-    if ((!free(b) && !free(owner)) || owner.ducked || b.ducked) return;
+    if (!opened(owner) || !free(b) || b.ducked || b.exit === -1) return;
     const size = girth(owner);
-    const t = roomy ? owner.out : 0;
-    const tx = owner.x + (TAIL.x + (TAIL_OPEN.x - TAIL.x) * t) * size;
-    const ty = owner.y + (TAIL.y + (TAIL_OPEN.y - TAIL.y) * t) * size;
+    const t = owner.out;
+    const tx = Math.min(owner.x, far(owner)) + TAIL_OPEN.x * size;
+    const ty = owner.y + TAIL_OPEN.y * size;
     const dx = nearest(b, tx) - tx || 0.01;
     const dy = b.y - ty || 0.01;
     const distance = Math.hypot(dx, dy);
-    const least = (TAIL.r + (TAIL_OPEN.r - TAIL.r) * t) * size + girth(b) + 4 + 5 * t;
+    const least = TAIL_OPEN.r * size * t + girth(b) + 4 + 5 * t;
     if (distance >= least) return;
-    let push = (least - distance) * 0.6;
-    if (free(b)) {
-      if (opened(owner) && b.exit === -1) return;
-      push = Math.min(push, b.give);
-      b.give -= push;
-      b.x += (dx / distance) * push;
-      b.y += (dy / distance) * push;
-      return;
-    }
-    /* Under the open thought its dots are hidden instead (see duck), so only the thought under the pointer,
-       not yet open, is kept clear of here. */
-    if (opened(b)) return;
-    push = Math.min(push, owner.give);
-    owner.give -= push;
-    owner.x -= (dx / distance) * push;
-    owner.y -= (dy / distance) * push;
+    const push = Math.min((least - distance) * 0.6, b.give);
+    b.give -= push;
+    b.x += (dx / distance) * push;
+    b.y += (dy / distance) * push;
   };
 
   /* Everything is eased apart a few times over, and the walls have the last word, so nothing leaves the field. */
@@ -297,64 +293,72 @@ function initThoughts() {
     }
   };
 
-  /* The two dots as they are drawn, in units of the thought's radius: across, down, radius. */
-  const DOTS = [
-    [-0.4, 1.288, 0.288],
-    [-0.81, 1.688, 0.156],
-  ];
-  /* How deep a circle reaches into the open thought, its own two dots included. Above zero, it is under it. */
+  /* How deep a circle reaches into the open thought, its dots included. Above zero, it is under it. */
   const into = (bar: Thought, x: number, y: number, r: number) => {
     const half = pillH / 2;
     const left = (bar.flip ? bar.toX - reach() : bar.toX) - half;
     const plate = r - Math.hypot(x - clamp(x, left, left + pillW), y - clamp(y, bar.toY - half, bar.toY + half));
-    const tail = TAIL_OPEN.r * half + r - Math.hypot(x - (bar.toX + TAIL_OPEN.x * half), y - (bar.toY + TAIL_OPEN.y * half));
+    const tail = TAIL_OPEN.r * half + r - Math.hypot(x - (left + half + TAIL_OPEN.x * half), y - (bar.toY + TAIL_OPEN.y * half));
     return Math.max(plate, tail);
   };
   const covered = (bar: Thought, b: Thought, slack: number) => into(bar, b.x, b.y, girth(b)) > -slack;
-  const dotted = (bar: Thought, b: Thought, slack: number) => {
-    const r = girth(b);
-    return DOTS.some(([across, down, size]) => into(bar, b.x + across * r, b.y + down * r, size * r) > -slack);
-  };
-  /* Pressed against another thought or its dots, with nowhere left to go. */
+  /* Pressed against another thought, with nowhere left to go. */
   const crowded = (b: Thought) => {
     const rb = girth(b);
-    const onDots = (p: Thought, rp: number, q: Thought, rq: number) =>
-      !p.bare && DOTS.some(([across, down, size]) => Math.hypot(p.x + across * rp - q.x, p.y + down * rp - q.y) < size * rp + rq - 3);
-    return bodies.some((o) => {
-      if (o === b || o === current || o.ducked) return false;
-      const ro = girth(o);
-      return Math.hypot(b.x - o.x, b.y - o.y) < rb + ro - 3 || onDots(b, rb, o, ro) || onDots(o, ro, b, rb);
-    });
+    return bodies.some((o) => o !== b && o !== current && !o.ducked && Math.hypot(b.x - o.x, b.y - o.y) < rb + girth(o) - 3);
   };
 
   /* A thought with no way to step aside (a narrow field, a corner, or a place right under the open one) ducks
      out of sight instead of showing in pieces around it, and comes back where it was once the open one has
-     shut. So does one that, a moment after the opening, is still caught under it or pressed against another.
-     A thought that is clear but whose dots are not keeps its place and loses only its dots for the while. */
+     shut. So does one that, a moment after the opening, is still caught under it or pressed against another. */
   const duck = (late = performance.now() - since > 700) => {
     if (!current && bodies.some((b) => b.out > 0.1)) return;
     const plate = current;
-    const set = (b: Thought, key: 'ducked' | 'bare', on: boolean) => {
-      if (b[key] === on) return;
-      b[key] = on;
-      b.el.toggleAttribute(`data-${key}`, on);
+    const set = (b: Thought, on: boolean) => {
+      if (b.ducked === on) return;
+      b.ducked = on;
+      b.el.toggleAttribute('data-ducked', on);
     };
     /* The ones pushed furthest from home are looked at first: they are the ones in the crush. */
     const order = late ? [...bodies].sort((p, q) => Math.hypot(q.x - q.homeX, q.y - q.homeY) - Math.hypot(p.x - p.homeX, p.y - p.homeY)) : bodies;
     for (const b of order) {
       if (!plate || b === plate) {
-        set(b, 'ducked', false);
-        set(b, 'bare', false);
+        set(b, false);
         continue;
       }
       const stuck = !roomy || b.exit === -1;
-      set(
-        b,
-        'ducked',
-        b.ducked || (stuck ? covered(plate, b, 6) : late && (covered(plate, b, -4) || (b.exit > 0 && crowded(b)))),
-      );
-      set(b, 'bare', !b.ducked && dotted(plate, b, b.bare ? 10 : 3));
+      set(b, b.ducked || (stuck ? covered(plate, b, 6) : late && (covered(plate, b, -4) || (b.exit > 0 && crowded(b)))));
     }
+  };
+
+  /* Every few seconds a thought trades sizes with its nearest neighbour of a clearly different size: one grows
+     as the other shrinks, and the field makes room from where everything already stands, so nothing travels
+     further than it must. Nothing trades while a thought is open or under the pointer. */
+  const trade = () => {
+    const ready = (b: Thought) => b !== hovered && b !== current && b.out < 0.05 && !b.ducked && Math.abs(b.rTo - b.r) < 0.5;
+    const pool = bodies.filter(ready);
+    if (pool.length < 2) return;
+    const a = pool[Math.floor(part(trades, 11) * pool.length)];
+    trades += 1;
+    const away = (o: Thought) => Math.hypot(o.homeX - a.homeX, o.homeY - a.homeY);
+    const b = pool.filter((o) => o !== a && Math.abs(o.d - a.d) >= 18).sort((p, q) => away(p) - away(q))[0];
+    if (!b) return;
+    [a.d, b.d] = [b.d, a.d];
+    a.rTo = (a.d * unit) / 2;
+    b.rTo = (b.d * unit) / 2;
+    const homes = relax(
+      bodies.map((o) => ({ x: o.homeX, y: o.homeY })),
+      bodies.map((o) => o.rTo),
+      width,
+      height,
+      roomy ? pillH : 0,
+      90,
+      0.4,
+    );
+    bodies.forEach((o, i) => {
+      o.homeX = homes[i].x;
+      o.homeY = homes[i].y;
+    });
   };
 
   const step = (now: number) => {
@@ -364,15 +368,25 @@ function initThoughts() {
     if (dt <= 0 || !bodies.length) return;
     const ease = (rate: number) => 1 - Math.exp(-dt * rate);
 
-    /* Pausing lets the drift run down instead of freezing it mid-move. */
-    drift += ((paused ? 0 : 1) - drift) * ease(2.5);
-    clock += dt * drift;
+    clock += dt;
     recede += ((current ? 1 : 0) - recede) * ease(7);
+    if (!current && !hovered) {
+      nextTrade -= dt;
+      if (nextTrade <= 0) {
+        trade();
+        nextTrade = 2.4 + 1.6 * part(trades, 12);
+      }
+    }
     pointer.vx *= Math.exp(-dt * 7);
     pointer.vy *= Math.exp(-dt * 7);
     const speed = Math.hypot(pointer.vx, pointer.vy);
 
     for (const b of bodies) {
+      /* A traded size is taken up slowly, as a breath, not a jump. */
+      if (b.r !== b.rTo) {
+        b.r = Math.abs(b.rTo - b.r) < 0.05 ? b.rTo : b.r + (b.rTo - b.r) * ease(1.4);
+        resize(b);
+      }
       b.out += ((b === current ? 1 : 0) - b.out) * ease(9);
       /* Making room is paced: quick enough to clear the open thought, slow enough to read as the same water. */
       b.give = 380 * dt;
@@ -394,7 +408,7 @@ function initThoughts() {
       let ay = (towardY - b.y) * 2.2;
 
       /* The stir: strongest a little way off the pointer, nothing right under it, so a thought never runs from it. */
-      if (pointer.on && !paused && speed > 2) {
+      if (pointer.on && speed > 2) {
         const dx = b.x - pointer.x;
         const dy = b.y - pointer.y;
         const distance = Math.hypot(dx, dy) || 1;
@@ -576,16 +590,7 @@ function initThoughts() {
     if (event.key === 'Escape' && current) close(current);
   }, { signal });
 
-  const showPause = () => {
-    if (pauseButton) pauseButton.hidden = reduce.matches;
-  };
-  pauseButton?.addEventListener('click', () => {
-    paused = !paused;
-    pauseButton.toggleAttribute('data-paused', paused);
-    if (pauseLabel) pauseLabel.textContent = paused ? 'Resume the drift' : 'Pause the drift';
-  });
   reduce.addEventListener('change', () => {
-    showPause();
     layout();
     if (reduce.matches) settle();
     run();
@@ -615,7 +620,6 @@ function initThoughts() {
     watcher.disconnect();
   });
 
-  showPause();
   layout();
   draw();
   root.setAttribute('data-live', '');

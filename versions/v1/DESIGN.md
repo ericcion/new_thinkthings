@@ -90,11 +90,6 @@ typography:
     fontFamily: "'Epilogue Variable', 'Epilogue', 'Helvetica Neue', Arial, sans-serif"
     fontSize: "1rem"
     fontWeight: 600
-  control:
-    fontFamily: "'Epilogue Variable', 'Epilogue', 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "0.72rem"
-    fontWeight: 650
-    letterSpacing: "0.07em"
   thought-title:
     fontFamily: "'Anton', 'Arial Narrow', 'Helvetica Neue', sans-serif"
     fontSize: "1.4rem"
@@ -126,7 +121,7 @@ rounded:
   none: "0px"
   focus: "1px"
   thought: "50%"
-  thought-open: "5.5rem"
+  thought-open: "6.75rem"
   thought-open-narrow: "4.625rem"
   thought-open-compact: "3.9375rem"
 spacing:
@@ -137,10 +132,10 @@ spacing:
   board: "14px"
   thought-ring: "0.5rem"
   thought-ring-narrow: "0.4rem"
-  thought-min: "62px"
-  thought-max: "124px"
-  thought-dot: "28.8%"
-  thought-dot-small: "15.6%"
+  thought-min: "108px"
+  thought-max: "176px"
+  thought-dot: "17.8%"
+  thought-dot-small: "9.7%"
   field-height: "clamp(20rem, 43svh, 30rem)"
   field-height-narrow: "19rem"
 components:
@@ -190,14 +185,14 @@ components:
     typography: "{typography.thought-title}"
     rounded: "{rounded.thought-open}"
     padding: "{spacing.thought-ring}"
-    height: "11rem"
-    width: "27rem"
+    height: "13.5rem"
+    width: "30rem"
   thought-open-narrow:
     typography: "{typography.thought-title-narrow}"
     rounded: "{rounded.thought-open-narrow}"
     padding: "{spacing.thought-ring-narrow}"
     height: "9.25rem"
-    width: "min(21.5rem, 100vw - 1.5rem)"
+    width: "min(21.5rem, 100vw - 2.25rem)"
   thought-open-compact:
     rounded: "{rounded.thought-open-compact}"
     height: "7.875rem"
@@ -205,10 +200,6 @@ components:
     backgroundColor: "{colors.aqua-pale}"
     rounded: "{rounded.thought}"
     size: "10rem"
-  pause-control:
-    textColor: "{colors.ink}"
-    typography: "{typography.control}"
-    height: "2rem"
   brief-starter:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
@@ -254,11 +245,11 @@ components:
 
 **Creative North Star: "The Thought Bubbles"**
 
-The studio is called Think Things and its mark is a thought bubble, so the work arrives as thoughts. The home page opens on a quiet field of small round bubbles adrift on an aqua wall, above a thick black board. Each one holds the photograph of a real project, ringed in one of the brand tones and trailing the two dots of the logo's tail. Nothing is captioned at rest. Rest on a bubble, focus it or tap it, and it grows into the logo's own bubble and names itself: the title, the kind of work and the client, and a way into the case.
+The studio is called Think Things and its mark is a thought bubble, so the work arrives as thoughts. The home page opens on a close-packed field of round bubbles adrift on an aqua wall, above a thick black board. Each one holds the photograph of a real project, ringed in one of the brand tones, and they come in several sizes that they trade among themselves as they drift. Nothing is captioned at rest. Rest on a bubble, focus it or tap it, and it grows into the logo's own bubble, the two dots of the logo's tail hanging from its left end, and names itself: the title, the kind of work and the client, and a way into the case.
 
 Off the hero the site is a publisher's backlist. Dense facts are a catalogue record: ruled rows of label and value. Prices are a publisher's price list on black. The form is an order slip on orange. The page closes on a colophon. Surfaces are flat and square, lettering is loud, text is quiet. The brand is the studio's existing one, taken from thinkthings.es and left as it is: Anton in capitals, Epilogue for text, aqua, teal, orange, black and white, and the bubble as the only curve.
 
-Two kinds of movement live here. The field drifts like things suspended in water: slow, heavily damped, stirred by the pointer as it passes, calm where it rests, and always stoppable. Everything else moves once and comes to rest on one ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)): a thought opening, a button swapping its ground, a plate rising onto the board. A page change carries the photograph across from its thought or thumbnail to the case. This world refuses the studio default of a tagline over a thumbnail grid and a row of client logos.
+Two kinds of movement live here. The field drifts like things suspended in water: slow, heavily damped, stirred by the pointer as it passes, calm where it rests, and still under reduced motion. Everything else moves once and comes to rest on one ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)): a thought opening, a button swapping its ground, a plate rising onto the board. A page change carries the photograph across from its thought or thumbnail to the case. This world refuses the studio default of a tagline over a thumbnail grid and a row of client logos.
 
 The site lives in `versions/v1/` and reads its cases, images and site facts from `shared/`. The thoughts themselves are listed in `versions/v1/src/data/thoughts.ts`.
 
@@ -269,7 +260,7 @@ The site lives in `versions/v1/` and reads its cases, images and site facts from
 - Anton in capitals for anything that is a title, a price or an action. Epilogue for everything read as a sentence.
 - Square corners, no shadows. The bubble belongs to the logo and to the thoughts of the home hero, and to nothing else.
 - Ruled lists: a 2px rule to open, hairlines between rows, rows that invert to ink under the pointer.
-- One arrow, one easing curve, one drift that can be paused.
+- One arrow, one easing curve, one drift.
 
 ## Colors
 
@@ -321,7 +312,7 @@ Selected text is orange with ink lettering, aqua on ink and deep teal, ink on or
 - **Label** (Epilogue 650, 0.78rem, 0.07em, uppercase, line-height 1.3): field labels, record terms, the kind line under a title. Links with an arrow share its weight (650).
 - **Button** (Anton 400, 1.2rem, 0.03em, uppercase, line-height 1): actions. The small button is 1.05rem.
 - **Component lettering:** the sentence of the brief starter (Epilogue 500, clamp(1.1rem, 1vw + 0.85rem, 1.6rem)), header links (Epilogue 600, 1rem), the folded menu's links (Anton, 1.75rem), choice names on the slip (Anton, 1.35rem) and the email address in the colophon (Anton, clamp(1.6rem, 4.6vw, 4rem)).
-- **Thought lettering** (open thoughts only): the title in Anton capitals at 1.4rem and line-height 1.03, stepping to 1.15rem under 560px and 1.05rem under 380px; the meta line in label style at 0.7rem, 0.6875rem under 560px; "Read the case" in Epilogue 650 at 0.9rem, 0.85rem under 560px. The pause control beside the deck is the same small voice: Epilogue 650 at 0.72rem, 0.07em, uppercase.
+- **Thought lettering** (open thoughts only): the title in Anton capitals at 1.4rem and line-height 1.03, stepping to 1.15rem under 560px and 1.05rem under 380px; the meta line in label style at 0.7rem, 0.6875rem under 560px; "Read the case" in Epilogue 650 at 0.9rem, 0.85rem under 560px.
 
 ### Named Rules
 **The Capitals Rule.** Anton is always capitals, weight 400, with a line-height at or near 1, and it never runs as a sentence of body text. The one exception is the email address in the colophon, which keeps its real case.
@@ -330,7 +321,7 @@ Selected text is orange with ink lettering, aqua on ink and deep teal, ink on or
 
 **The Real Order Rule.** Big numerals appear only where the order is the content, as in the steps from manuscript to final files. Prices and counts use tabular lining figures.
 
-**The Small Voice Rule.** Type below the label (0.78rem) exists only inside an open thought and on the pause control, always at weight 650, tracked and in capitals, and never below 0.6875rem. Everywhere else the smallest text is the label.
+**The Small Voice Rule.** Type below the label (0.78rem) exists only inside an open thought, always at weight 650, tracked and in capitals, and never below 0.6875rem. Everywhere else the smallest text is the label.
 
 ## Layout
 
@@ -338,14 +329,14 @@ A centred column 90rem wide with a fluid side margin (clamp(1.25rem, 4vw, 3.5rem
 
 Two-column sections are uneven on purpose: 7 and 5 for a title beside a plate, 5 and 7 for a heading beside a record or the slip, 4 and 8 for a category name beside its rows. A told case gives its plate 6 to 8 columns, leaves one column empty, and swaps sides on every other entry. Where a plate and text share a row, the text sits at the plate's foot. Where a short heading sits beside a long list, the heading sticks 1.5rem to 2rem from the top while the list scrolls. Type ranges left. Only prices in the price list range right.
 
-On the home page the headline takes nine of the twelve columns with a short deck and the pause control in the last three. The field lies below at 43% of the viewport height (never under 20rem or over 30rem), and the board under it is the top edge of the brief starter. Inside the field every thought keeps 18px from the side walls, 10px from the top and 6px from the board, dots included, and 20px from its neighbours.
+On the home page the headline takes nine of the twelve columns with a short deck in the last three. The field lies below at 43% of the viewport height (never under 20rem or over 30rem), and the board under it is the top edge of the brief starter. Inside the field every thought keeps 18px from the side walls, 10px from the top and 6px from the board, and 14px from its neighbours.
 
 Layouts change where their content needs it:
 - From 1400px the field holds 15 thoughts, from 1180px 13, from 900px 10, below that 8.
 - Under 1100px the home headline takes the full width with the deck under it, told cases stack, five steps go two across.
 - Under 900px two-column sections become one and sticky headings let go.
 - Under 860px the header links fold into a menu, and route rows, price rows and the slip stack.
-- Under 760px the thoughts rest at 64% of their size and the field is 19rem tall.
+- Under 760px the thoughts rest at 60% of their size (54% under 380px) and the field is 19rem tall.
 - Under 720px the brief starter stacks and the footer goes to two columns.
 - Under 560px an open thought is 9.25rem high and at most 21.5rem wide, and steps go single file. Under 480px the slip's paired fields do too. Under 380px an open thought is 7.875rem high.
 
@@ -385,19 +376,21 @@ A printed label, squared: flat, loud, one line.
 
 ### The field of thoughts (signature)
 The home page's first sight and the system's one invention. Source: `src/components/Thoughts.astro`, `initThoughts()` in `src/scripts/site.ts`, `src/scripts/scatter.ts`, `src/data/thoughts.ts`.
-- **A thought at rest** is a round photograph of one project inside a ring of its tone, trailing two dots. Its diameter is set by hand per thought, between 62px and 124px, and it shows no text. Each is a link to its case, named by its title for assistive technology; the photograph carries no alternative text there because the case page describes it.
-- **The field** holds 15 thoughts on a wide screen and fewer on narrower ones (see Layout). They are placed so none touch, and the same places are written into the page so the field is complete before the script runs.
+- **A thought at rest** is a round photograph of one project inside a ring of its tone, with no dots and no text. The sizes are set by hand per thought, between 108px and 176px, and the thoughts trade them (see Trading sizes): a size belongs to the field, not to a thought. Each is a link to its case, named by its title for assistive technology; the photograph carries no alternative text there because the case page describes it.
+- **The field** holds 15 thoughts on a wide screen and fewer on narrower ones (see Layout). They are packed close, a little over a third of the field covered on a laptop, placed so none touch, and the same places are written into the page so the field is complete before the script runs.
+- **Trading sizes:** every 2.4 to 4 seconds one thought trades sizes with its nearest neighbour of a clearly different size (18px or more apart): one grows as the other shrinks, over about two seconds, and the field makes room from where everything already stands, so nothing travels further than it must. Nothing trades while a thought is open or under the pointer, while the field is out of sight, or under reduced motion.
+- **Sizes by screen:** thoughts rest at their own size on a laptop, at 90% where the field is between 900px and 1179px wide or shorter than 761px, at 115% from 1600px wide (where the open bubble grows to 250px by 35rem), at 60% under 760px and at 54% under 380px.
 - **The drift:** each thought wanders around its place on four slow waves of its own (periods between 7 and 23 seconds, about 33px across and 21px up and down at most). The pointer stirs the thoughts near it as it passes and never chases one away from under itself. Movement is heavily damped: a stirred thought glides back, it does not bounce. The drift stops while the field is off screen or the tab is hidden.
-- **Opening:** a pointer resting on a thought for 110ms, keyboard focus, or a tap opens it. It holds still, grows in 0.55s into a pill in its own tone (11rem high, 27rem wide) and shows its words: the title in Anton capitals, the kind and client as a meta line, and "Read the case" with the arrow. The photograph stays where it was, at the round end. It opens to the right where there is room, to the left where there is not, and where both sides have room, towards the side with fewer thoughts in the way; opened to the left, the photograph sits at the right end. The open bubble moves just enough to fit inside the field and never out from under the pointer. Its dots shrink to 62% so the tail stays modest.
-- **Making room:** while one is open the others draw back to 86%. A neighbour whose round body lies under the open bubble steps aside by the shortest way that has room (up, down, left or right) and keeps to it; one with no way out ducks out of sight until it closes. Dots that would lie under the open bubble are hidden; only bodies have to get clear. Where the field is narrower than 1.6 times the open bubble, nothing steps aside: the bubble opens over the others and those under it duck.
+- **Opening:** a pointer resting on a thought for 110ms, keyboard focus, or a tap opens it. It holds still, grows in 0.55s into a pill in its own tone (13.5rem high, 30rem wide) and shows its words: the title in Anton capitals, the kind and client as a meta line, and "Read the case" with the arrow. The photograph stays where it was, at the round end. It opens to the right where there is room, to the left where there is not, and where both sides have room, towards the side with fewer thoughts in the way; opened to the left, the photograph sits at the right end. The open bubble moves just enough to fit inside the field and never out from under the pointer. The logo's two dots come out of its left end, whichever way it opened, once it has grown (from 40% of their size, after 0.18s), and go first when it closes: the larger one 17.8% of the bubble's height across, its top 94% of the height down and 11% in from the left; the smaller 9.7% across, 110.6% down and 2.4% in.
+- **Making room:** while one is open the others draw back to 86%. A neighbour whose round body lies under the open bubble steps aside by the shortest way that has room (up, down, left or right) and keeps to it; one with no way out ducks out of sight until it closes. The open bubble's dots take room as they come out. Where the field is narrower than 1.6 times the open bubble, nothing steps aside: the bubble opens over the others and those under it duck.
 - **Closing:** 130ms after the pointer leaves, on blur, on Escape, or on a press anywhere else. It shrinks in 0.4s, the words leaving first, and holds its place and its room until it has shrunk.
 - **Touch:** the first tap opens a thought, the second follows it to the case.
 - **Focus:** a 3px ink outline 4px off the bubble: around the round end at rest, around the whole pill when open.
-- **Pause:** a text control under the deck, "Pause the drift" with two bars, "Resume the drift" with a triangle. It is 2rem tall, ink on aqua, underlined on hover. Pausing lets the drift run down instead of freezing it.
+- **No pause control:** the studio asked for the drift without one. Under reduced motion the field is still, and it stops on its own off screen and in a hidden tab, but a visitor without that setting has no way to stop it (WCAG 2.2.2, Pause, Stop, Hide).
 - **Entrance:** each thought comes up once from 40% of its size in 0.7s, 45ms after the one before.
-- **Reduced motion:** nothing drifts and the pause control is hidden. A thought opens where it is in one step, the others are placed straight where they would have glided to and straight back when it closes; the words still fade in over 0.16s.
+- **Reduced motion:** nothing drifts and no sizes are traded. A thought opens where it is in one step, the others are placed straight where they would have glided to and straight back when it closes; the words still fade in over 0.16s.
 - **Without the script:** hover and focus open a thought by CSS alone, and the others wait out of sight while one is open.
-- **Narrow screens:** under 760px thoughts rest at 64% of their size (48px to 79px), still above the 44px touch floor.
+- **Narrow screens:** under 760px thoughts rest at 60% of their size (65px to 106px), under 380px at 54% (58px to 95px), well above the 44px touch floor.
 
 ### Brief starter
 The black band the field floats above, and the close of almost every page: one sentence you finish, then one action.
@@ -456,7 +449,7 @@ How work and choices are listed.
 - **Do** keep every corner square (0px) and every surface flat, outside the logo and the thoughts.
 - **Do** use the one arrow for every "go", and let it nudge right on hover.
 - **Do** move things with the one ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)), and drop entrances and transitions when reduced motion is asked for.
-- **Do** keep the drift slow, damped and stoppable: a pause control beside it, stillness under reduced motion, and no movement while the field is out of sight.
+- **Do** keep the drift slow and damped: stillness under reduced motion, and no movement while the field is out of sight.
 - **Do** keep text pairs at 4.5:1 or better and every button at least 2.75rem tall (3.25rem for the primary).
 
 ### Don't:
@@ -471,5 +464,5 @@ How work and choices are listed.
 - **Don't** show work as a captionless thumbnail grid or clients as a row of logos. Outside the field, work is a named row or a told case; clients are set as names.
 - **Don't** number things that have no order. Big numerals are for steps.
 - **Don't** add a hue. The palette is the five brand colours and the two tones derived from them.
-- **Don't** bounce or spring, and don't loop anything but the drift. A thought glides and settles.
-- **Don't** use type below the label (0.78rem) outside an open thought and the pause control.
+- **Don't** bounce or spring, and don't loop anything but the drift and its trading of sizes. A thought glides and settles.
+- **Don't** use type below the label (0.78rem) outside an open thought.
