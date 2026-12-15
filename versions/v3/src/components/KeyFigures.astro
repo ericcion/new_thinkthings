@@ -2,23 +2,23 @@
 /* The key figures of the studio. Each numeral stands on a strip of marks that counts it out,
    one mark per thing, in the colours of the key. */
 import { to } from '@shared/data/paths';
-import { clients, site } from '@shared/data/site';
+import { clients } from '@shared/data/site';
 import Picto from './Picto.astro';
-import { people } from '../data/people';
 import { counts, fmt, lowest, portfolio, priced } from '../data/figures';
 
-const cities = site.cities.join(' and ');
+/* Eric's years of experience, as his biography on the studio page gives them: more than twenty. */
+const years = 20;
 const article = (short: string) => (/^[aeiou]/i.test(short) || short.startsWith('EU') ? 'an' : 'a');
 ---
 
 <ul role="list" class="kf grid" data-thesis>
   <li class="kf__item">
     <a href={to('/studio/')}>
-      <span class="kf__num num">{people.length}</span>
-      <span class="kf__marks" aria-hidden="true">
-        {people.map(() => <Picto name="person" size="1.9rem" />)}
+      <span class="kf__num num">{years}<span class="kf__plus">+</span></span>
+      <span class="kf__marks kf__marks--years" aria-hidden="true">
+        {Array.from({ length: years }, () => <i class="kf__year" />)}
       </span>
-      <span class="kf__cap">designers, in {cities}</span>
+      <span class="kf__cap">years of Eric’s experience, from strategic planning to execution</span>
     </a>
   </li>
 
@@ -128,6 +128,17 @@ const article = (short: string) => (/^[aeiou]/i.test(short) || short.startsWith(
     border: var(--line) solid var(--ink);
   }
 
+  /* One stroke a year: a ruler, in ink, because years are not a sector of the key. */
+  .kf__marks--years {
+    gap: 3px;
+  }
+
+  .kf__year {
+    width: 3px;
+    height: 1.2rem;
+    background: var(--ink);
+  }
+
   .kf__marks--units {
     display: grid;
     grid-template-columns: repeat(11, 0.78rem);
@@ -154,6 +165,15 @@ const article = (short: string) => (/^[aeiou]/i.test(short) || short.startsWith(
 
   .kf__tag--repeats {
     background: repeating-linear-gradient(-45deg, var(--c) 0 3px, var(--paper) 3px 5px);
+  }
+
+  /* "More than" rides at the head of the numeral, small, so the figure keeps to its column. */
+  .kf__plus {
+    display: inline-block;
+    margin-left: 0.03em;
+    font-size: 0.5em;
+    line-height: 1;
+    vertical-align: top;
   }
 
   .kf__eur {

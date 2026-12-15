@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T13:27:39Z",
+  "generatedAt": "2026-12-15T17:31:02.291563+00:00",
   "title": "Design System: Think Things",
   "extensions": {
     "colorMeta": {
@@ -407,6 +407,14 @@
       "description": "The bar on the aqua wall: four links whose 3px underline grows from the left, and the small primary button. The logo is a raster asset and is left out of this sketch.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><ul><li><a href=\"#\" aria-current=\"page\">Work</a></li><li><a href=\"#\">Report design</a></li><li><a href=\"#\">EU project kit</a></li><li><a href=\"#\">Studio</a></li></ul><a class=\"ds-nav-cta\" href=\"#\">Start a brief <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5\"/></svg></a></nav>",
       "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; padding: 1rem 1.5rem; background: var(--aqua, #8ecfd3); color: var(--ink, #0a0a0a); font-family: var(--font-text, 'Epilogue Variable', 'Epilogue', sans-serif); } .ds-nav ul { display: flex; flex-wrap: wrap; gap: clamp(1.1rem, 2.2vw, 2.25rem); list-style: none; margin: 0; padding: 0; } .ds-nav ul a { display: inline-block; padding-block: 0.5rem; color: inherit; font-size: 1rem; font-weight: 600; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat; transition: background-size 0.35s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav ul a:hover, .ds-nav ul a[aria-current='page'] { background-size: 100% 3px; } .ds-nav-cta { display: inline-flex; align-items: center; gap: 0.7em; min-height: 2.75rem; padding: 0.55rem 1rem 0.5rem; background: var(--orange, #f07b00); color: var(--ink, #0a0a0a); font-family: var(--font-display, 'Anton', 'Arial Narrow', sans-serif); font-size: 1.05rem; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; line-height: 1; white-space: nowrap; transition: background-color 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav-cta svg { flex: none; width: 1.15em; height: 1.15em; transition: transform 0.35s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav-cta:hover { background: var(--ink, #0a0a0a); color: var(--paper, #ffffff); } .ds-nav-cta:hover svg { transform: translateX(0.25em); } .ds-nav a:focus-visible { outline: 3px solid var(--ink, #0a0a0a); outline-offset: 3px; border-radius: 1px; }"
+    },
+    {
+      "name": "What we add",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "The case for the studio's thinking on pale aqua: heading and lead pinned on the left, a catalogue record of judgement, strategy and creativity on the right, each with a proof linked to a named case, and one closing sentence.",
+      "html": "<section class=\"ds-value\"><div class=\"ds-value-say\"><h2>Judgement, strategy and creativity</h2><p>That is what we add to the design.</p></div><dl class=\"ds-value-rec\"><div><dt>Strategy</dt><dd><p>Before the first layout we work out what the piece has to achieve.</p><p class=\"ds-value-proof\">For <a href=\"#\">Ribaguifi</a>, the plan was a campaign. Aragón TV covered it.</p></dd></div></dl></section>",
+      "css": ".ds-value { display: grid; grid-template-columns: 5fr 1fr 6fr; gap: 2rem; padding: 2rem; background: #e3f3f4; color: #0b0b0b; font-family: 'Epilogue', system-ui, sans-serif; } .ds-value-say { grid-column: 1; } .ds-value-say h2 { font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; font-size: 2.6rem; line-height: 0.95; margin: 0 0 1rem; } .ds-value-rec { grid-column: 3; margin: 0; border-top: 2px solid #0b0b0b; } .ds-value-rec > div { display: grid; grid-template-columns: 0.36fr 0.64fr; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(11,11,11,0.25); } .ds-value-rec dt { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 1.6rem; } .ds-value-rec dd { margin: 0; display: grid; gap: 0.75rem; } .ds-value-proof { font-size: 0.875rem; font-weight: 600; }"
     }
   ],
   "narrative": {

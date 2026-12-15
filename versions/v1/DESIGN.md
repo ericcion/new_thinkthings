@@ -404,6 +404,12 @@ Dense facts, set like an entry in a publisher's catalogue.
 - **Type:** the term in label style, the value in Epilogue 500 at line-height 1.4. On deep teal the terms take aqua.
 - **Use:** what a package includes, the facts of a case, a person's training, the four checks of an accessible PDF.
 
+### What we add (judgement, strategy, creativity)
+The case for the studio's thinking, on the home page straight after the brief starter.
+- **Style:** pale aqua ground. The heading (display d1, at most 8.5em wide) and its lead take the left five columns and stay pinned 2rem from the top while the right six columns are read; below 1100px they stack and nothing is pinned.
+- **Rows:** a catalogue record of three entries, the name in Anton at d3 in a 0.36fr column, then what it means at 1.0625rem and a proof line in small type at 600 with the client linked to its case.
+- **Close:** one sentence at lead size under the record, on what the three mean for the client's team. Below 560px each row stacks.
+
 ### Price list
 A publisher's price list on black.
 - **Style:** board ink ground. A 2px paper rule opens the list; hairlines divide it. Each row has four parts: the package name in title size with who it is for in small aqua under it, what it includes (at most 44ch), the price, and a go square.

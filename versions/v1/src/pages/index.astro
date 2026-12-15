@@ -9,7 +9,7 @@ import OrderSlip from '../components/OrderSlip.astro';
 import Arrow from '../components/Arrow.astro';
 import CaseEntry from '../components/CaseEntry.astro';
 import { img } from '@shared/data/images';
-import { clients, site } from '@shared/data/site';
+import { clients, site, value } from '@shared/data/site';
 
 const routes = [
   {
@@ -28,7 +28,7 @@ const routes = [
   },
   {
     who: 'You run a brand',
-    what: 'Art direction, training and launch material, as we make for Carolina Herrera at Puig.',
+    what: 'Concepts, art direction, launch and training material, as we make for Carolina Herrera at Puig.',
     price: 'on request',
     href: to('/work/#brand'),
     go: 'Brand work',
@@ -55,18 +55,40 @@ const checks = [
 <Base title={site.name}>
   <section class="hero on-aqua">
     <div class="wrap hero__head">
-      <h1 class="display hero__title">Reports and publications that make complex content clear.</h1>
+      <h1 class="display hero__title">{site.tagline}</h1>
       <div class="hero__aside">
-        <p class="hero__deck">
-          A small design studio for European organisations and EU-funded projects. You work directly with the
-          designers, from the first call to the final file.
-        </p>
+        <p class="hero__deck">{site.deck}</p>
       </div>
     </div>
     <Thoughts />
   </section>
 
   <BriefStarter />
+
+  <section class="value on-pale section" aria-labelledby="value-h">
+    <div class="wrap value__grid">
+      <div class="value__say">
+        <h2 id="value-h" class="display d1">{value.heading}</h2>
+        <p class="lead">{value.lead}</p>
+      </div>
+      <div class="value__body">
+        <dl class="record value__record">
+          {
+            value.points.map((p) => (
+              <div>
+                <dt class="display">{p.name}</dt>
+                <dd>
+                  <p>{p.text}</p>
+                  <p class="value__proof">{p.proof.before}<a href={p.proof.href}>{p.proof.client}</a>{p.proof.after}</p>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="value__close">{value.close}</p>
+      </div>
+    </div>
+  </section>
 
   <section class="clients section">
     <div class="wrap">
@@ -76,8 +98,8 @@ const checks = [
         {clients.brands.map((name) => <li class="is-brand">{name}</li>)}
       </ul>
       <p class="clients__fact lead">
-        European associations in energy, climate and housing, the consortia of EU-funded projects, and a
-        handful of brands. Hydrogen Europe has published with us since 2018. Carolina Herrera has worked with
+        Companies and brands with their own communication team, European associations in energy, climate and
+        housing, and the consortia of EU-funded projects. Hydrogen Europe has published with us since 2018. Carolina Herrera has worked with
         us since 2016.
       </p>
     </div>
@@ -252,6 +274,97 @@ const checks = [
 
     .hero__head {
       padding-bottom: 1.1rem;
+    }
+  }
+
+  /* What we bring: the heading and the pitch beside three ruled rows, the name of each in display capitals. */
+
+  .value__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .value__say {
+    grid-column: 1 / span 5;
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+    display: grid;
+    gap: clamp(1.25rem, 2.2vw, 2rem);
+  }
+
+  .value__say h2 {
+    max-width: 8.5em;
+  }
+
+  .value__body {
+    grid-column: 7 / -1;
+    padding-top: 0.6rem;
+  }
+
+  .value__record > div {
+    grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+    gap: 0.75rem var(--gap);
+    padding-block: clamp(1.1rem, 1.8vw, 1.6rem);
+  }
+
+  .value__record dt {
+    font-family: var(--font-display);
+    font-size: var(--d3);
+    font-weight: 400;
+    letter-spacing: 0.006em;
+    line-height: 1.04;
+    padding-top: 0;
+  }
+
+  .value__record dd {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 40em;
+  }
+
+  .value__record dd > p:first-child {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .value__proof {
+    font-size: var(--small);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .value__close {
+    margin-top: clamp(1.5rem, 2.4vw, 2.25rem);
+    max-width: 34em;
+    font-size: var(--lead);
+    font-weight: 450;
+    line-height: 1.38;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 1099px) {
+    .value__say {
+      grid-column: 1 / -1;
+      position: static;
+    }
+
+    .value__say h2 {
+      max-width: none;
+    }
+
+    .value__body {
+      grid-column: 1 / -1;
+      padding-top: 0;
+    }
+  }
+
+  @media (max-width: 559px) {
+    .value__record > div {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

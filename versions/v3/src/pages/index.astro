@@ -12,7 +12,7 @@ import Flow from '../components/Flow.astro';
 import Exhibit from '../components/Exhibit.astro';
 import StartStrip from '../components/StartStrip.astro';
 import { img } from '@shared/data/images';
-import { site } from '@shared/data/site';
+import { site, value } from '@shared/data/site';
 import { counts, fullPrice, pricedById, Word } from '../data/figures';
 
 const flagship = pricedById('flagship');
@@ -39,7 +39,7 @@ const routes = [
   {
     series: 'brand',
     who: 'You run a brand',
-    what: 'Art direction, training and launch material, as we make for Carolina Herrera at Puig.',
+    what: 'Concepts, art direction, launch and training material, as we make for Carolina Herrera at Puig.',
     price: 'on request',
     href: to('/work/#brand'),
     go: 'Brand work',
@@ -67,11 +67,8 @@ const checks = [
   <section class="hero">
     <div class="wrap">
       <div class="grid hero__head">
-        <h1 class="hero__title">Reports and publications that make complex energy and policy content clear.</h1>
-        <p class="hero__deck">
-          A two-person design studio in {site.cities.join(' and ')}. We make dense figures clear for a living,
-          so here are our own: every number on this site is counted from our price list and our portfolio.
-        </p>
+        <h1 class="hero__title">{site.tagline}</h1>
+        <p class="hero__deck">{site.deck}</p>
       </div>
       <KeyFigures />
     </div>
@@ -123,6 +120,29 @@ const checks = [
     </div>
   </section>
 
+  <section class="section value" aria-labelledby="h-value">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="h-value">{value.heading}</h2>
+        <p class="lead">{value.lead}</p>
+      </div>
+      <div class="value__rows">
+        {
+          value.points.map((p) => (
+            <div class="grid value__row">
+              <h3 class="value__name">{p.name}</h3>
+              <p class="value__text">{p.text}</p>
+              <p class="value__proof">{p.proof.before}<a href={p.proof.href}>{p.proof.client}</a>{p.proof.after}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="grid">
+        <p class="value__close">{value.close}</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="h-portfolio">
     <div class="wrap">
       <div class="grid head">
@@ -155,9 +175,9 @@ const checks = [
       <div class="grid head">
         <h2 id="h-clients">Who we design for</h2>
         <p class="lead">
-          European associations in energy, climate and housing, the consortia of EU-funded projects, and a
-          handful of brands. Hydrogen Europe has published with us since 2018. Carolina Herrera has worked with
-          us since 2016.
+          Companies and brands with their own communication team, European associations in energy, climate and
+          housing, and the consortia of EU-funded projects. Hydrogen Europe has published with us since 2018.
+          Carolina Herrera has worked with us since 2016.
         </p>
       </div>
 
@@ -353,6 +373,90 @@ const checks = [
 
   .routes__list a:hover :global(svg) {
     translate: 0.25rem 0;
+  }
+
+  /* Judgement, strategy and creativity: what the studio adds, one ruled row each, with the work that shows it
+     written beside it as an annotation. No figure: there is nothing here to count. */
+  .value__rows {
+    border-bottom: 1px solid var(--grid);
+  }
+
+  .value__row {
+    row-gap: 0.75rem;
+    padding-block: 1.25rem 1.6rem;
+    border-top: 1px solid var(--grid);
+  }
+
+  .value__row:first-child {
+    border-top: var(--line) solid var(--ink);
+  }
+
+  .value__name {
+    grid-column: 1 / span 3;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.028em;
+  }
+
+  .value__text {
+    grid-column: 4 / span 5;
+    max-width: 52ch;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .value__proof {
+    grid-column: 9 / -1;
+    max-width: 34ch;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .value__proof::before {
+    content: '';
+    display: block;
+    width: 1.75rem;
+    height: var(--line);
+    margin: 0.7rem 0 0.6rem;
+    background: var(--ink);
+  }
+
+  .value__proof a {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .value__close {
+    grid-column: 4 / span 7;
+    max-width: 52ch;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 1000px) {
+    .value__name {
+      grid-column: 1 / -1;
+    }
+
+    .value__text,
+    .value__close {
+      grid-column: 1 / span 7;
+    }
+
+    .value__proof {
+      grid-column: 8 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .value__text,
+    .value__proof,
+    .value__close {
+      grid-column: 1 / -1;
+    }
   }
 
   .after {

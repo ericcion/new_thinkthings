@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T15:10:00Z",
+  "generatedAt": "2026-12-15T17:31:02.291563+00:00",
   "title": "Design System: Think Things",
   "extensions": {
     "colorMeta": {
@@ -307,6 +307,14 @@
       "description": "The line of small print across the top of a page's first sheet: links in the sheet's ink with the thick rule, a 0.3em rule under the current page, and the overprint on hover. The bubble logo stands at its left, unaltered (not reproduced here).",
       "html": "<nav class=\"ds-top\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">Report design</a><a href=\"#\">EU project kit</a><a href=\"#\">Studio</a><a href=\"#\">Start a brief</a></nav>",
       "css": ".ds-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem clamp(1rem, 2.4vw, 2.25rem); min-height: 3.75rem; padding-inline: 1.5rem; background: var(--orange, #f07b00); color: var(--black, #0b0b0b); font-family: var(--text, 'Epilogue Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif); font-size: 0.9375rem; font-weight: 700; line-height: 1.2; } .ds-top a { display: inline-block; padding-block: 0.45rem; color: inherit; text-decoration-line: underline; text-decoration-thickness: 0.14em; text-underline-offset: 0.35em; text-decoration-skip-ink: none; } .ds-top a[aria-current='page'] { text-decoration-thickness: 0.3em; } .ds-top a:hover { color: var(--orange, #f07b00); background: var(--black, #0b0b0b); box-shadow: 0 0 0 0.18em var(--black, #0b0b0b); text-decoration-color: transparent; } .ds-top a:focus-visible { outline: 0.2rem solid var(--black, #0b0b0b); outline-offset: 0.2rem; }"
+    },
+    {
+      "name": "Case sheet",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "An aqua sheet after the front sheet: the three words as a fitted Anton stack on the left, the lead beside it, and the three words spelt out at the foot with a proof linked to a named case.",
+      "html": "<section class=\"ds-case\"><p class=\"ds-case-h\">Judgement,<br>strategy and<br>creativity</p><p class=\"ds-case-lead\">That is what we add to the design.</p><dl class=\"ds-case-foot\"><div><dt>Strategy</dt><dd>Before the first layout we work out what the piece has to achieve. <b>For <a href=\"#\">Ribaguifi</a>, the plan was a campaign.</b></dd></div></dl></section>",
+      "css": ".ds-case { display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem; padding: 1.5rem; background: #8ecfd3; color: #0b0b0b; font-family: 'Epilogue', system-ui, sans-serif; } .ds-case-h { margin: 0; font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 3.2rem; line-height: 0.95; } .ds-case-lead { margin: 0; font-size: 1.2rem; font-weight: 600; } .ds-case-foot { grid-column: 1 / -1; margin: 0; } .ds-case-foot dt { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 1.6rem; } .ds-case-foot dd { margin: 0.5rem 0 0; font-size: 0.9375rem; max-width: 38ch; }"
     }
   ],
   "narrative": {

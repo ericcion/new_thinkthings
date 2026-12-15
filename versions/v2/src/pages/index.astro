@@ -11,7 +11,7 @@ import Go from '../components/Go.astro';
 import { GAP, measure, ratio } from '../data/anton';
 import { checks } from '../data/checks';
 import { to } from '@shared/data/paths';
-import { packs, site } from '@shared/data/site';
+import { packs, site, value } from '@shared/data/site';
 
 /* Prices and their conditions come from the price list, never typed again here. */
 const pack = (id: string) => packs.find((p) => p.id === id)!;
@@ -34,7 +34,7 @@ const routes = [
   },
   {
     who: 'You run a brand',
-    what: 'Art direction, training and launch material, as we make for Carolina Herrera at Puig.',
+    what: 'Concepts, art direction, launch and training material, as we make for Carolina Herrera at Puig.',
     price: 'on request',
     unit: undefined,
     href: to('/work/#brand'),
@@ -74,14 +74,11 @@ const told = [
         as="h1"
         cap
         class="hero__h"
-        lines={['Reports and publications', 'that make complex', 'energy and policy', 'content clear.']}
-        narrow={['Reports and', 'publications', 'that make', 'complex energy', 'and policy', 'content clear.']}
+        lines={['Reports and publications', 'that make complex', 'content clear.']}
+        narrow={['Reports and', 'publications', 'that make complex', 'content clear.']}
       />
       <div class="hero__aside">
-        <p class="hero__deck">
-          A two-person design studio in Barcelona and Zaragoza. Every sheet on this wall is something we
-          designed, or what it costs to have us design yours.
-        </p>
+        <p class="hero__deck">{site.deck}</p>
         <a class="hero__photo bare" href={to('/work/hydrogen-europe/')}>
           <Print
             file="he-quarterly-covers"
@@ -94,6 +91,27 @@ const told = [
       </div>
     </div>
     <Tabs />
+  </Sheet>
+
+  <Sheet ink="aqua" class="value" labelledby="value-h">
+    <FitStack as="h2" id="value-h" fill least={0.4} class="value__say" lines={['Judgement,', 'strategy and', 'creativity']} />
+    <div class="value__text">
+      <p class="lead">{value.lead}</p>
+      <p>{value.close}</p>
+    </div>
+    <dl class="value__points">
+      {
+        value.points.map((p) => (
+          <div>
+            <dt class="anton">{p.name}</dt>
+            <dd>
+              <p>{p.text}</p>
+              <p class="value__proof">{p.proof.before}<a href={p.proof.href}>{p.proof.client}</a>{p.proof.after}</p>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
   </Sheet>
 
   <Sheet ink="white" class="routes" labelledby="routes-h">
@@ -121,8 +139,8 @@ const told = [
     <div class="clients__say">
       <FitStack as="h2" id="clients-h" lines={['Who we', 'design for']} />
       <p class="lead">
-        European associations in energy, climate and housing, the consortia of EU-funded projects, and a
-        handful of brands.
+        Companies and brands with their own communication team, European associations in energy, climate and
+        housing, and the consortia of EU-funded projects.
       </p>
       <p>Hydrogen Europe has published with us since 2018. Carolina Herrera has worked with us since 2016.</p>
       <a class="go" href={to('/work/')}>The whole portfolio <Go /></a>
@@ -330,6 +348,67 @@ const told = [
 
     .hero__credit {
       padding-inline: var(--edge);
+    }
+  }
+
+  /* --- Judgement, strategy and creativity -------------------------------- */
+  /* What the studio adds, before the ways in: the three words take the left of the sheet, the case for them
+     stands beside it, and each word is spelt out at the foot with the work that shows it. */
+  .value {
+    grid-template-rows: 1fr auto;
+    align-content: stretch;
+    row-gap: clamp(1.5rem, 5vh, 3rem);
+  }
+
+  .value :global(.value__say) {
+    grid-column: 1 / span 7;
+  }
+
+  .value__text {
+    grid-column: 8 / -1;
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+    max-width: 40rem;
+  }
+
+  .value__points {
+    grid-column: 1 / -1;
+    align-self: end;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem var(--gut);
+  }
+
+  .value__points dt {
+    margin-bottom: 0.6rem;
+    font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem);
+  }
+
+  .value__points dd {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 38ch;
+    font-size: 0.9375rem;
+    text-wrap: pretty;
+  }
+
+  .value__proof {
+    font-weight: 700;
+  }
+
+  @media (max-width: 899px) {
+    .value :global(.value__say),
+    .value__text {
+      grid-column: 1 / -1;
+    }
+
+    .value :global(.value__say .fit) {
+      max-width: 24rem;
+    }
+
+    .value__points {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

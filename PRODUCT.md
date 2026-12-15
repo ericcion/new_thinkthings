@@ -12,21 +12,21 @@ Astro (static output). Chosen by the studio. English only: one language, no `/es
 
 ## Users
 
-Primary: communications, publications and policy officers at European associations in energy, climate and housing (Brussels), who have a long, technical, data-heavy document in English and a publication date. They arrive from a referral, a LinkedIn message or a personalised outreach email carrying a sample similar to their own report. They are checking three things fast: has this studio done a report like mine, what does it cost, and how do I start.
+Primary: the communication departments of mid-size and large companies, brands and European associations: a team with a budget, a calendar and pieces to deliver, who can always find someone to produce them and are looking for a supplier that adds strategic value, not only execution. They want a partner who asks what each piece is for, says plainly what will work and brings the idea. Within this group, the studio's deepest proof is with communications, publications and policy officers at European associations in energy, climate and housing (Brussels), who have a long, technical, data-heavy document in English and a publication date. They arrive from a referral, a LinkedIn message or a personalised outreach email carrying a sample similar to their own work. They are checking four things fast: has this studio done work like ours, does it think as well as make, what does it cost, and how do we start.
 
 Secondary: coordinators and communication partners of EU-funded R&D consortia (Horizon Europe, LIFE, Interreg) who need a project identity, deliverable templates and dissemination materials, often before the proposal is submitted.
 
-Third: brand and corporate teams at large companies (Puig group and its brands, beauty and consumer) who need presentations, training and launch material from an already-approved supplier.
+Also served: brand and corporate teams at large companies (Puig group and its brands, beauty and consumer) who need concepts, art direction, presentations, training and launch material from an already-approved supplier.
 
 ## Product Purpose
 
-The website of Think Things, a two-person graphic design studio in Barcelona and Zaragoza. It exists to turn the studio's existing proof into new commissions: publicly reposition from "generalist creative studio" to specialists in reports and publications for European organisations, show priced packages, and make starting a conversation easy.
+The website of Think Things, a small graphic design studio (two senior designers, in Barcelona and Zaragoza). It exists to turn the studio's existing proof into new commissions: publicly reposition from "generalist creative studio" to a design partner that brings judgement, strategy and creativity to communication teams, with reports and publications as its sharpest specialism; show priced packages; and make starting a conversation easy.
 
 Success is measured by enquiries from the target sectors, not by traffic. The business targets behind it: 120,000 EUR revenue in 2027 and 165,000 to 170,000 EUR in 2028, with no client above 30% of revenue.
 
 ## Positioning
 
-Reports and publications that make complex energy and policy content clear. A two-person studio that has designed long, technical, English-language publications for Brussels associations for years (Hydrogen Europe since at least 2018), with its own icon and infographic systems, at a Spanish cost base. Brand and beauty work (Puig, Carolina Herrera) is the second line, not the headline.
+Reports and publications that make complex content clear, from a small studio that brings judgement, strategy and creativity, not only the execution of pieces: it says what each piece is for and what will work, plans it from the brief (Eric trained in the strategic planning of corporate communication and has run campaigns from the plan to the last piece for more than twenty years), and brings an idea of its own. Proof: Hydrogen Europe since 2018, the Ribaguifi campaign and mock referendum covered by Aragón TV, the AliExpress campaign work with Ogilvy Madrid. The studio has designed long, technical, English-language publications for Brussels associations for years (Hydrogen Europe since at least 2018), with its own icon and infographic systems, at a Spanish cost base. Brand and beauty work (Puig, Carolina Herrera) is the second line, not the headline.
 
 What a neighbouring studio could not truthfully claim: the named, recurring European energy and housing clients, and the one-interlocutor scale of two senior people.
 
@@ -86,7 +86,7 @@ Absent, and not to be fabricated: client testimonials or quotes, measured result
 
 ## Product Principles
 
-1. Say what we do best, to whom, first. Reports and publications for European organisations lead; everything else is second.
+1. Say what we do best, to whom, first. Reports and publications, and the judgement, strategy and creativity behind them, for communication teams at companies, brands and European organisations. Execution alone is never the pitch: every claim of thinking is shown with a named piece of work.
 2. Show the report, name the client. Every piece of work is a named problem solved, never an untitled image.
 3. Prices in the open. A closed scope and a "from" price filter and speed up decisions.
 4. One point of contact. The site should feel like talking to two senior people, not an agency front desk.

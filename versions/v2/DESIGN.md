@@ -379,6 +379,9 @@ Along the bottom edge of the home page's front sheet and of every closing sheet,
 - **Package sheet:** one sheet for one package: its name as a fitted stack that takes the height the foot leaves, in the left eight columns (six when the name is short), what the package holds as rows in the column that is left, and at the foot what it is for, said at sheet scale, with the price and the way on in the last four columns.
 - **Steps:** an ordered list in equal columns: an Anton numeral in the sheet's accent (the ink; orange on black; teal on the white "What happens next" sheet), then a name or a statement. From 900px a row of steps can take the height the sheet has left, the numerals growing to fill it.
 
+### The case sheet (what we add)
+The sheet after the front sheet on the home page, in aqua: what the studio adds beyond the pieces. The three words as a fitted stack (JUDGEMENT, / STRATEGY AND / CREATIVITY) take the height the foot leaves in the left seven columns; the lead and one closing sentence stand in the last five. At the foot the three words are spelt out in three equal columns: the word in Anton, what it means in small print, and a proof sentence at 700 with the client linked to its case. Under 900px everything stacks, the stack no wider than 24rem.
+
 ### Inputs / Fields (the brief)
 - **Sheet:** teal, loose (never pasted over), the "Start a brief" stack and lead in columns 1 to 4, the form from column 6.
 - **Choices:** the need is a grid of slips of white paper two across (one under 480px), each at least 4rem tall with the package in Anton at 1.3rem and its price beneath. Hover turns the slip aqua; the chosen slip is printed solid black with white type.

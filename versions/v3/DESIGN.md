@@ -30,6 +30,12 @@ typography:
     fontWeight: 750
     lineHeight: 1.15
     letterSpacing: "-0.018em"
+  point:
+    fontFamily: "'Epilogue Variable', 'Epilogue', system-ui, sans-serif"
+    fontSize: "clamp(1.5rem, 1.2rem + 1vw, 2.1rem)"
+    fontWeight: 800
+    lineHeight: 1.15
+    letterSpacing: "-0.028em"
   row-name:
     fontFamily: "'Epilogue Variable', 'Epilogue', system-ui, sans-serif"
     fontSize: "1.12rem"
@@ -269,6 +275,7 @@ Paper and ink carry the whole interface; the three brand colours are held back f
 - **Display** (`display`, 800, line-height 1.03, -0.035em): the h1 of a page, the name of a person on the studio page, the closing "Start a brief". Sentence case, about eight of twelve columns on the home page.
 - **Headline** (`headline`, 800, 1.06, -0.03em): section headings, the client name of a told case, the closing line of the footer.
 - **Title** (`title`, 750 to 780, 1.15, -0.018em): h3, questions of the questionnaire, group headings, scope names.
+- **Point** (`point`, 800, 1.15, -0.028em): the three words of "Judgement, strategy and creativity", each the name of a ruled row.
 - **Row name** (`row-name`, 780, 1.15): the label of a chart row: a package, a series, a client. Its secondary line is 0.85rem in Second Ink.
 - **Lead** (`lead`, 460, 1.42): the one paragraph beside a section heading; at most 50ch.
 - **Body** (`body`, 420, 1.55): running text; prose is held to 62ch, captions to 68ch.
@@ -336,7 +343,7 @@ A sticky bar under the header: the word "Key" in Anton, then one entry per serie
 - **Swatch:** a 0.8em outlined square of the series colour beside a name, wherever a series is named in text.
 - **Bar:** `bar-h` tall, outlined, filled with its series colour, growing from the zero line. A long bar (55% of the axis or more) carries its value inside, right-aligned, in the series' text colour; a short one sets it beside its end in ink. Repeating prices are hatched.
 - **Unit square:** `unit-mark` square, outlined, filled, 5px apart, with its plate number in Anton at 1.5rem. Each is a link; hover, focus and the one being read take a 3px ink outline offset 2px.
-- **Counting strips:** under a key figure, one small mark per thing counted (0.78rem squares, dots or tags; 1.9rem pictograms), in the colours of the key.
+- **Counting strips:** under a key figure, one small mark per thing counted (0.78rem squares, dots or tags; 1.9rem pictograms), in the colours of the key. Years are not a series, so the years of experience are a ruler of ink strokes, 3px wide and 1.2rem tall, 3px apart, one a year; the "+" of "20+" rides small at the head of the numeral.
 - **Station:** a 3.25rem outlined circle with its number in Anton, joined to the next by an ink line that ends in an arrowhead.
 - **Split bar:** on the work index, one bar the width of the page, each block as wide as its group's share, with the count inside.
 
@@ -345,6 +352,9 @@ Pointing at a chart row, or focusing it, washes the plot side of the row and dra
 
 ### Fact tables and ruled lists
 Facts are a two-column table: a 700 label at 38% and its value, a 1.5px ink rule above the first row and a 1px grid-grey rule above each later one. Lists that lead somewhere (routes, answers, choices, clients) are ruled the same way: ink rule on top, hairlines between, each row a link with a swatch, a 750 to 780 name, a quiet price or note, and an arrow that nudges 0.25rem on hover while the row takes the wash.
+
+### Ruled argument (what we add)
+Where the page argues rather than counts, it keeps the fact table's rules and drops the figure: after the price chart, "Judgement, strategy and creativity" opens with the usual section head, then three ruled rows (ink rule on top, hairlines between and under): the word in `point` in columns 1 to 3, what it means in body at 1.0625rem in columns 4 to 8, and in columns 9 to 12 the proof as an annotation, a 1.75rem ink leader over a caption-size sentence in Second Ink with the client linked in ink at 700. One closing sentence at lead size and 650 follows under the text column. Under 1000px the word takes its own line; under 640px everything stacks.
 
 ### Plates
 Photographs of the work are shown whole, in full colour, square-cornered, on the page with no frame. Underneath: "Plate n." in ink at 750 and what it shows, 0.8rem in Second Ink. Small multiples are 4:3 crops of one size with the swatch, the plate number, the client and the kind; the image scales to 1.03 on hover (not under reduced motion) and the client name underlines.

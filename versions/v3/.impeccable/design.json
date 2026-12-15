@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T14:00:48Z",
+  "generatedAt": "2026-12-15T17:31:02.291563+00:00",
   "title": "Design System: Think Things",
   "extensions": {
     "colorMeta": {
@@ -410,6 +410,14 @@
       "description": "Plain Epilogue links. The current page and a hovered link are marked as a chart marks a reading: a 3px ink tick under the label, drawn from the left.",
       "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">Report design</a><a href=\"#\">EU project kit</a><a href=\"#\">Studio</a></nav>",
       "css": ".ds-nav { display: flex; gap: clamp(1.1rem, 2.2vw, 2.1rem); font-family: var(--text, 'Epilogue Variable', 'Epilogue', system-ui, sans-serif); } .ds-nav a { position: relative; display: inline-block; padding-block: 0.55rem; color: var(--ink, #0b0b0b); font-weight: 650; font-size: 1rem; text-decoration: none; } .ds-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.15rem; height: 3px; background: var(--ink, #0b0b0b); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav a:hover::after, .ds-nav a[aria-current='page']::after { transform: scaleX(1); } .ds-nav a:focus-visible { outline: 3px solid var(--ink, #0b0b0b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ruled argument",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Where the page argues rather than counts: ruled rows of a word, what it means, and a proof written beside it as an annotation with the client linked. No figure.",
+      "html": "<div class=\"ds-arg\"><div class=\"ds-arg-row\"><h3>Strategy</h3><p>Before the first layout we work out what the piece has to achieve, for whom, and where it sits in your calendar.</p><p class=\"ds-arg-proof\">For <a href=\"#\">Ribaguifi</a>, the plan was a campaign and a mock referendum in a village.</p></div></div>",
+      "css": ".ds-arg { border-top: 1.5px solid #0b0b0b; border-bottom: 1px solid #d2d2d2; font-family: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif; color: #0b0b0b; } .ds-arg-row { display: grid; grid-template-columns: 3fr 5fr 4fr; gap: 1.25rem; padding: 1.25rem 0 1.6rem; } .ds-arg-row h3 { margin: 0; font-size: 1.8rem; font-weight: 800; letter-spacing: -0.028em; } .ds-arg-row p { margin: 0; font-size: 1.0625rem; line-height: 1.5; } .ds-arg-proof { color: #4b4b4b; font-size: 0.9375rem !important; } .ds-arg-proof::before { content: ''; display: block; width: 1.75rem; height: 1.5px; margin: 0.7rem 0 0.6rem; background: #0b0b0b; } .ds-arg-proof a { color: #0b0b0b; font-weight: 700; }"
     }
   ],
   "narrative": {
