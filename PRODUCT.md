@@ -20,13 +20,13 @@ Also served: brand and corporate teams at large companies (Puig group and its br
 
 ## Product Purpose
 
-The website of Think Things, a small graphic design studio (two senior designers, in Barcelona and Zaragoza). It exists to turn the studio's existing proof into new commissions: publicly reposition from "generalist creative studio" to a design partner that brings judgement, strategy and creativity to communication teams, with reports and publications as its sharpest specialism; show priced packages; and make starting a conversation easy.
+The website of Think Things, a small graphic design studio (two senior designers, in Barcelona and Zaragoza). It exists to turn the studio's existing proof into new commissions: publicly reposition from "generalist creative studio" to a design partner to communication teams that helps decide what to make and then makes it better ("Think first. Then things.", the studio's name read as its method), with reports and publications as its sharpest specialism; explain how it works on a How we work page of its own; show priced packages; and make starting a conversation easy.
 
 Success is measured by enquiries from the target sectors, not by traffic. The business targets behind it: 120,000 EUR revenue in 2027 and 165,000 to 170,000 EUR in 2028, with no client above 30% of revenue.
 
 ## Positioning
 
-Reports and publications that make complex content clear, from a small studio that brings judgement, strategy and creativity, not only the execution of pieces: it says what each piece is for and what will work, plans it from the brief (Eric trained in the strategic planning of corporate communication and has run campaigns from the plan to the last piece for more than twenty years), and brings an idea of its own. Proof: Hydrogen Europe since 2018, the Ribaguifi campaign and mock referendum covered by Aragón TV, the AliExpress campaign work with Ogilvy Madrid. The studio has designed long, technical, English-language publications for Brussels associations for years (Hydrogen Europe since at least 2018), with its own icon and infographic systems, at a Spanish cost base. Brand and beauty work (Puig, Carolina Herrera) is the second line, not the headline.
+Reports and publications that make complex content clear, from a small studio that thinks first and then makes the things, not only the execution of pieces: it asks what each piece should change, comes in at the objective rather than at the design, says what each piece is for and what will work, plans it from the brief (Eric trained in the strategic planning of corporate communication and has run campaigns from the plan to the last piece for more than twenty years), and brings an idea of its own. Proof: Hydrogen Europe since 2018, the Ribaguifi campaign and mock referendum covered by Aragón TV, the AliExpress campaign work with Ogilvy Madrid. The studio has designed long, technical, English-language publications for Brussels associations for years (Hydrogen Europe since at least 2018), with its own icon and infographic systems, at a Spanish cost base. Brand and beauty work (Puig, Carolina Herrera) is the second line, not the headline.
 
 What a neighbouring studio could not truthfully claim: the named, recurring European energy and housing clients, and the one-interlocutor scale of two senior people.
 
@@ -86,7 +86,7 @@ Absent, and not to be fabricated: client testimonials or quotes, measured result
 
 ## Product Principles
 
-1. Say what we do best, to whom, first. Reports and publications, and the judgement, strategy and creativity behind them, for communication teams at companies, brands and European organisations. Execution alone is never the pitch: every claim of thinking is shown with a named piece of work.
+1. Say what we do best, to whom, first. Reports and publications, and the thinking behind them, for communication teams at companies, brands and European organisations. Execution alone is never the pitch, and the thinking is never a list of virtues: it is shown as a method (where the studio comes in, what it asks back) and with a named piece of work.
 2. Show the report, name the client. Every piece of work is a named problem solved, never an untitled image.
 3. Prices in the open. A closed scope and a "from" price filter and speed up decisions.
 4. One point of contact. The site should feel like talking to two senior people, not an agency front desk.

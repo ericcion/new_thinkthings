@@ -1,0 +1,227 @@
+---
+/* Where the studio comes in, drawn as a chart: the six stages of a piece of communication along the top
+   axis, one row per kind of partner, and a bar under the stages each one covers. A production supplier
+   covers one; we cover all six. It is a diagram of a process, not of data, so its bars carry no colour of
+   the key: the outline of a mark for the supplier, ink for us. On a phone the stages are a numbered list
+   and the bars run along a strip of the six step numbers. */
+import { approach } from '@shared/data/site';
+
+interface Props {
+  /** Figure number on this page. */
+  n: number;
+  /** With what each stage means, for the page that explains it. */
+  full?: boolean;
+}
+
+const { n, full = false } = Astro.props;
+const { items, spans, caption } = approach.stages;
+const name = (k: number) => items[k - 1].name;
+const reach = (from: number, to: number) => (from === to ? `${name(from)} only` : `from ${name(from)} to ${name(to)}`);
+---
+
+<figure class:list={['fig stages', { 'stages--full': full }]} data-figure>
+  <ol role="list" class="stages__list">
+    {
+      items.map((s, i) => (
+        <li style={`--i:${i}`} data-draw="label">
+          <span class="stages__n num" aria-hidden="true">{i + 1}</span>
+          <span class="stages__name">{s.name}</span>
+          {full && <span class="stages__text">{s.text}</span>}
+        </li>
+      ))
+    }
+  </ol>
+  <div class="stages__axis" data-draw="axis" aria-hidden="true"></div>
+  <div class="stages__plot">
+    <div class="stages__row stages__ticks" aria-hidden="true">
+      <span></span>
+      <span class="stages__track num">{items.map((_, i) => <span>{i + 1}</span>)}</span>
+    </div>
+    {
+      spans.map((sp, k) => (
+        <p class:list={['stages__row', { 'is-us': k === spans.length - 1 }]}>
+          <span class="stages__who">{sp.who}</span>
+          <span class="stages__track">
+            <span class="stages__bar" data-draw="mark" style={`grid-column: ${sp.from} / ${sp.to + 1}; --i:${k}`}>
+              <span class="visually-hidden">: {reach(sp.from, sp.to)}</span>
+              {k === spans.length - 1 && <span class="stages__reach" aria-hidden="true">From the objective to the next piece</span>}
+            </span>
+          </span>
+        </p>
+      ))
+    }
+  </div>
+  <figcaption class="cap"><b>Figure {n}.</b> {caption}</figcaption>
+</figure>
+
+<style>
+  .stages {
+    --who: var(--label-w);
+    --bar-h: clamp(2.25rem, 1.6rem + 1.5vw, 3rem);
+    display: grid;
+    grid-template-columns: var(--who) minmax(0, 1fr);
+    column-gap: var(--gap);
+  }
+
+  .stages__list {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 0;
+    padding-bottom: 0.75rem;
+  }
+
+  .stages__list li {
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+    padding-inline: 0.6rem 0.75rem;
+  }
+
+  .stages__n {
+    font-size: var(--num-m);
+    line-height: 1;
+  }
+
+  .stages__name {
+    font-size: 1.12rem;
+    font-weight: 780;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .stages__text {
+    color: var(--ink-2);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .stages__axis {
+    grid-column: 2;
+    height: var(--line);
+    background: var(--ink);
+  }
+
+  .stages__plot {
+    grid-column: 1 / -1;
+    display: grid;
+    padding-block: 0.9rem 0.4rem;
+    row-gap: 0.7rem;
+  }
+
+  .stages__row {
+    display: grid;
+    grid-template-columns: var(--who) minmax(0, 1fr);
+    column-gap: var(--gap);
+    align-items: center;
+  }
+
+  .stages__who {
+    font-size: 1.12rem;
+    font-weight: 780;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  /* The plot keeps a gridline at the start of every stage, as the price chart keeps one at every tick. */
+  .stages__track {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    min-height: var(--bar-h);
+    background: linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / calc(100% / 6) 100%;
+    border-right: 1px solid var(--grid);
+  }
+
+  .stages__bar {
+    display: flex;
+    align-items: center;
+    min-height: var(--bar-h);
+    padding-inline: 0.75rem;
+    background: var(--paper);
+    border: var(--line) solid var(--ink);
+  }
+
+  .is-us .stages__bar {
+    background: var(--ink);
+  }
+
+  .stages__reach {
+    color: var(--paper);
+    font-weight: 750;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .stages__ticks {
+    display: none;
+  }
+
+  .stages .cap {
+    grid-column: 2;
+  }
+
+  @media (max-width: 640px) {
+    .stages {
+      --who: 6.5rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stages__list {
+      grid-column: 1;
+      grid-template-columns: minmax(0, 1fr);
+      padding-bottom: 0;
+    }
+
+    .stages__list li {
+      grid-template-columns: 2.4rem minmax(0, 1fr);
+      column-gap: 0.75rem;
+      padding: 0.55rem 0;
+      border-top: 1px solid var(--grid);
+    }
+
+    .stages__list li:first-child {
+      border-top: var(--line) solid var(--ink);
+    }
+
+    .stages__n {
+      grid-row: span 2;
+    }
+
+    .stages:not(.stages--full) .stages__list li {
+      align-items: center;
+    }
+
+    .stages__text {
+      grid-column: 2;
+    }
+
+    .stages__axis {
+      display: none;
+    }
+
+    .stages__ticks {
+      display: grid;
+    }
+
+    .stages__ticks .stages__track {
+      min-height: 0;
+      background: none;
+      border: 0;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .stages__who {
+      font-size: 0.95rem;
+    }
+
+    .stages__reach {
+      display: none;
+    }
+
+    .stages .cap {
+      grid-column: 1;
+    }
+  }
+</style>

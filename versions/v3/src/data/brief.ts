@@ -2,7 +2,7 @@
    numbers from this list and the start page counts from it, so the two can never disagree.
    A question is required only if the shared brief script refuses to write the email without it. */
 export interface Question {
-  id: 'need' | 'organisation' | 'document' | 'pages' | 'when' | 'notes' | 'name';
+  id: 'need' | 'organisation' | 'document' | 'aim' | 'pages' | 'when' | 'notes' | 'name';
   ask: string;
   required: boolean;
 }
@@ -11,6 +11,7 @@ export const questions: Question[] = [
   { id: 'need', ask: 'What do you need?', required: false },
   { id: 'organisation', ask: 'Which organisation is it for?', required: true },
   { id: 'document', ask: 'Which document or project?', required: false },
+  { id: 'aim', ask: 'What should it change?', required: false },
   { id: 'pages', ask: 'How many pages, roughly?', required: false },
   { id: 'when', ask: 'When should it be published?', required: false },
   { id: 'notes', ask: 'Anything we should know?', required: false },

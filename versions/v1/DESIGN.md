@@ -335,7 +335,7 @@ Layouts change where their content needs it:
 - From 1400px the field holds 15 thoughts, from 1180px 13, from 900px 10, below that 8.
 - Under 1100px the home headline takes the full width with the deck under it, told cases stack, five steps go two across.
 - Under 900px two-column sections become one and sticky headings let go.
-- Under 860px the header links fold into a menu, and route rows, price rows and the slip stack.
+- Under 900px the header links fold into a menu; under 860px route rows, price rows and the slip stack.
 - Under 760px the thoughts rest at 60% of their size (54% under 380px) and the field is 19rem tall.
 - Under 720px the brief starter stacks and the footer goes to two columns.
 - Under 560px an open thought is 9.25rem high and at most 21.5rem wide, and steps go single file. Under 480px the slip's paired fields do too. Under 380px an open thought is 7.875rem high.
@@ -404,11 +404,13 @@ Dense facts, set like an entry in a publisher's catalogue.
 - **Type:** the term in label style, the value in Epilogue 500 at line-height 1.4. On deep teal the terms take aqua.
 - **Use:** what a package includes, the facts of a case, a person's training, the four checks of an accessible PDF.
 
-### What we add (judgement, strategy, creativity)
-The case for the studio's thinking, on the home page straight after the brief starter.
-- **Style:** pale aqua ground. The heading (display d1, at most 8.5em wide) and its lead take the left five columns and stay pinned 2rem from the top while the right six columns are read; below 1100px they stack and nothing is pinned.
-- **Rows:** a catalogue record of three entries, the name in Anton at d3 in a 0.36fr column, then what it means at 1.0625rem and a proof line in small type at 600 with the client linked to its case.
-- **Close:** one sentence at lead size under the record, on what the three mean for the client's team. Below 560px each row stacks.
+### Where we come in (stages)
+The diagram of how the studio works, on the home page after the brief starter and again on How we work.
+- **Stages:** six columns under a 2px strong rule: the step number in Anton at d2 in deep teal, the name in Anton at d4, and on the page what it means in small type.
+- **Spans:** one row each, a label column (8 to 11rem, Epilogue 650) beside a track of the six columns in a 6% ink tint. A production supplier is a paper block with a 2px ink outline under Design; Think Things is an ink block across all six, carrying "From the objective to the next piece" in aqua Anton. Each block names its reach for screen readers.
+- **Narrow:** under 720px the stages become a numbered ruled list and the tracks keep a strip of the six step numbers above them.
+- **Home module:** on pale aqua, "Think first. Then things." at d1 in the left half, the summary and the primary button "See how we work" in the right half, the diagram across the width under them.
+- **How we work page:** page head on aqua; "What you ask for, what we ask back" as a ruled table, the request in Anton at d3 and the question at lead size 500; the diagram on pale aqua; "What changes for your team" as a catalogue record on the black board with aqua Anton terms; who does the thinking, with the clients who stay as ruled Anton links and the cases as prose; the brief starter.
 
 ### Price list
 A publisher's price list on black.
@@ -439,8 +441,8 @@ How work and choices are listed.
 - **Case head:** the title across ten columns, the lead in six, the full catalogue record in the last five.
 
 ### Navigation
-- **Header:** on the aqua wall. The logo at the left (it tilts 3 degrees on hover), four links in Epilogue 600 at 1rem, and the small primary button at the right. A 3px line in the text colour grows from the left under a link on hover and stays under the current page.
-- **Folded (under 860px):** a "Menu" button with two 3px bars that close into one. The links drop under the bar as ruled rows in Anton capitals at 1.75rem; the current page is deep teal. The button to start a brief stays in the bar.
+- **Header:** on the aqua wall. The logo at the left (it tilts 3 degrees on hover), five links in Epilogue 600 at 1rem (Work, Report design, EU project kit, How we work, Studio), never wrapped, and the small primary button at the right. Under 900px they fold behind the menu button. A 3px line in the text colour grows from the left under a link on hover and stays under the current page.
+- **Folded (under 900px):** a "Menu" button with two 3px bars that close into one. The links drop under the bar as ruled rows in Anton capitals at 1.75rem; the current page is deep teal. The button to start a brief stays in the bar.
 - **Category index:** on the work page ("The whole portfolio"), the jump links to each category are ink tags with paper text and the count in aqua; hover turns them paper.
 - **Footer and colophon:** aqua wall, opened by the board. A closing line in headline size, the email address in Anton at clamp(1.6rem, 4.6vw, 4rem) that inverts to ink and aqua on hover, four columns under a 2px ink rule, and a colophon in small text over a hairline.
 

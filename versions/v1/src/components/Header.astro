@@ -87,6 +87,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   .nav ul a {
     display: inline-block;
     padding-block: 0.5rem;
+    white-space: nowrap;
     font-weight: 600;
     font-size: 1rem;
     text-decoration: none;
@@ -124,7 +125,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     border-block-end-width: 0;
   }
 
-  @media (max-width: 859px) {
+  @media (max-width: 899px) {
     :global(html.js) .menu-toggle {
       display: inline-flex;
       margin-left: auto;

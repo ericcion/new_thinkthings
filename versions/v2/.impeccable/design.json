@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T17:31:02.291563+00:00",
+  "generatedAt": "2026-12-17T11:09:36.862729+00:00",
   "title": "Design System: Think Things",
   "extensions": {
     "colorMeta": {
@@ -309,12 +309,12 @@
       "css": ".ds-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem clamp(1rem, 2.4vw, 2.25rem); min-height: 3.75rem; padding-inline: 1.5rem; background: var(--orange, #f07b00); color: var(--black, #0b0b0b); font-family: var(--text, 'Epilogue Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif); font-size: 0.9375rem; font-weight: 700; line-height: 1.2; } .ds-top a { display: inline-block; padding-block: 0.45rem; color: inherit; text-decoration-line: underline; text-decoration-thickness: 0.14em; text-underline-offset: 0.35em; text-decoration-skip-ink: none; } .ds-top a[aria-current='page'] { text-decoration-thickness: 0.3em; } .ds-top a:hover { color: var(--orange, #f07b00); background: var(--black, #0b0b0b); box-shadow: 0 0 0 0.18em var(--black, #0b0b0b); text-decoration-color: transparent; } .ds-top a:focus-visible { outline: 0.2rem solid var(--black, #0b0b0b); outline-offset: 0.2rem; }"
     },
     {
-      "name": "Case sheet",
+      "name": "Stages bands",
       "kind": "custom",
       "refersTo": "",
-      "description": "An aqua sheet after the front sheet: the three words as a fitted Anton stack on the left, the lead beside it, and the three words spelt out at the foot with a proof linked to a named case.",
-      "html": "<section class=\"ds-case\"><p class=\"ds-case-h\">Judgement,<br>strategy and<br>creativity</p><p class=\"ds-case-lead\">That is what we add to the design.</p><dl class=\"ds-case-foot\"><div><dt>Strategy</dt><dd>Before the first layout we work out what the piece has to achieve. <b>For <a href=\"#\">Ribaguifi</a>, the plan was a campaign.</b></dd></div></dl></section>",
-      "css": ".ds-case { display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem; padding: 1.5rem; background: #8ecfd3; color: #0b0b0b; font-family: 'Epilogue', system-ui, sans-serif; } .ds-case-h { margin: 0; font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 3.2rem; line-height: 0.95; } .ds-case-lead { margin: 0; font-size: 1.2rem; font-weight: 600; } .ds-case-foot { grid-column: 1 / -1; margin: 0; } .ds-case-foot dt { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 1.6rem; } .ds-case-foot dd { margin: 0.5rem 0 0; font-size: 0.9375rem; max-width: 38ch; }"
+      "description": "On an aqua sheet: six numbered Anton steps in equal columns, and two bands under the columns they cover, white paper for a production supplier, a block of black for Think Things. No rules, no boxes.",
+      "html": "<figure class=\"ds-sb\"><ol class=\"ds-sb-list\"><li><b>1</b>Objective</li><li><b>2</b>Message</li><li><b>3</b>Plan</li><li><b>4</b>Idea</li><li><b>5</b>Design</li><li><b>6</b>After</li></ol><p class=\"ds-sb-row\"><span>A production supplier</span><span class=\"ds-sb-track\"><i style=\"grid-column:5/6\"></i></span></p><p class=\"ds-sb-row is-us\"><span>Think Things</span><span class=\"ds-sb-track\"><i style=\"grid-column:1/7\">From the objective to the next piece</i></span></p></figure>",
+      "css": ".ds-sb { display: grid; gap: 0.5rem; padding: 1.5rem; background: #8ecfd3; color: #0b0b0b; font-family: 'Epilogue', system-ui, sans-serif; } .ds-sb-list { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; margin: 0 0 0.6rem 9rem; padding: 0; list-style: none; font-family: 'Anton', sans-serif; text-transform: uppercase; } .ds-sb-list b { display: block; font-weight: 400; font-size: 2.4rem; line-height: 0.9; } .ds-sb-row { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; align-items: center; margin: 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; } .ds-sb-track { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; min-height: 2.6rem; } .ds-sb-track i { display: flex; align-items: center; padding: 0 0.8rem; background: #fff; font-style: normal; } .is-us .ds-sb-track i { background: #0b0b0b; color: #8ecfd3; font-family: 'Anton', sans-serif; font-size: 1.2rem; letter-spacing: 0; }"
     }
   ],
   "narrative": {

@@ -17,7 +17,7 @@ const { ink = 'orange', need } = Astro.props;
 <section class:list={['sheet', `sheet--${ink}`, 'closing']} data-sheet aria-labelledby="closing-h">
   <FitStack as="h2" id="closing-h" cap class="closing__h" lines={['Start', 'a brief']} />
   <div class="closing__text">
-    <p class="lead">Tell us what you are publishing and when. One of us two, Eric or Noelia, answers you in person.</p>
+    <p class="lead">Bring us the problem, not only the piece: what you are publishing, what it should change, and when. Eric or Noelia answers you in person.</p>
     <p>Or write to us directly: <a class="roomy" href={`mailto:${site.email}`}>{site.email}</a></p>
   </div>
   <Tabs current={need} />

@@ -1,0 +1,206 @@
+---
+/* Where the studio comes in: the six stages of a piece of communication, and how many of them a
+   production supplier covers against how many we do. On a wide page the stages stand in six columns
+   and each span is a block of ink under the columns it covers. On a phone the stages are a numbered
+   list and the blocks run along a strip of the six step numbers. */
+import { approach } from '@shared/data/site';
+
+interface Props {
+  /** With what each stage means, for the page that explains it. */
+  full?: boolean;
+}
+
+const { full = false } = Astro.props;
+const { items, spans, caption } = approach.stages;
+const name = (n: number) => items[n - 1].name;
+const reach = (from: number, to: number) => (from === to ? `${name(from)} only` : `from ${name(from)} to ${name(to)}`);
+---
+
+<figure class:list={['stages', { 'stages--full': full }]}>
+  <ol role="list" class="stages__list">
+    {
+      items.map((s, i) => (
+        <li>
+          <span class="stages__n display" aria-hidden="true">{i + 1}</span>
+          <span class="stages__name display">{s.name}</span>
+          {full && <span class="stages__text">{s.text}</span>}
+        </li>
+      ))
+    }
+  </ol>
+  <div class="stages__spans">
+    <div class="stages__row stages__ticks" aria-hidden="true">
+      <span></span>
+      <span class="stages__track">{items.map((_, i) => <span>{i + 1}</span>)}</span>
+    </div>
+    {
+      spans.map((sp, k) => (
+        <p class:list={['stages__row', { 'is-us': k === spans.length - 1 }]}>
+          <span class="stages__who">{sp.who}</span>
+          <span class="stages__track">
+            <span class="stages__bar" style={`grid-column: ${sp.from} / ${sp.to + 1}`}>
+              <span class="visually-hidden">: {reach(sp.from, sp.to)}</span>
+              {k === spans.length - 1 && <span class="stages__reach display" aria-hidden="true">From the objective to the next piece</span>}
+            </span>
+          </span>
+        </p>
+      ))
+    }
+  </div>
+  <figcaption class="stages__caption">{caption}</figcaption>
+</figure>
+
+<style>
+  .stages {
+    --who: clamp(8rem, 12vw, 11rem);
+    --step: clamp(0.5rem, 1.1vw, 1rem);
+    display: grid;
+    grid-template-columns: var(--who) minmax(0, 1fr);
+    column-gap: var(--gap);
+    row-gap: clamp(1.25rem, 2.2vw, 1.75rem);
+  }
+
+  .stages__list {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: var(--step);
+    border-top: 2px solid var(--rule-strong);
+  }
+
+  .stages__list li {
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+    padding-top: 0.75rem;
+  }
+
+  .stages__n {
+    font-size: var(--d2);
+    line-height: 0.9;
+    color: var(--teal-deep);
+  }
+
+  .stages__name {
+    font-size: var(--d4);
+  }
+
+  .stages__text {
+    max-width: 22ch;
+    font-size: var(--small);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .stages__spans {
+    grid-column: 1 / -1;
+    display: grid;
+    row-gap: 0.6rem;
+  }
+
+  .stages__row {
+    display: grid;
+    grid-template-columns: var(--who) minmax(0, 1fr);
+    column-gap: var(--gap);
+    align-items: center;
+  }
+
+  .stages__who {
+    font-weight: 650;
+    line-height: 1.2;
+  }
+
+  /* The track shows every stage, so the ones a span leaves out read as left out. */
+  .stages__track {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: var(--step);
+    min-height: 2.75rem;
+    background: rgb(10 10 10 / 0.06);
+  }
+
+  .stages__bar {
+    display: flex;
+    align-items: center;
+    padding-inline: 0.85rem;
+    background: var(--paper);
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+  }
+
+  .is-us .stages__bar {
+    background: var(--ink);
+    outline: none;
+  }
+
+  .stages__reach {
+    color: var(--aqua);
+    font-size: var(--d4);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stages__ticks {
+    display: none;
+  }
+
+  .stages__caption {
+    grid-column: 2;
+    max-width: 60ch;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 719px) {
+    .stages {
+      --who: 6.5rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stages__list {
+      grid-column: 1;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stages__list li {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      column-gap: 0.75rem;
+      padding-block: 0.6rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .stages__n {
+      grid-row: span 2;
+      font-size: var(--d3);
+    }
+
+    .stages__text {
+      grid-column: 2;
+      max-width: none;
+    }
+
+    .stages__ticks {
+      display: grid;
+    }
+
+    .stages__ticks .stages__track {
+      min-height: 0;
+      background: none;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      text-align: center;
+    }
+
+    .stages__who {
+      font-size: 0.875rem;
+    }
+
+    .stages__reach {
+      display: none;
+    }
+
+    .stages__caption {
+      grid-column: 1;
+    }
+  }
+</style>

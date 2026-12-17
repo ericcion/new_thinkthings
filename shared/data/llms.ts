@@ -1,5 +1,5 @@
 import { cases, groups } from './cases';
-import { clients, packs, site } from './site';
+import { approach, clients, packs, site } from './site';
 import { to } from './paths';
 
 /* A plain-text summary of the site for language models, built from the same data as the pages.
@@ -17,6 +17,7 @@ export function llms(): string {
     '',
     `- [Report design](${url('/report-design/')}): annual reports, position papers, magazines and books, with infographics and an accessible PDF.`,
     `- [EU project communication kit](${url('/eu-project-kit/')}): identity, deliverable templates, poster, roll-up, brochure and a basic website for Horizon Europe, LIFE and Interreg consortia.`,
+    `- [${approach.title}](${url('/how-we-work/')}): ${approach.description}`,
     `- [Start a brief](${url('/start/')}): how to commission the studio.`,
     '',
     '## Packages and prices',

@@ -8,10 +8,11 @@ import Tabs from '../components/Tabs.astro';
 import Told from '../components/Told.astro';
 import BriefForm from '../components/BriefForm.astro';
 import Go from '../components/Go.astro';
+import Stages from '../components/Stages.astro';
 import { GAP, measure, ratio } from '../data/anton';
 import { checks } from '../data/checks';
 import { to } from '@shared/data/paths';
-import { packs, site, value } from '@shared/data/site';
+import { approach, packs, site } from '@shared/data/site';
 
 /* Prices and their conditions come from the price list, never typed again here. */
 const pack = (id: string) => packs.find((p) => p.id === id)!;
@@ -93,25 +94,13 @@ const told = [
     <Tabs />
   </Sheet>
 
-  <Sheet ink="aqua" class="value" labelledby="value-h">
-    <FitStack as="h2" id="value-h" fill least={0.4} class="value__say" lines={['Judgement,', 'strategy and', 'creativity']} />
-    <div class="value__text">
-      <p class="lead">{value.lead}</p>
-      <p>{value.close}</p>
+  <Sheet ink="aqua" class="think" labelledby="think-h">
+    <FitStack as="h2" id="think-h" fill least={0.4} class="think__say" lines={['Think first.', 'Then things.']} />
+    <div class="think__text">
+      <p class="lead">{approach.summary}</p>
+      <p><a class="press" href={approach.href}>See how we work <Go /></a></p>
     </div>
-    <dl class="value__points">
-      {
-        value.points.map((p) => (
-          <div>
-            <dt class="anton">{p.name}</dt>
-            <dd>
-              <p>{p.text}</p>
-              <p class="value__proof">{p.proof.before}<a href={p.proof.href}>{p.proof.client}</a>{p.proof.after}</p>
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
+    <Stages class="think__stages" />
   </Sheet>
 
   <Sheet ink="white" class="routes" labelledby="routes-h">
@@ -351,64 +340,41 @@ const told = [
     }
   }
 
-  /* --- Judgement, strategy and creativity -------------------------------- */
-  /* What the studio adds, before the ways in: the three words take the left of the sheet, the case for them
-     stands beside it, and each word is spelt out at the foot with the work that shows it. */
-  .value {
+  /* --- Think first. Then things. ---------------------------------------- */
+  /* The line takes the left of the sheet, the case for it and the way to the page stand beside it, and where
+     the studio comes in runs along the foot. */
+  .think {
     grid-template-rows: 1fr auto;
     align-content: stretch;
     row-gap: clamp(1.5rem, 5vh, 3rem);
   }
 
-  .value :global(.value__say) {
+  .think :global(.think__say) {
     grid-column: 1 / span 7;
   }
 
-  .value__text {
+  .think__text {
     grid-column: 8 / -1;
     display: grid;
-    gap: 1.1rem;
+    gap: 1.5rem;
     align-content: start;
+    justify-items: start;
     max-width: 40rem;
   }
 
-  .value__points {
+  .think :global(.think__stages) {
     grid-column: 1 / -1;
     align-self: end;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.75rem var(--gut);
-  }
-
-  .value__points dt {
-    margin-bottom: 0.6rem;
-    font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem);
-  }
-
-  .value__points dd {
-    display: grid;
-    gap: 0.75rem;
-    max-width: 38ch;
-    font-size: 0.9375rem;
-    text-wrap: pretty;
-  }
-
-  .value__proof {
-    font-weight: 700;
   }
 
   @media (max-width: 899px) {
-    .value :global(.value__say),
-    .value__text {
+    .think :global(.think__say),
+    .think__text {
       grid-column: 1 / -1;
     }
 
-    .value :global(.value__say .fit) {
+    .think :global(.think__say .fit) {
       max-width: 24rem;
-    }
-
-    .value__points {
-      grid-template-columns: minmax(0, 1fr);
     }
   }
 

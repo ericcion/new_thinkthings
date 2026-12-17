@@ -1,0 +1,257 @@
+---
+import Base from '../layouts/Base.astro';
+import Sheet from '../components/Sheet.astro';
+import Front from '../components/Front.astro';
+import FitStack from '../components/FitStack.astro';
+import Stages from '../components/Stages.astro';
+import Closing from '../components/Closing.astro';
+import Go from '../components/Go.astro';
+import { to } from '@shared/data/paths';
+import { approach } from '@shared/data/site';
+
+const { asks, stages, gains, people } = approach;
+---
+
+<Base title={approach.title} description={approach.description}>
+  <Front ink="orange" lines={['Think', 'first.', 'Then', 'things.']}>
+    <p class="lead">{approach.lead}</p>
+  </Front>
+
+  <Sheet ink="white" class="asks" labelledby="asks-h">
+    <FitStack as="h2" id="asks-h" fill least={0.4} class="asks__h" lines={['What you ask for,', 'what we ask back']} />
+    <p class="lead asks__lead">{asks.lead}</p>
+    <ul role="list" class="asks__list">
+      {
+        asks.items.map((a) => (
+          <li>
+            <p class="credit">You ask for</p>
+            <p class="anton asks__request">{a.request}</p>
+            <p class="credit">We ask back</p>
+            <p class="asks__question">{a.question}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Sheet>
+
+  <Sheet ink="aqua" class="where" labelledby="where-h">
+    <FitStack as="h2" id="where-h" fill least={0.4} class="where__h" lines={['Where we', 'come in']} />
+    <Stages full class="where__stages" />
+  </Sheet>
+
+  <Sheet ink="black" class="gains" labelledby="gains-h">
+    <FitStack as="h2" id="gains-h" fill least={0.4} class="gains__h" lines={['What changes', 'for your team']} />
+    <dl class="gains__list">
+      {
+        gains.items.map((g) => (
+          <div>
+            <dt class="anton">{g.title}</dt>
+            <dd>{g.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Sheet>
+
+  <Sheet ink="teal" class="people" labelledby="people-h">
+    <FitStack as="h2" id="people-h" fill least={0.4} class="people__h" lines={['Who does', 'the thinking']} />
+    <div class="people__text">
+      <p class="lead">{people.text}</p>
+      <a class="go" href={to('/studio/')}>Meet the studio <Go /></a>
+    </div>
+    <div class="people__foot">
+      <h3 class="credit">Clients who keep working with us</h3>
+      <ul role="list" class="people__stays">
+        {
+          people.stays.map((c) => (
+            <li>
+              <a class="anton" href={c.href}>{c.client}</a>
+              <span class="credit">{c.since}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="people__cases">
+        {people.proofs.map((p) => <p>{p.before}<a href={p.href}>{p.client}</a>{p.after}</p>)}
+      </div>
+    </div>
+  </Sheet>
+
+  <Closing />
+</Base>
+
+<style>
+  /* Each sheet is a poster: the headline takes the height its foot leaves, the small print stands at the foot. */
+  .asks,
+  .where,
+  .gains,
+  .people {
+    grid-template-rows: 1fr auto;
+    align-content: stretch;
+    row-gap: clamp(1.5rem, 5vh, 3rem);
+  }
+
+  /* --- What you ask for, what we ask back --------------------------------- */
+  .asks {
+    grid-template-rows: 1fr auto auto;
+  }
+
+  .asks :global(.asks__h) {
+    grid-column: 1 / span 9;
+  }
+
+  .asks__lead {
+    grid-column: 1 / span 6;
+  }
+
+  .asks__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem var(--gut);
+    align-items: start;
+  }
+
+  .asks__list li {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .asks__request {
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.35rem, 0.3rem + 2.3vw, 2.6rem);
+    line-height: 0.98;
+  }
+
+  .asks__question {
+    max-width: 26ch;
+    font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: pretty;
+  }
+
+  /* --- Where we come in ---------------------------------------------------- */
+  .where :global(.where__h) {
+    grid-column: 1 / span 7;
+  }
+
+  .where :global(.where__stages) {
+    align-self: end;
+  }
+
+  /* --- What changes for your team ------------------------------------------ */
+  .gains :global(.gains__h) {
+    grid-column: 1 / span 8;
+  }
+
+  .gains :global(.gains__h .fit) {
+    color: var(--aqua);
+  }
+
+  .gains__list {
+    align-self: end;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem var(--gut);
+  }
+
+  .gains__list dt {
+    margin-bottom: 0.6rem;
+    font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.75rem);
+    line-height: 1;
+    color: var(--orange);
+  }
+
+  .gains__list dd {
+    max-width: 30ch;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  /* --- Who does the thinking ----------------------------------------------- */
+  .people :global(.people__h) {
+    grid-column: 1 / span 7;
+  }
+
+  .people__text {
+    grid-column: 8 / -1;
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    justify-items: start;
+    max-width: 40rem;
+  }
+
+  .people__foot {
+    grid-column: 1 / -1;
+    align-self: end;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gut);
+    row-gap: 0.75rem;
+  }
+
+  .people__foot > h3 {
+    grid-column: 1 / -1;
+  }
+
+  .people__stays {
+    grid-column: 1 / span 7;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .people__stays li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+  }
+
+  .people__stays a {
+    font-size: clamp(1.35rem, 0.3rem + 2.3vw, 2.6rem);
+    line-height: 1.02;
+    text-decoration-thickness: 0.06em;
+  }
+
+  .people__cases {
+    grid-column: 8 / -1;
+    display: grid;
+    gap: 0.9rem;
+    align-content: end;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 899px) {
+    .asks :global(.asks__h),
+    .asks__lead,
+    .where :global(.where__h),
+    .gains :global(.gains__h),
+    .people :global(.people__h),
+    .people__text,
+    .people__stays,
+    .people__cases {
+      grid-column: 1 / -1;
+    }
+
+    .asks__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gains__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .people__cases {
+      margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .gains__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

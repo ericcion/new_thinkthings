@@ -8,8 +8,9 @@ import PriceList from '../components/PriceList.astro';
 import OrderSlip from '../components/OrderSlip.astro';
 import Arrow from '../components/Arrow.astro';
 import CaseEntry from '../components/CaseEntry.astro';
+import Stages from '../components/Stages.astro';
 import { img } from '@shared/data/images';
-import { clients, site, value } from '@shared/data/site';
+import { approach, clients, site } from '@shared/data/site';
 
 const routes = [
   {
@@ -65,27 +66,15 @@ const checks = [
 
   <BriefStarter />
 
-  <section class="value on-pale section" aria-labelledby="value-h">
-    <div class="wrap value__grid">
-      <div class="value__say">
-        <h2 id="value-h" class="display d1">{value.heading}</h2>
-        <p class="lead">{value.lead}</p>
+  <section class="think on-pale section" aria-labelledby="think-h">
+    <div class="wrap think__grid">
+      <h2 id="think-h" class="display d1 think__h">{approach.heading}</h2>
+      <div class="think__say">
+        <p class="lead">{approach.summary}</p>
+        <a class="btn" href={approach.href}>See how we work <Arrow /></a>
       </div>
-      <div class="value__body">
-        <dl class="record value__record">
-          {
-            value.points.map((p) => (
-              <div>
-                <dt class="display">{p.name}</dt>
-                <dd>
-                  <p>{p.text}</p>
-                  <p class="value__proof">{p.proof.before}<a href={p.proof.href}>{p.proof.client}</a>{p.proof.after}</p>
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
-        <p class="value__close">{value.close}</p>
+      <div class="think__fig">
+        <Stages />
       </div>
     </div>
   </section>
@@ -277,94 +266,37 @@ const checks = [
     }
   }
 
-  /* What we bring: the heading and the pitch beside three ruled rows, the name of each in display capitals. */
+  /* Think first, then things: the line and the case for it, then where the studio comes in, drawn
+     across the width, and the way to the page that explains it. */
 
-  .value__grid {
+  .think__grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gap);
-    row-gap: 2.5rem;
-    align-items: start;
+    row-gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: end;
   }
 
-  .value__say {
-    grid-column: 1 / span 5;
-    position: sticky;
-    top: 2rem;
-    align-self: start;
-    display: grid;
-    gap: clamp(1.25rem, 2.2vw, 2rem);
+  .think__h {
+    grid-column: 1 / span 6;
+    max-width: 7.5em;
   }
 
-  .value__say h2 {
-    max-width: 8.5em;
-  }
-
-  .value__body {
+  .think__say {
     grid-column: 7 / -1;
-    padding-top: 0.6rem;
-  }
-
-  .value__record > div {
-    grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
-    gap: 0.75rem var(--gap);
-    padding-block: clamp(1.1rem, 1.8vw, 1.6rem);
-  }
-
-  .value__record dt {
-    font-family: var(--font-display);
-    font-size: var(--d3);
-    font-weight: 400;
-    letter-spacing: 0.006em;
-    line-height: 1.04;
-    padding-top: 0;
-  }
-
-  .value__record dd {
     display: grid;
-    gap: 0.75rem;
-    max-width: 40em;
+    gap: clamp(1.25rem, 2vw, 1.75rem);
+    justify-items: start;
   }
 
-  .value__record dd > p:first-child {
-    font-size: 1.0625rem;
-    line-height: 1.5;
+  .think__fig {
+    grid-column: 1 / -1;
   }
 
-  .value__proof {
-    font-size: var(--small);
-    font-weight: 600;
-    line-height: 1.45;
-  }
-
-  .value__close {
-    margin-top: clamp(1.5rem, 2.4vw, 2.25rem);
-    max-width: 34em;
-    font-size: var(--lead);
-    font-weight: 450;
-    line-height: 1.38;
-    text-wrap: pretty;
-  }
-
-  @media (max-width: 1099px) {
-    .value__say {
+  @media (max-width: 899px) {
+    .think__h,
+    .think__say {
       grid-column: 1 / -1;
-      position: static;
-    }
-
-    .value__say h2 {
-      max-width: none;
-    }
-
-    .value__body {
-      grid-column: 1 / -1;
-      padding-top: 0;
-    }
-  }
-
-  @media (max-width: 559px) {
-    .value__record > div {
-      grid-template-columns: minmax(0, 1fr);
     }
   }
 

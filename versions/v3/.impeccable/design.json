@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T17:31:02.291563+00:00",
+  "generatedAt": "2026-12-17T11:09:36.862729+00:00",
   "title": "Design System: Think Things",
   "extensions": {
     "colorMeta": {
@@ -412,12 +412,12 @@
       "css": ".ds-nav { display: flex; gap: clamp(1.1rem, 2.2vw, 2.1rem); font-family: var(--text, 'Epilogue Variable', 'Epilogue', system-ui, sans-serif); } .ds-nav a { position: relative; display: inline-block; padding-block: 0.55rem; color: var(--ink, #0b0b0b); font-weight: 650; font-size: 1rem; text-decoration: none; } .ds-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.15rem; height: 3px; background: var(--ink, #0b0b0b); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav a:hover::after, .ds-nav a[aria-current='page']::after { transform: scaleX(1); } .ds-nav a:focus-visible { outline: 3px solid var(--ink, #0b0b0b); outline-offset: 3px; }"
     },
     {
-      "name": "Ruled argument",
+      "name": "Stages chart",
       "kind": "custom",
       "refersTo": "",
-      "description": "Where the page argues rather than counts: ruled rows of a word, what it means, and a proof written beside it as an annotation with the client linked. No figure.",
-      "html": "<div class=\"ds-arg\"><div class=\"ds-arg-row\"><h3>Strategy</h3><p>Before the first layout we work out what the piece has to achieve, for whom, and where it sits in your calendar.</p><p class=\"ds-arg-proof\">For <a href=\"#\">Ribaguifi</a>, the plan was a campaign and a mock referendum in a village.</p></div></div>",
-      "css": ".ds-arg { border-top: 1.5px solid #0b0b0b; border-bottom: 1px solid #d2d2d2; font-family: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif; color: #0b0b0b; } .ds-arg-row { display: grid; grid-template-columns: 3fr 5fr 4fr; gap: 1.25rem; padding: 1.25rem 0 1.6rem; } .ds-arg-row h3 { margin: 0; font-size: 1.8rem; font-weight: 800; letter-spacing: -0.028em; } .ds-arg-row p { margin: 0; font-size: 1.0625rem; line-height: 1.5; } .ds-arg-proof { color: #4b4b4b; font-size: 0.9375rem !important; } .ds-arg-proof::before { content: ''; display: block; width: 1.75rem; height: 1.5px; margin: 0.7rem 0 0.6rem; background: #0b0b0b; } .ds-arg-proof a { color: #0b0b0b; font-weight: 700; }"
+      "description": "A process drawn as a chart: six stages as axis labels over an ink axis, a label column, gridlines at each stage, an outlined paper bar for a production supplier and an ink bar for Think Things. No colour of the key.",
+      "html": "<figure class=\"ds-sc\"><ol class=\"ds-sc-list\"><li><b>1</b>Objective</li><li><b>2</b>Message</li><li><b>3</b>Plan</li><li><b>4</b>Idea</li><li><b>5</b>Design</li><li><b>6</b>After</li></ol><p class=\"ds-sc-row\"><span>A production supplier</span><span class=\"ds-sc-track\"><i style=\"grid-column:5/6\"></i></span></p><p class=\"ds-sc-row is-us\"><span>Think Things</span><span class=\"ds-sc-track\"><i style=\"grid-column:1/7\">From the objective to the next piece</i></span></p><figcaption><b>Figure 2.</b> A production supplier comes in at the design. We come in at the objective.</figcaption></figure>",
+      "css": ".ds-sc { display: grid; gap: 0.7rem; padding: 1.5rem; background: #fff; color: #0b0b0b; font-family: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif; } .ds-sc-list { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0 0 0 11rem; padding: 0 0 0.7rem; list-style: none; border-bottom: 1.5px solid #0b0b0b; font-weight: 780; } .ds-sc-list li { padding: 0 0.6rem; } .ds-sc-list b { display: block; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 1.9rem; } .ds-sc-row { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; align-items: center; margin: 0; font-weight: 780; } .ds-sc-track { display: grid; grid-template-columns: repeat(6, 1fr); min-height: 2.5rem; background: linear-gradient(to right, #d2d2d2 1px, transparent 1px) 0 0 / calc(100% / 6) 100%; } .ds-sc-track i { display: flex; align-items: center; padding: 0 0.7rem; background: #fff; border: 1.5px solid #0b0b0b; font-style: normal; } .is-us .ds-sc-track i { background: #0b0b0b; color: #fff; font-weight: 750; } .ds-sc figcaption { margin-left: 11rem; color: #4b4b4b; font-size: 0.875rem; } .ds-sc figcaption b { color: #0b0b0b; }"
     }
   ],
   "narrative": {

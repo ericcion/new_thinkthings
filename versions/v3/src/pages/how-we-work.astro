@@ -1,0 +1,270 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Stages from '../components/Stages.astro';
+import StartStrip from '../components/StartStrip.astro';
+import Arrow from '../components/Arrow.astro';
+import { to } from '@shared/data/paths';
+import { approach } from '@shared/data/site';
+
+const { asks, stages, gains, people } = approach;
+---
+
+<Base title={approach.title} description={approach.description}>
+  <PageHead title={approach.heading} lead={approach.lead} />
+
+  <section class="section" aria-labelledby="h-asks">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="h-asks">{asks.heading}</h2>
+        <p class="lead">{asks.lead}</p>
+      </div>
+      <table class="asks">
+        <thead>
+          <tr>
+            <th scope="col">You ask for</th>
+            <th scope="col">We ask back</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            asks.items.map((a) => (
+              <tr>
+                <th scope="row">{a.request}</th>
+                <td>{a.question}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-stages">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="h-stages">{stages.heading}</h2>
+        <p class="lead">Six stages make a piece of communication. Each row shows how many of them a partner takes on.</p>
+      </div>
+      <Stages n={1} full />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-gains">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="h-gains">{gains.heading}</h2>
+        <p class="lead">What your team gets from a partner that thinks before it designs.</p>
+      </div>
+      <div class="gains">
+        {
+          gains.items.map((g) => (
+            <div class="grid gains__row">
+              <h3 class="gains__title">{g.title}</h3>
+              <p class="gains__text">{g.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section people" aria-labelledby="h-people">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="h-people">{people.heading}</h2>
+        <p class="lead">{people.text}</p>
+      </div>
+      <div class="grid people__grid">
+        <table class="facts people__stays">
+          <caption class="cap">Clients who keep working with us.</caption>
+          <tbody>
+            {
+              people.stays.map((c) => (
+                <tr>
+                  <th scope="row"><a href={c.href}>{c.client}</a></th>
+                  <td>Working with us {c.since}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <div class="people__cases">
+          {people.proofs.map((p) => <p class="people__case">{p.before}<a href={p.href}>{p.client}</a>{p.after}</p>)}
+          <a class="note" href={to('/studio/')}>Meet the studio <Arrow /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <StartStrip />
+</Base>
+
+<style>
+  /* What you ask for, what we ask back: a fact table, the request as its label, the question as its value. */
+  .asks {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .asks thead th {
+    padding-bottom: 0.55rem;
+    color: var(--ink-2);
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-align: left;
+  }
+
+  .asks tbody th,
+  .asks tbody td {
+    padding-block: 1.1rem 1.25rem;
+    border-top: 1px solid var(--grid);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .asks tbody tr:first-child th,
+  .asks tbody tr:first-child td {
+    border-top: var(--line) solid var(--ink);
+  }
+
+  .asks tbody th,
+  .asks thead th:first-child {
+    width: 38%;
+    padding-right: var(--gap);
+  }
+
+  .asks tbody th {
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+  }
+
+  .asks tbody td {
+    max-width: 40ch;
+    font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+    font-weight: 460;
+    line-height: 1.42;
+    text-wrap: pretty;
+  }
+
+  /* What changes for your team: one ruled row each, as the argument of the home page was set. */
+  .gains {
+    border-top: var(--line) solid var(--ink);
+    border-bottom: 1px solid var(--grid);
+  }
+
+  .gains__row {
+    row-gap: 0.6rem;
+    padding-block: 1.25rem 1.4rem;
+  }
+
+  .gains__row + .gains__row {
+    border-top: 1px solid var(--grid);
+  }
+
+  .gains__title {
+    grid-column: 1 / span 5;
+  }
+
+  .gains__text {
+    grid-column: 6 / span 6;
+    max-width: 52ch;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  /* Who does the thinking: the clients who stay as a fact table, the cases as annotations. */
+  .people__grid {
+    row-gap: 2rem;
+    align-items: start;
+  }
+
+  .people__stays {
+    grid-column: 1 / span 6;
+  }
+
+  .people__stays caption {
+    margin: 0.65rem 0 0;
+  }
+
+  .people__stays th a {
+    font-weight: 750;
+  }
+
+  .people__cases {
+    grid-column: 8 / -1;
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+  }
+
+  .people__case {
+    max-width: 44ch;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .people__case::before {
+    content: '';
+    display: block;
+    width: 1.75rem;
+    height: var(--line);
+    margin-bottom: 0.6rem;
+    background: var(--ink);
+  }
+
+  .people__case a {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  @media (max-width: 1000px) {
+    .gains__title,
+    .gains__text,
+    .people__stays,
+    .people__cases {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .asks thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .asks tr,
+    .asks tbody th,
+    .asks tbody td {
+      display: block;
+      width: auto;
+    }
+
+    .asks tbody tr {
+      padding-block: 1rem 1.1rem;
+      border-top: 1px solid var(--grid);
+    }
+
+    .asks tbody tr:first-child {
+      border-top: var(--line) solid var(--ink);
+    }
+
+    .asks tbody th,
+    .asks tbody td,
+    .asks tbody tr:first-child th,
+    .asks tbody tr:first-child td {
+      padding: 0;
+      border: 0;
+    }
+
+    .asks tbody th {
+      margin-bottom: 0.45rem;
+    }
+  }
+</style>

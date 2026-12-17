@@ -10,6 +10,7 @@ import { question } from '../data/brief';
 const need = question('need');
 const organisation = question('organisation');
 const doc = question('document');
+const aim = question('aim');
 const pages = question('pages');
 const when = question('when');
 const notes = question('notes');
@@ -63,6 +64,14 @@ const name = question('name');
       <div class="q__body">
         <label class="q__ask" for="q-document">{doc.ask} {!doc.required && <span class="q__opt">optional</span>}</label>
         <input id="q-document" name="document" type="text" />
+      </div>
+    </li>
+
+    <li class="q__item">
+      <span class="q__n num" aria-hidden="true">{aim.n}</span>
+      <div class="q__body">
+        <label class="q__ask" for="q-aim">{aim.ask} {!aim.required && <span class="q__opt">optional</span>}</label>
+        <input id="q-aim" name="aim" type="text" />
       </div>
     </li>
 

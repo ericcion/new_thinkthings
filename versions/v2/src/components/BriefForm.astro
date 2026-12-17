@@ -18,7 +18,7 @@ const { as = 'h2', ink = 'teal' } = Astro.props;
   <slot />
   <div class="brief__intro">
     <FitStack as={as} id="brief-h" lines={['Start', 'a brief']} />
-    <p class="lead">Tell us what you are publishing and when. One of us two, Eric or Noelia, answers you in person.</p>
+    <p class="lead">Bring us the problem, not only the piece: what you are publishing, what it should change, and when. Eric or Noelia answers you in person.</p>
     <p>Or skip the form: <a class="roomy" href={`mailto:${site.email}`}>{site.email}</a></p>
   </div>
 
@@ -63,6 +63,11 @@ const { as = 'h2', ink = 'teal' } = Astro.props;
     <div class="field">
       <label class="credit" for="brief-document">Document or project <span class="optional">optional</span></label>
       <input id="brief-document" name="document" type="text" />
+    </div>
+
+    <div class="field">
+      <label class="credit" for="brief-aim">What should it change? <span class="optional">optional</span></label>
+      <input id="brief-aim" name="aim" type="text" />
     </div>
 
     <div class="field field--half">

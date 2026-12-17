@@ -1,0 +1,197 @@
+---
+/* Where the studio comes in, printed on a sheet: the six stages of a piece of communication as a row
+   of numbered steps, and under them two bands, a piece of white paper for what a production supplier
+   covers and a block of the sheet's ink for what we cover. Nothing is boxed or ruled: the bands stand
+   under the columns of the steps they cover. On a phone the steps are a list and the bands run along a
+   strip of the six step numbers. */
+import { approach } from '@shared/data/site';
+
+interface Props {
+  /** With what each stage means, for the page that explains it. */
+  full?: boolean;
+  class?: string;
+}
+
+const { full = false, class: className } = Astro.props;
+const { items, spans, caption } = approach.stages;
+const name = (n: number) => items[n - 1].name;
+const reach = (from: number, to: number) => (from === to ? `${name(from)} only` : `from ${name(from)} to ${name(to)}`);
+---
+
+<figure class:list={['stages', { 'stages--full': full }, className]}>
+  <ol role="list" class="stages__list">
+    {
+      items.map((s, i) => (
+        <li>
+          <span class="stages__n anton" aria-hidden="true">{i + 1}</span>
+          <span class="stages__name anton">{s.name}</span>
+          {full && <span class="stages__text">{s.text}</span>}
+        </li>
+      ))
+    }
+  </ol>
+  <div class="stages__spans">
+    <div class="stages__row stages__ticks" aria-hidden="true">
+      <span></span>
+      <span class="stages__track anton">{items.map((_, i) => <span>{i + 1}</span>)}</span>
+    </div>
+    {
+      spans.map((sp, k) => (
+        <p class:list={['stages__row', { 'is-us': k === spans.length - 1 }]}>
+          <span class="stages__who credit">{sp.who}</span>
+          <span class="stages__track">
+            <span class="stages__bar" style={`grid-column: ${sp.from} / ${sp.to + 1}`}>
+              <span class="visually-hidden">: {reach(sp.from, sp.to)}</span>
+              {k === spans.length - 1 && <span class="stages__reach anton" aria-hidden="true">From the objective to the next piece</span>}
+            </span>
+          </span>
+        </p>
+      ))
+    }
+  </div>
+  <figcaption class="stages__caption">{caption}</figcaption>
+</figure>
+
+<style>
+  .stages {
+    --who: clamp(8rem, 13vw, 12rem);
+    display: grid;
+    grid-template-columns: var(--who) minmax(0, 1fr);
+    column-gap: var(--gut);
+    row-gap: clamp(1rem, 2.4vh, 1.75rem);
+  }
+
+  .stages__list {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: var(--gut);
+  }
+
+  .stages__list li {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+  }
+
+  .stages__n {
+    font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+    line-height: 0.9;
+    color: var(--accent);
+  }
+
+  .stages__name {
+    font-size: clamp(1.15rem, 0.8rem + 0.9vw, 1.6rem);
+    line-height: 1;
+  }
+
+  .stages__text {
+    max-width: 22ch;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .stages__spans {
+    grid-column: 1 / -1;
+    display: grid;
+    row-gap: 0.5rem;
+  }
+
+  .stages__row {
+    display: grid;
+    grid-template-columns: var(--who) minmax(0, 1fr);
+    column-gap: var(--gut);
+    align-items: center;
+  }
+
+  .stages__track {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: var(--gut);
+    min-height: clamp(2.5rem, 5vh, 3.25rem);
+  }
+
+  /* A piece of white paper for the supplier's one stage, a block of the sheet's ink for ours. */
+  .stages__bar {
+    display: flex;
+    align-items: center;
+    padding-inline: 0.9rem;
+    background: var(--white);
+  }
+
+  .is-us .stages__bar {
+    background: var(--ink);
+  }
+
+  .stages__reach {
+    font-size: clamp(1.15rem, 0.8rem + 0.9vw, 1.6rem);
+    line-height: 1;
+    color: var(--ground);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .stages__ticks {
+    display: none;
+  }
+
+  .stages__caption {
+    grid-column: 2;
+    max-width: 58ch;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    font-weight: 700;
+  }
+
+  @media (max-width: 719px) {
+    .stages {
+      --who: 6.5rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stages__list {
+      grid-column: 1;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.75rem;
+    }
+
+    .stages__list li {
+      grid-template-columns: 2.6rem minmax(0, 1fr);
+      column-gap: 0.75rem;
+      align-items: baseline;
+    }
+
+    .stages__n {
+      grid-row: span 2;
+      font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+    }
+
+    .stages__text {
+      grid-column: 2;
+      max-width: none;
+    }
+
+    .stages__ticks {
+      display: grid;
+    }
+
+    .stages__ticks .stages__track {
+      min-height: 0;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .stages__track {
+      column-gap: 0.3rem;
+    }
+
+    .stages__reach {
+      display: none;
+    }
+
+    .stages__caption {
+      grid-column: 1;
+    }
+  }
+</style>

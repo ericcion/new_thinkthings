@@ -19,7 +19,7 @@ const { title, lead, image, alt = '', caption } = Astro.props;
 const plate = image ? plateFor(image) : undefined;
 ---
 
-<header class="pagehead">
+<header class:list={['pagehead', { 'pagehead--bare': !image }]}>
   <div class="wrap grid pagehead__grid">
     <div class="pagehead__text">
       <h1>{title}</h1>
@@ -75,9 +75,28 @@ const plate = image ? plateFor(image) : undefined;
     grid-column: 8 / -1;
   }
 
+  /* Without a photograph the title keeps the left half and its paragraph takes the right, as a section head does. */
+  .pagehead--bare .pagehead__text {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: first baseline;
+  }
+
+  .pagehead--bare h1 {
+    grid-column: 1 / span 6;
+  }
+
+  .pagehead--bare .pagehead__text .lead {
+    grid-column: 7 / -1;
+    max-width: 50ch;
+  }
+
   @media (max-width: 900px) {
     .pagehead__text,
-    .pagehead__plate {
+    .pagehead__plate,
+    .pagehead--bare h1,
+    .pagehead--bare .pagehead__text .lead {
       grid-column: 1 / -1;
     }
   }

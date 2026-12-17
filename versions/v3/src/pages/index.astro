@@ -11,8 +11,9 @@ import ClientLists from '../components/ClientLists.astro';
 import Flow from '../components/Flow.astro';
 import Exhibit from '../components/Exhibit.astro';
 import StartStrip from '../components/StartStrip.astro';
+import Stages from '../components/Stages.astro';
 import { img } from '@shared/data/images';
-import { site, value } from '@shared/data/site';
+import { approach, site } from '@shared/data/site';
 import { counts, fullPrice, pricedById, Word } from '../data/figures';
 
 const flagship = pricedById('flagship');
@@ -120,26 +121,14 @@ const checks = [
     </div>
   </section>
 
-  <section class="section value" aria-labelledby="h-value">
+  <section class="section think" aria-labelledby="h-think">
     <div class="wrap">
       <div class="grid head">
-        <h2 id="h-value">{value.heading}</h2>
-        <p class="lead">{value.lead}</p>
+        <h2 id="h-think">{approach.heading}</h2>
+        <p class="lead">{approach.summary}</p>
+        <p class="think__go"><a class="btn" href={approach.href}>See how we work <Arrow /></a></p>
       </div>
-      <div class="value__rows">
-        {
-          value.points.map((p) => (
-            <div class="grid value__row">
-              <h3 class="value__name">{p.name}</h3>
-              <p class="value__text">{p.text}</p>
-              <p class="value__proof">{p.proof.before}<a href={p.proof.href}>{p.proof.client}</a>{p.proof.after}</p>
-            </div>
-          ))
-        }
-      </div>
-      <div class="grid">
-        <p class="value__close">{value.close}</p>
-      </div>
+      <Stages n={2} />
     </div>
   </section>
 
@@ -151,7 +140,7 @@ const checks = [
           Press a colour in the key to light your own sector, here and on every figure. Then read the squares.
         </p>
       </div>
-      <UnitChart n={2} />
+      <UnitChart n={3} />
       <p class="after">
         <a class="note" href={to('/work/')}>The whole portfolio, with photographs <Arrow /></a>
       </p>
@@ -185,7 +174,7 @@ const checks = [
         <ClientLists />
       </div>
 
-      <Timeline n={3} />
+      <Timeline n={4} />
     </div>
   </section>
 
@@ -214,7 +203,7 @@ const checks = [
         </div>
       </div>
       <Flow
-        n={4}
+        n={5}
         series="policy"
         steps={checks}
         caption={`The ${checks.length} checks an accessible PDF goes through here, in the order we make them.`}
@@ -375,86 +364,15 @@ const checks = [
     translate: 0.25rem 0;
   }
 
-  /* Judgement, strategy and creativity: what the studio adds, one ruled row each, with the work that shows it
-     written beside it as an annotation. No figure: there is nothing here to count. */
-  .value__rows {
-    border-bottom: 1px solid var(--grid);
-  }
-
-  .value__row {
-    row-gap: 0.75rem;
-    padding-block: 1.25rem 1.6rem;
-    border-top: 1px solid var(--grid);
-  }
-
-  .value__row:first-child {
-    border-top: var(--line) solid var(--ink);
-  }
-
-  .value__name {
-    grid-column: 1 / span 3;
-    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
-    font-weight: 800;
-    letter-spacing: -0.028em;
-  }
-
-  .value__text {
-    grid-column: 4 / span 5;
-    max-width: 52ch;
-    font-size: 1.0625rem;
-    line-height: 1.5;
-  }
-
-  .value__proof {
-    grid-column: 9 / -1;
-    max-width: 34ch;
-    color: var(--ink-2);
-    font-size: 0.9375rem;
-    line-height: 1.45;
-  }
-
-  .value__proof::before {
-    content: '';
-    display: block;
-    width: 1.75rem;
-    height: var(--line);
-    margin: 0.7rem 0 0.6rem;
-    background: var(--ink);
-  }
-
-  .value__proof a {
-    color: var(--ink);
-    font-weight: 700;
-  }
-
-  .value__close {
-    grid-column: 4 / span 7;
-    max-width: 52ch;
-    margin-top: clamp(1.5rem, 3vw, 2.25rem);
-    font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
-    font-weight: 650;
-    line-height: 1.4;
+  /* Think first, then things: the line, the case for it and the way to the page, then where the studio
+     comes in, drawn as the second figure of the page. */
+  .think__go {
+    grid-column: 7 / -1;
+    margin-top: 0.4rem;
   }
 
   @media (max-width: 1000px) {
-    .value__name {
-      grid-column: 1 / -1;
-    }
-
-    .value__text,
-    .value__close {
-      grid-column: 1 / span 7;
-    }
-
-    .value__proof {
-      grid-column: 8 / -1;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .value__text,
-    .value__proof,
-    .value__close {
+    .think__go {
       grid-column: 1 / -1;
     }
   }

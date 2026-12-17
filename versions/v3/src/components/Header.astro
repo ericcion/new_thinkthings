@@ -83,6 +83,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     position: relative;
     display: inline-block;
     padding-block: 0.55rem;
+    white-space: nowrap;
     font-weight: 650;
     font-size: 1rem;
     text-decoration: none;
@@ -146,7 +147,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     color: var(--paper);
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 899px) {
     :global(.js) .menu-toggle {
       display: inline-flex;
     }

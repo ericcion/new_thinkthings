@@ -15,7 +15,7 @@ const { heading = 'Start a brief', as: Tag = 'h2' } = Astro.props;
     <div class="slip__intro">
       <Tag class="display d1">{heading}</Tag>
       <p class="lead">
-        Tell us what you are publishing and when. One of us two, Eric or Noelia, answers you in person.
+        Bring us the problem, not only the piece: what you are publishing, what it should change, and when. Eric or Noelia answers you in person.
       </p>
       <p class="slip__direct">
         Or skip the form: <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -59,6 +59,11 @@ const { heading = 'Start a brief', as: Tag = 'h2' } = Astro.props;
       <div class="field">
         <label class="label" for="slip-document">Document or project <span class="optional">optional</span></label>
         <input id="slip-document" name="document" type="text" />
+      </div>
+
+      <div class="field">
+        <label class="label" for="slip-aim">What should it change? <span class="optional">optional</span></label>
+        <input id="slip-aim" name="aim" type="text" />
       </div>
 
       <div class="field field--half">

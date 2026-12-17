@@ -30,12 +30,6 @@ typography:
     fontWeight: 750
     lineHeight: 1.15
     letterSpacing: "-0.018em"
-  point:
-    fontFamily: "'Epilogue Variable', 'Epilogue', system-ui, sans-serif"
-    fontSize: "clamp(1.5rem, 1.2rem + 1vw, 2.1rem)"
-    fontWeight: 800
-    lineHeight: 1.15
-    letterSpacing: "-0.028em"
   row-name:
     fontFamily: "'Epilogue Variable', 'Epilogue', system-ui, sans-serif"
     fontSize: "1.12rem"
@@ -275,7 +269,6 @@ Paper and ink carry the whole interface; the three brand colours are held back f
 - **Display** (`display`, 800, line-height 1.03, -0.035em): the h1 of a page, the name of a person on the studio page, the closing "Start a brief". Sentence case, about eight of twelve columns on the home page.
 - **Headline** (`headline`, 800, 1.06, -0.03em): section headings, the client name of a told case, the closing line of the footer.
 - **Title** (`title`, 750 to 780, 1.15, -0.018em): h3, questions of the questionnaire, group headings, scope names.
-- **Point** (`point`, 800, 1.15, -0.028em): the three words of "Judgement, strategy and creativity", each the name of a ruled row.
 - **Row name** (`row-name`, 780, 1.15): the label of a chart row: a package, a series, a client. Its secondary line is 0.85rem in Second Ink.
 - **Lead** (`lead`, 460, 1.42): the one paragraph beside a section heading; at most 50ch.
 - **Body** (`body`, 420, 1.55): running text; prose is held to 62ch, captions to 68ch.
@@ -353,8 +346,10 @@ Pointing at a chart row, or focusing it, washes the plot side of the row and dra
 ### Fact tables and ruled lists
 Facts are a two-column table: a 700 label at 38% and its value, a 1.5px ink rule above the first row and a 1px grid-grey rule above each later one. Lists that lead somewhere (routes, answers, choices, clients) are ruled the same way: ink rule on top, hairlines between, each row a link with a swatch, a 750 to 780 name, a quiet price or note, and an arrow that nudges 0.25rem on hover while the row takes the wash.
 
-### Ruled argument (what we add)
-Where the page argues rather than counts, it keeps the fact table's rules and drops the figure: after the price chart, "Judgement, strategy and creativity" opens with the usual section head, then three ruled rows (ink rule on top, hairlines between and under): the word in `point` in columns 1 to 3, what it means in body at 1.0625rem in columns 4 to 8, and in columns 9 to 12 the proof as an annotation, a 1.75rem ink leader over a caption-size sentence in Second Ink with the client linked in ink at 700. One closing sentence at lead size and 650 follows under the text column. Under 1000px the word takes its own line; under 640px everything stacks.
+### Where we come in (stages chart)
+How the studio works, drawn as a chart: Figure 2 of the home page and Figure 1 of How we work. The six stages stand along the top as the axis labels (the step number in Anton at `numeral-m`, the name as a row name, on the page what it means as a caption in Second Ink), over a 1.5px ink axis. Each row has its label in the chart's label column and a plot area with a grid-grey gridline at the start of every stage; a production supplier is an outlined paper bar under Design, Think Things an ink bar across all six with "From the objective to the next piece" in paper at 750. It is a diagram of a process, so its bars take no colour of the key. It draws itself like the other figures: axis, then bars, then labels. Under 640px the stages become a ruled numbered list and the plot keeps a strip of the six numbers.
+
+On the home page it follows the price chart: the section head ("Think first. Then things." and the summary), the black "See how we work" button under the summary, then the figure. The How we work page opens with a bare page head (title in the left half, lead in the right, as a section head, when there is no photograph), then a fact table of what you ask for and what we ask back (the request as a 750 label at 38%, the question at lead size), the stages figure, what changes for your team as ruled rows (h3 in columns 1 to 5, text in 6 to 11), and who does the thinking: the clients who stay as a fact table and the cases as annotations with a 1.75rem ink leader.
 
 ### Plates
 Photographs of the work are shown whole, in full colour, square-cornered, on the page with no frame. Underneath: "Plate n." in ink at 750 and what it shows, 0.8rem in Second Ink. Small multiples are 4:3 crops of one size with the swatch, the plate number, the client and the kind; the image scales to 1.03 on hover (not under reduced motion) and the client name underlines.
@@ -367,7 +362,7 @@ Photographs of the work are shown whole, in full colour, square-cornered, on the
 - **Result:** the written brief is a sheet between two 1.5px ink rules, set as it will arrive, with a line button to copy it.
 
 ### Navigation
-The bubble logo unaltered at the left; four links in Epilogue 650; the small primary button at the right. The current page and a hovered link are marked the way a chart marks a reading: a 3px ink tick under the label, drawn from the left. Below 860px the links fold into a ruled list behind an outlined "Menu" button that turns ink when open. The footer opens with a 1.5px ink rule, a headline-size closing line and the email address, then plain columns and a "Notes." paragraph, as a report closes.
+The bubble logo unaltered at the left; five links in Epilogue 650 (Work, Report design, EU project kit, How we work, Studio), never wrapped; the small primary button at the right. The current page and a hovered link are marked the way a chart marks a reading: a 3px ink tick under the label, drawn from the left. Below 900px the links fold into a ruled list behind an outlined "Menu" button that turns ink when open. The footer opens with a 1.5px ink rule, a headline-size closing line and the email address, then plain columns and a "Notes." paragraph, as a report closes.
 
 ## Do's and Don'ts
 

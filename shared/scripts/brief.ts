@@ -5,7 +5,7 @@
      input[name="need"][value][data-label] radios: what the client needs (data-label is the wording used in the email)
      select[name="when"]                   when it should be published
      [name="organisation"], [name="name"]  required text fields
-     [name="document"], [name="pages"], [name="notes"]  optional fields
+     [name="document"], [name="aim"], [name="pages"], [name="notes"]  optional fields
      [data-error-for="<field name>"]       where a field's error message is written
      [data-slip-status]                    live region for the result of sending
      [data-slip-brief][hidden]             wrapper shown once the brief is written out
@@ -113,6 +113,7 @@ export function initBrief() {
       `We need: ${needLabel}`,
       `Organisation: ${value('organisation')}`,
       value('document') && `Document: ${value('document')}`,
+      value('aim') && `What it should change: ${value('aim')}`,
       value('pages') && `Pages, roughly: ${value('pages')}`,
       whenLabel && `Published: ${whenLabel}`,
     ].filter(Boolean);
